@@ -1,14 +1,27 @@
 {
-  "hosting": {
-    "public": ".",
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**",
-      "*.xlsx",
-      "*.docx",
-      "*.pdf",
-      "*.txt"
-    ]
-  }
+  "hosting": [
+    {
+      "target": "main",
+      "public": ".",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**",
+        "soulmindbody-site/**",
+        "*.xlsx",
+        "*.docx",
+        "*.pdf",
+        "*.txt"
+      ]
+    },
+    {
+      "target": "soulmindbody",
+      "public": "soulmindbody-site",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ]
+    }
+  ]
 }

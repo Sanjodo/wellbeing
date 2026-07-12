@@ -187,6 +187,25 @@
     return wrap;
   }
 
+  function makeOpenExample(rows){
+    // same visual style as makeExamples, but always visible, no toggle
+    var wrap=document.createElement("div");wrap.className="ex-wrap";
+    var inner=document.createElement("div");inner.className="ex-inner";
+    rows.forEach(function(r){
+      var row=document.createElement("div");row.className="ex-row";
+      var lab=document.createElement("div");lab.className="ex-lab";lab.textContent=r.lab;
+      var items=document.createElement("div");items.className="ex-items";
+      r.items.forEach(function(it){
+        var d=document.createElement("div");d.className="ex-item";
+        d.innerHTML='<em>'+it.text+'</em>'+(it.aside?'<span class="arrow">'+it.aside+'</span>':'');
+        items.appendChild(d);
+      });
+      row.appendChild(lab);row.appendChild(items);inner.appendChild(row);
+    });
+    wrap.appendChild(inner);
+    return wrap;
+  }
+
   /* ============ CONTENT MODEL ============
      Each "view" is a flowchart: a vertical sequence of steps.
      A step: {color, title, sub, lines[], tap (id to open), subboxes[], evidence[]}
@@ -434,44 +453,46 @@
            ],
            note:"Purpose doesn't have to be permanent. A purpose that guides you well for the next three years is more valuable than a perfect statement you can never live up to."
          },
+         openExample:[
+           {lab:"Same sentence, two people",
+            items:[
+              {text:"Two people can say the exact same first sentence and mean completely different things by it. Only the whys underneath tell you which.",
+               aside:""}
+            ]},
+           {lab:"Person A",
+            items:[
+              {text:"I want to build a hospital.",
+               aside:"Why does that matter to me?"},
+              {text:"Because healthcare is one of the most profitable sectors right now.",
+               aside:"Why does that matter to me?"},
+              {text:"Because I want to build something big and make serious money.",
+               aside:"Why does that matter to me?"},
+              {text:"Because I want financial security and the freedom that comes with it.",
+               aside:"Why does that matter to me?"},
+              {text:"Because I don't want to depend on anyone, and I want to give my family a life I didn't have.",
+               aside:"This is close to irreducible. The purpose isn't healthcare, it's security and independence. A hospital is one vehicle among many. If margins got thin here, this person would pivot to whatever's next most profitable."}
+            ]},
+           {lab:"Person B",
+            items:[
+              {text:"I want to build a hospital.",
+               aside:"Why does that matter to me?"},
+              {text:"Because the healthcare around me feels optimised for revenue, not for getting people well.",
+               aside:"Why does that matter to me?"},
+              {text:"Because that gap costs people their health, sometimes their lives, while everyone insists nothing's wrong.",
+               aside:"Why does that matter to me?"},
+              {text:"Because public well-being is at stake, and it's treated like someone else's problem.",
+               aside:"Why does that matter to me?"},
+              {text:"Because I believe people's health shouldn't depend on how well they can navigate a system built against them.",
+               aside:"This is close to irreducible. The purpose isn't a hospital either, it's correcting a system that fails people when they're most vulnerable. A hospital is one possible how. So is policy work, insurance reform, a low-cost clinic model."}
+            ]}
+         ],
          examples2:{
-           label:"Try this exercise: the sequence of why",
+           label:"Try it yourself, and two more prompts",
            rows:[
-             {lab:"How it works",
+             {lab:"The sequence of why",
               items:[
                 {text:"Write one thing you care about or keep returning to. Then ask: why does that matter to me? Write the answer. Ask why again. Keep going, five or six rounds, until you can't go further.",
-                 aside:"Each answer goes one layer deeper. The thing you can't reduce any further is usually close to your actual purpose."}
-              ]},
-             {lab:"A worked example: same sentence, two people",
-              items:[
-                {text:"Two people can say the exact same first sentence and mean completely different things by it. Only the whys underneath tell you which.",
-                 aside:""}
-              ]},
-             {lab:"Person A",
-              items:[
-                {text:"I want to build a hospital.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because healthcare is one of the most profitable sectors right now.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because I want to build something big and make serious money.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because I want financial security and the freedom that comes with it.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because I don't want to depend on anyone, and I want to give my family a life I didn't have.",
-                 aside:"This is close to irreducible. The purpose isn't healthcare, it's security and independence. A hospital is one vehicle among many. If margins got thin here, this person would pivot to whatever's next most profitable."}
-              ]},
-             {lab:"Person B",
-              items:[
-                {text:"I want to build a hospital.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because the healthcare around me feels optimised for revenue, not for getting people well.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because that gap costs people their health, sometimes their lives, while everyone insists nothing's wrong.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because public well-being is at stake, and it's treated like someone else's problem.",
-                 aside:"Why does that matter to me?"},
-                {text:"Because I believe people's health shouldn't depend on how well they can navigate a system built against them.",
-                 aside:"This is close to irreducible. The purpose isn't a hospital either, it's correcting a system that fails people when they're most vulnerable. A hospital is one possible how. So is policy work, insurance reform, a low-cost clinic model."}
+                 aside:"Each answer goes one layer deeper, the way Person A and Person B's answers did above. The thing you can't reduce any further is usually close to your actual purpose."}
               ]},
              {lab:"Two other prompts worth trying",
               items:[
@@ -1092,6 +1113,10 @@
         node.appendChild(go);
       }
       flow.appendChild(node);
+      // always-visible worked example sits outside the coloured node, no click needed
+      if(st.openExample){
+        flow.appendChild(makeOpenExample(st.openExample));
+      }
       // collapsible evidence toggle sits outside the coloured node
       if(st.evidence){
         flow.appendChild(makeEvidence(st.evidence));

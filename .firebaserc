@@ -1,0 +1,18 @@
+{
+  "projects": {
+    "default": "wellbeing-b2aeb"
+  },
+  "targets": {
+    "wellbeing-b2aeb": {
+      "hosting": {
+        "main": [
+          "wellbeing-b2aeb"
+        ],
+        "soulmindbody": [
+          "soulmindbody"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
