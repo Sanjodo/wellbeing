@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Your Body Carries</title>
+<meta name="theme-color" content="#2E4A4E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Body Carries">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sand:#F2EBDD; --sand-2:#EAE0CE;
+    --slate:#2E4A4E; --slate-2:#3C5E62; --slate-soft:#5C7B7C;
+    --rose:#C58B7E; --rose-deep:#A86B5E;
+    --amber:#D49A5A; --amber-deep:#B97F3D;
+    --ink:#27302E; --ink-soft:#5A655F;
+    --paper:#FBF6EC;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --shadow:0 2px 8px rgba(39,48,46,.06), 0 16px 40px rgba(39,48,46,.10);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--slate);-webkit-font-smoothing:antialiased;line-height:1.55;overscroll-behavior:none}
+
+  /* ---------- the calm scene ---------- */
+  #scene{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+    linear-gradient(180deg, #34565A 0%, #3C5E62 38%, #4A6E6A 60%, #6E7F6E 100%);}
+  /* warmth that breathes in subtly as you progress (controlled via --warm) */
+  #scene::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(120% 80% at 50% 116%, rgba(212,154,90,calc(.30 * var(--warm,0))), transparent 60%),
+               radial-gradient(90% 60% at 50% 120%, rgba(197,139,126,calc(.22 * var(--warm,0))), transparent 65%);
+    transition:opacity 1.6s ease; pointer-events:none}
+  .sun{position:absolute;left:50%;bottom:8%;width:160px;height:160px;border-radius:50%;transform:translateX(-50%) scale(var(--warm,0));
+    background:radial-gradient(circle, rgba(244,214,150,.9), rgba(212,154,90,.25) 55%, transparent 70%);
+    opacity:calc(.7 * var(--warm,0));transition:transform 1.6s ease, opacity 1.6s ease;filter:blur(2px)}
+  /* the breathing tide line (the signature) */
+  .tide{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;
+    background:linear-gradient(180deg, rgba(24,46,48,.0), rgba(20,40,42,.42));
+    border-radius:48% 52% 0 0/100% 100% 0 0;
+    animation:tideBreathe 11s ease-in-out infinite;transform-origin:50% 100%}
+  .tide.t2{bottom:-4%;height:40%;opacity:.55;animation-duration:13s;animation-delay:-2s;background:linear-gradient(180deg, rgba(24,46,48,0), rgba(30,56,58,.36))}
+  .tide.t3{bottom:-8%;height:34%;opacity:.4;animation-duration:15s;animation-delay:-5s;background:linear-gradient(180deg, rgba(24,46,48,0), rgba(40,66,68,.3))}
+  @keyframes tideBreathe{0%,100%{transform:translateY(10px) scaleY(.97)}46%,54%{transform:translateY(-8px) scaleY(1.04)}}
+  /* slow drifting motes of light */
+  .mote{position:absolute;border-radius:50%;background:rgba(244,230,200,.5);filter:blur(.5px);animation:drift linear infinite}
+  @keyframes drift{0%{transform:translateY(20px);opacity:0}10%{opacity:.7}90%{opacity:.5}100%{transform:translateY(-110vh);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.tide,.tide.t2,.tide.t3{animation:none}.mote{display:none}}
+
+  /* ---------- layout ---------- */
+  #app{position:relative;z-index:2;max-width:620px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 20px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) 2px 6px;color:rgba(251,246,236,.85)}
+  .brandmark{font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:.01em}
+  .home-link{font-size:12px;font-weight:600;color:rgba(251,246,236,.7);text-decoration:none;letter-spacing:.02em}
+  .home-link:hover{color:var(--paper)}
+
+  .progress{display:flex;gap:5px;padding:8px 2px 2px}
+  .pdot{flex:1;height:3px;border-radius:9px;background:rgba(251,246,236,.2)}
+  .pdot.done{background:rgba(244,230,200,.85)}
+  .pdot.cur{background:var(--amber)}
+
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0 8px}
+  .card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);padding:26px 22px;animation:rise .5s cubic-bezier(.2,.7,.3,1)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .step-eyebrow{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate-soft);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .step-eyebrow .num{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--amber-deep);text-transform:none;letter-spacing:0}
+  h1.q{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.22;letter-spacing:-.01em;margin:0 0 14px;color:var(--ink)}
+  h1.q em{font-style:italic;color:var(--rose-deep)}
+  .lede{font-size:15px;line-height:1.62;color:var(--ink-soft);margin:0 0 6px}
+  .lede + .lede{margin-top:12px}
+  .soft{color:var(--slate-soft);font-style:italic}
+
+  .pills{display:flex;flex-direction:column;gap:9px;margin:18px 0 4px}
+  .pill{border:1px solid var(--sand-2);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font-size:14.5px;color:var(--ink);cursor:pointer;transition:border-color .15s, background .15s, transform .12s;line-height:1.4}
+  .pill:hover{border-color:var(--slate-soft)}
+  .pill:active{transform:scale(.99)}
+  .pill.sel{border-color:var(--slate);background:var(--sand);box-shadow:inset 0 0 0 1px var(--slate)}
+  .pill .pt{font-weight:600}
+  .pill .ps{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;font-weight:400}
+
+  .signrow{display:flex;align-items:flex-start;gap:11px;border:1px solid var(--sand-2);background:#fff;border-radius:14px;padding:13px 16px;font-size:14.5px;color:var(--ink);line-height:1.4}
+  .signrow .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--amber);margin-top:7px}
+
+  .reveal{margin-top:18px;border-top:1px solid var(--sand-2);padding-top:16px;animation:rise .45s ease}
+  .reveal .rl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+  .reveal .rl.wound{color:var(--rose-deep)}
+  .reveal .rl.belief{color:var(--slate)}
+  .reveal .rl.body{color:var(--amber-deep)}
+  .reveal .rv{font-family:var(--serif);font-size:21px;line-height:1.38;color:var(--ink);font-style:italic;margin-bottom:14px}
+  .reveal .rv:last-child{margin-bottom:0}
+
+  /* moment carousel nav, lets people move between selected wounds without a full page change */
+  .wnav{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 6px 9px 10px;background:var(--sand);border-radius:14px}
+  .wnav-arrow{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--sand-2);display:grid;place-items:center;font-size:17px;line-height:1;color:var(--slate);cursor:pointer;transition:opacity .15s, transform .12s}
+  .wnav-arrow:active{transform:scale(.93)}
+  .wnav-arrow:disabled{opacity:.3;cursor:default}
+  .wnav-mid{flex:1;min-width:0;text-align:center}
+  .wnav-label{font-size:12.5px;color:var(--ink-soft);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .wnav-dots{display:flex;justify-content:center;gap:5px;margin-top:6px}
+  .wnav-dot{width:6px;height:6px;border-radius:50%;background:var(--sand-2);cursor:pointer;transition:background .15s, transform .15s}
+  .wnav-dot.cur{background:var(--amber-deep);transform:scale(1.25)}
+
+  .bodymap{display:flex;gap:14px;align-items:center;margin:16px 0 2px;background:var(--sand);border-radius:16px;padding:14px 16px}
+  .bodymap svg{width:54px;height:120px;flex:0 0 auto}
+  .bodymap .bm-t{font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .bodymap .bm-t b{color:var(--amber-deep)}
+  .spot{fill:var(--amber);opacity:0;transform-origin:center;animation:pulse 3s ease-in-out infinite}
+  .spot.on{opacity:.9}
+  @keyframes pulse{0%,100%{opacity:.45}50%{opacity:.95}}
+
+  .ways{display:flex;flex-direction:column;gap:10px;margin:16px 0 2px}
+  .way{border:1px solid var(--sand-2);background:#fff;border-radius:14px;padding:14px 16px}
+  .way .wt{font-weight:600;font-size:14.5px;color:var(--slate);display:flex;align-items:center;gap:9px}
+  .way .wt .ic{width:26px;height:26px;border-radius:8px;background:var(--sand);display:grid;place-items:center;flex:0 0 auto;color:var(--amber-deep)}
+  .way .wt .ic svg{width:15px;height:15px}
+  .way .wd{font-size:13px;color:var(--ink-soft);margin-top:6px;line-height:1.5}
+
+  .structure{margin:14px 0 2px}
+  .srow{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--sand-2)}
+  .srow:first-child{border-top:none}
+  .srow .sk{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--amber-deep);flex:0 0 78px;padding-top:1px}
+  .srow .sv{font-size:13.5px;color:var(--ink);line-height:1.5}
+
+  .breathbox{margin:18px 0 4px;text-align:center;background:var(--sand);border-radius:18px;padding:20px}
+  .bcircle{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 10px;
+    animation:bc 11s ease-in-out infinite;box-shadow:0 8px 30px rgba(92,123,124,.28)}
+  .bcircle::before,.bcircle::after{content:"";position:absolute;inset:0;border-radius:50%;
+    background-image:radial-gradient(circle at 35% 30%, #ffffffaa, transparent 45%), var(--g)}
+  .bcircle::before{--g:linear-gradient(140deg,#7CA8AC,#5C7B7C);opacity:1;animation:fadeCool 11s ease-in-out infinite}
+  .bcircle::after{--g:linear-gradient(140deg,var(--amber),var(--rose));opacity:0;animation:fadeWarm 11s ease-in-out infinite}
+  @keyframes bc{0%,100%{transform:scale(.8)}46%,54%{transform:scale(1.06)}}
+  @keyframes fadeCool{0%,100%{opacity:1}46%,54%{opacity:0}}
+  @keyframes fadeWarm{0%,100%{opacity:0}46%,54%{opacity:1}}
+  .bword{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--slate)}
+  .blabel{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+  .blabel .in{color:var(--ink-soft);opacity:.5;animation:litWarm 11s ease-in-out infinite}
+  .blabel .out{color:var(--slate-soft);animation:litCool 11s ease-in-out infinite}
+  @keyframes litCool{0%,100%{color:var(--slate);opacity:1}46%,54%{color:var(--slate-soft);opacity:.45}}
+  @keyframes litWarm{0%,100%{color:var(--ink-soft);opacity:.45}46%,54%{color:var(--amber-deep);opacity:1}}
+
+  .note{font-size:12.5px;color:var(--ink-soft);line-height:1.55;background:var(--sand);border-radius:12px;padding:12px 14px;margin-top:16px}
+  .note b{color:var(--rose-deep)}
+
+  .qa{margin:14px 0 2px}
+  .qa-item{border-top:1px solid var(--sand-2)}
+  .qa-item:first-child{border-top:none}
+  .qa-q{width:100%;text-align:left;padding:14px 2px;font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--slate);cursor:pointer;display:flex;align-items:flex-start;gap:10px;line-height:1.35}
+  .qa-q .chev{flex:0 0 auto;margin-top:3px;transition:transform .25s;color:var(--amber-deep)}
+  .qa-q.open .chev{transform:rotate(90deg)}
+  .qa-a{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:14px;color:var(--ink-soft);line-height:1.6}
+  .qa-a .inner{padding:0 2px 16px}
+  .qa-a p{margin:0 0 9px}
+  .qa-a p:last-child{margin-bottom:0}
+  .qa-a b{color:var(--slate)}
+
+  /* ---- full map (reference table) ---- */
+  .maphead{text-align:center;color:var(--paper);padding:8px 6px 4px}
+  .maphead h1{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
+  .maphead h1 em{font-style:italic;color:var(--amber)}
+  .maphead p{font-size:13.5px;color:rgba(251,246,236,.8);max-width:440px;margin:0 auto;line-height:1.5}
+  .mapcard{background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:6px 6px;margin-top:14px;overflow:hidden}
+  .mrow{padding:16px 14px;border-top:1px solid var(--sand-2)}
+  .mrow:first-child{border-top:none}
+  .mrow .moment{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--slate);line-height:1.3;margin-bottom:10px;display:flex;gap:9px;align-items:baseline}
+  .mrow .moment .dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--amber);margin-top:6px}
+  .mgrid{display:grid;grid-template-columns:1fr;gap:8px}
+  .mcell{font-size:13px;line-height:1.5}
+  .mcell .lab{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:2px}
+  .mcell.wound .lab{color:var(--rose-deep)} .mcell.belief .lab{color:var(--slate-soft)}
+  .mcell.show .lab{color:var(--ink-soft)} .mcell.stress .lab{color:var(--ink-soft)}
+  .mcell.body .lab{color:var(--amber-deep)}
+  .mcell .val{color:var(--ink)}
+  .mcell.belief .val{font-style:italic}
+  .mcell .val b{color:var(--amber-deep);font-weight:600}
+  .mapline{font-size:13px;color:rgba(251,246,236,.92);text-align:center;line-height:1.6;max-width:480px;margin:16px auto 2px;font-style:italic}
+  @media(min-width:680px){
+    .mgrid{grid-template-columns:1fr 1fr;gap:8px 18px}
+    .mcell.wound{grid-column:1} .mcell.belief{grid-column:2}
+  }
+
+  .paper-prompt{font-size:13px;color:var(--slate);background:rgba(46,74,78,.06);border:1px dashed var(--slate-soft);border-radius:12px;padding:12px 14px;margin-top:16px;line-height:1.55}
+  .paper-prompt b{font-weight:600}
+
+  /* nav */
+  .nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:18px 2px max(20px,env(safe-area-inset-bottom))}
+  .btn{border:none;border-radius:99px;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:transform .12s, background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--amber);color:#3a2c14;padding:14px 26px;flex:1;box-shadow:0 6px 18px rgba(212,154,90,.35)}
+  .btn-primary:hover{background:var(--amber-deep);color:#fff}
+  .btn-ghost{background:rgba(251,246,236,.14);color:rgba(251,246,236,.92);padding:14px 20px;backdrop-filter:blur(4px)}
+  .btn-ghost:hover{background:rgba(251,246,236,.22)}
+  .btn[disabled]{opacity:.4;pointer-events:none}
+
+  /* intro + closing full screens */
+  .veil{text-align:center;color:var(--paper);padding:30px 6px}
+  .veil h1{font-family:var(--serif);font-weight:400;font-size:33px;line-height:1.16;margin:0 0 16px;letter-spacing:-.01em}
+  .veil h1 em{font-style:italic;color:var(--amber)}
+  .veil p{font-size:15.5px;line-height:1.6;color:rgba(251,246,236,.85);max-width:420px;margin:0 auto 14px}
+  .veil .tiny{font-size:12.5px;color:rgba(251,246,236,.6);max-width:380px;margin:20px auto 0;line-height:1.55}
+
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="tide t3"></div>
+  <div class="tide t2"></div>
+  <div class="tide"></div>
+  <div id="motes"></div>
+</div>
+
+<div id="app">
+  <div class="topbar">
+    <div class="brandmark">What your body carries</div>
+    <a class="home-link" href="index.html">&larr; All tools</a>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <main id="main"></main>
+  <div class="nav" id="nav"></div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function el(t,c,html){var e=document.createElement(t);if(c)e.className=c;if(html!=null)e.innerHTML=html;return e;}
+
+  /* ---------- drifting motes ---------- */
+  (function motes(){
+    var box=document.getElementById("motes");
+    for(var i=0;i<14;i++){
+      var m=el("div","mote");
+      var s=2+Math.random()*4;
+      m.style.width=m.style.height=s+"px";
+      m.style.left=(Math.random()*100)+"%";
+      m.style.bottom="-10px";
+      m.style.animationDuration=(16+Math.random()*20)+"s";
+      m.style.animationDelay=(-Math.random()*30)+"s";
+      box.appendChild(m);
+    }
+  })();
+
+  /* ---------- the moment → wound → belief → pattern → body data ---------- */
+  var MOMENTS=[
+    {m:"I was yelled at, or shamed in front of others",
+     wound:"Public shame, being exposed, too visible, with nowhere to hide.",
+     belief:"\u201cIt isn't safe to be seen, or to speak up.\u201d",
+     pattern:"Avoiding attention, staying quiet in groups, not taking credit, shrinking when eyes turn to you.",
+     body:"throat", bodyText:"the <b>throat and neck</b>, tightening right before you'd speak"},
+    {m:"I was constantly compared to others",
+     wound:"Never quite enough as I was, always measured against someone.",
+     belief:"\u201cMy worth depends on being better than others.\u201d",
+     pattern:"Never satisfied, quietly competitive, deflated by other people's wins, can't rest in 'good enough'.",
+     body:"chest", bodyText:"the <b>chest and shoulders</b>, carried tension that never fully drops"},
+    {m:"I grew up around constant conflict or fighting",
+     wound:"No safety, always bracing, walking on eggshells.",
+     belief:"\u201cConflict is dangerous; I must keep everyone calm.\u201d",
+     pattern:"Can't say no, over-apologizing, smoothing things over at your own expense, freezing when voices rise.",
+     body:"abdomen", bodyText:"the <b>stomach</b>, clenching at the first sign of tension"},
+    {m:"I was rejected or abandoned by people I trusted",
+     wound:"Sudden, unexplained rejection, left without knowing why.",
+     belief:"\u201cPeople leave. Don't get too attached.\u201d",
+     pattern:"Pushing people away before they can leave, or holding on too tightly and anxiously.",
+     body:"chest", bodyText:"the <b>chest</b>, a tightening or dropping feeling when someone pulls away"},
+    {m:"I was criticized or mocked for how I looked",
+     wound:"Body shame, feeling there was something wrong with me.",
+     belief:"\u201cSomething's wrong with me; I have to hide it.\u201d",
+     pattern:"Hiding, avoiding photos, harsh self-talk, discomfort when seen or complimented.",
+     body:"chest", bodyText:"the <b>chest and posture</b>, collapsing or shrinking inward"},
+    {m:"I had to grow up too fast, or take care of others",
+     wound:"No one held me, I had to hold everything myself.",
+     belief:"\u201cI can only rely on myself; asking is weak.\u201d",
+     pattern:"Over-functioning, unable to ask for help, quietly exhausted, resentful but silent.",
+     body:"neck", bodyText:"the <b>shoulders and neck</b>, the chronic bracing of carrying it all"},
+    {m:"My feelings were ignored or dismissed when I was upset",
+     wound:"My emotions didn't get met, so I learned to swallow them.",
+     belief:"\u201cMy feelings are a burden; I should hide them.\u201d",
+     pattern:"Self-silencing, calm on the outside while clenched inside, resentment turned inward.",
+     body:"throat", bodyText:"the <b>throat and gut</b>, where the swallowed voice lives"},
+    {m:"Something frightening or unsafe happened that I couldn't stop",
+     wound:"Powerlessness, no safety, even where there should have been.",
+     belief:"\u201cThe world isn't safe; I must stay on guard.\u201d",
+     pattern:"Hypervigilance, reading every room, never fully relaxing, startling easily, guarded trust.",
+     body:"whole", bodyText:"the <b>whole body</b>, a nervous system that never quite stands down"},
+    {m:"I was praised or loved only when I achieved something",
+     wound:"Loved for doing, not for being. Approval had to be earned.",
+     belief:"\u201cI'm only valuable when I'm performing.\u201d",
+     pattern:"Overworking, can't rest without guilt, empty after every win, worth tied to output.",
+     body:"chest", bodyText:"the <b>chest and shoulders</b>, a body that can't put the load down"},
+    {m:"I was the one who held everyone else together",
+     wound:"My own needs came last. No one was holding me.",
+     belief:"\u201cMy needs don't matter; I exist to carry others.\u201d",
+     pattern:"Over-giving, exhausted, resentful but silent, unable to receive, a lost sense of my own wants.",
+     body:"neck", bodyText:"the <b>shoulders and neck</b>, the weight of carrying everyone"},
+    {m:"None of these fit, but I know the feeling",
+     wound:"Something happened, or kept happening, that taught your body to brace, even if you can't name it cleanly yet.",
+     belief:"There's a quiet rule you live by that you haven't put into words. That's okay. It can surface slowly.",
+     pattern:"You might notice it as a reaction bigger than the moment deserves, or a situation you keep avoiding without quite knowing why.",
+     body:"whole", bodyText:"wherever you tend to feel it: your chest, gut, throat, or shoulders. Let your body show you"}
+  ];
+
+  /* body silhouette with highlight regions */
+  function bodySVG(region){
+    function on(r){return region===r?' on':'';}
+    function whole(r){return region==="whole"?' on':'';}
+    return '<svg viewBox="0 0 60 132" fill="none" aria-hidden="true">'+
+      '<g stroke="#5C7B7C" stroke-width="1.4" fill="#EAE0CE">'+
+      '<circle cx="30" cy="13" r="9"/>'+
+      '<path d="M30 22 C20 22 18 28 18 36 L18 64 C18 70 20 74 20 74 L18 104 L24 104 L27 78 L33 78 L36 104 L42 104 L40 74 C40 74 42 70 42 64 L42 36 C42 28 40 22 30 22 Z"/>'+
+      '</g>'+
+      '<circle class="spot'+on("throat")+whole()+'" cx="30" cy="24" r="5"/>'+
+      '<ellipse class="spot'+on("chest")+whole()+'" cx="30" cy="40" rx="11" ry="8"/>'+
+      '<ellipse class="spot'+on("abdomen")+whole()+'" cx="30" cy="58" rx="9" ry="8"/>'+
+      '<ellipse class="spot'+on("neck")+whole()+'" cx="30" cy="28" rx="12" ry="5"/>'+
+      '</svg>';
+  }
+
+  var RELEASE=[
+    {icon:'<path d="M4 12c4 0 4-5 8-5s4 5 8 5"/><path d="M4 17c4 0 4-4 8-4s4 4 8 4"/>',
+     t:"Let the body discharge it",
+     d:"Long, slow exhales (longer out than in). Shake your hands and arms loose. Walk it off. The body stored energy for a threat it never got to act on, movement tells it the danger has passed."},
+    {icon:'<path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16z"/><path d="M12 12v-4"/>',
+     t:"The 90-second wave",
+     d:"When a feeling surges, it physically passes in about 90 seconds, if you don't feed it with the story. Feel where it sits in your body, breathe, and let it move through without replaying what happened."},
+    {icon:'<path d="M4 19V5l8 4 8-4v14l-8-4-8 4z"/>',
+     t:"Put it on paper",
+     d:"Write what you never got to say, even a letter to the person you'll never send. Naming a feeling on paper measurably calms the alarm. The closed notebook tells the body: it's out of me now."},
+    {icon:'<path d="M12 3v18"/><path d="M5 10c0-4 3-6 7-6M19 10c0-4-3-6-7-6"/>',
+     t:"Let the tears come",
+     d:"Crying isn't weakness, emotional tears release stress chemicals and switch on the body's calming system. The relief afterward is real physiology, not imagination."},
+    {icon:'<circle cx="12" cy="12" r="9"/><path d="M8 13s1.5 2 4 2 4-2 4-2"/>',
+     t:"Teach the body a new ending",
+     d:"Do the small, safe version of what the old wound feared, speak up once, rest without earning it, ask for help. Each time, the body collects proof the old fear isn't true now."}
+  ];
+
+  var STRUCTURE=[
+    {k:"Each day", v:"A few minutes of body-based meditation, ideally on waking, a body scan or slow breathing, letting the body settle rather than forcing the mind blank. One body check, \u201cwhere am I braced right now?\u201d Catch one reaction and name it."},
+    {k:"Each week", v:"One quiet writing session on a pattern you noticed, the moment, the wound, the belief, where it showed up this week. One unsent letter, if something is asking to come out."},
+    {k:"In the moment", v:"The 90-second wave. One long exhale. Name it: \u201cthis is the old pattern, not now.\u201d Drop the shoulders."},
+    {k:"Over time", v:"Each time the old belief fires and you choose even slightly differently, you wear a new groove. Notice those moments, they are the real progress, more than how any single day feels."}
+  ];
+
+  /* ---------- journey definition ---------- */
+  var selected=[], wcursor=0;
+  var STEPS=[
+    {kind:"intro"},
+    {kind:"signs"},
+    {kind:"moment"},
+    {kind:"wound"},
+    {kind:"belief"},
+    {kind:"pattern"},
+    {kind:"bodymap"},
+    {kind:"stress"},
+    {kind:"release"},
+    {kind:"structure"},
+    {kind:"questions"},
+    {kind:"map"},
+    {kind:"closing"}
+  ];
+  // steps that count for the progress bar (exclude intro/closing)
+  var CORE_START=1, CORE_END=9;
+  var idx=0;
+
+  var main=document.getElementById("main"),
+      nav=document.getElementById("nav"),
+      prog=document.getElementById("progress");
+
+  function setWarm(v){document.documentElement.style.setProperty("--warm", v);}
+
+  function renderProgress(){
+    prog.innerHTML="";
+    for(var i=CORE_START;i<=CORE_END;i++){
+      var d=el("div","pdot");
+      if(i<idx)d.classList.add("done");
+      if(i===idx)d.classList.add("cur");
+      prog.appendChild(d);
+    }
+    prog.classList.toggle("hidden", idx<CORE_START||idx>CORE_END);
+  }
+
+  function navButtons(backOK, nextLabel, nextOK, nextFn, backFn){
+    nav.innerHTML="";
+    if(backOK){
+      var b=el("button","btn btn-ghost","Back");
+      b.addEventListener("click",backFn||function(){idx--;render();});
+      nav.appendChild(b);
+    }
+    var n=el("button","btn btn-primary",nextLabel);
+    if(!nextOK)n.setAttribute("disabled","");
+    n.addEventListener("click",nextFn||function(){idx++;render();});
+    nav.appendChild(n);
+  }
+
+  function buildCarouselBar(){
+    var n=selected.length;
+    var bar=el("div","wnav");
+    var prev=el("button","wnav-arrow","‹");
+    prev.type="button";
+    if(wcursor<=0)prev.setAttribute("disabled","");
+    prev.addEventListener("click",function(){ if(wcursor>0){wcursor--;render();} });
+    var mid=el("div","wnav-mid");
+    mid.appendChild(el("div","wnav-label","For “"+MOMENTS[selected[wcursor]].m.toLowerCase()+"” · "+(wcursor+1)+" of "+n));
+    var dots=el("div","wnav-dots");
+    for(var i=0;i<n;i++){
+      var d=el("span","wnav-dot"+(i===wcursor?" cur":""));
+      (function(ix){ d.addEventListener("click",function(){ wcursor=ix; render(); }); })(i);
+      dots.appendChild(d);
+    }
+    mid.appendChild(dots);
+    var next=el("button","wnav-arrow","›");
+    next.type="button";
+    if(wcursor>=n-1)next.setAttribute("disabled","");
+    next.addEventListener("click",function(){ if(wcursor<n-1){wcursor++;render();} });
+    bar.appendChild(prev);bar.appendChild(mid);bar.appendChild(next);
+    return bar;
+  }
+
+  function attachSwipe(cardEl){
+    var sx=0, sy=0, dx=0, dy=0, tracking=false;
+    cardEl.addEventListener("touchstart",function(e){
+      if(!e.touches||e.touches.length!==1)return;
+      sx=e.touches[0].clientX; sy=e.touches[0].clientY; dx=0; dy=0; tracking=true;
+    },{passive:true});
+    cardEl.addEventListener("touchmove",function(e){
+      if(!tracking||!e.touches||e.touches.length!==1)return;
+      dx=e.touches[0].clientX-sx; dy=e.touches[0].clientY-sy;
+    },{passive:true});
+    cardEl.addEventListener("touchend",function(){
+      if(!tracking)return; tracking=false;
+      if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)){
+        if(dx<0 && wcursor<selected.length-1){wcursor++;render();}
+        else if(dx>0 && wcursor>0){wcursor--;render();}
+      }
+    });
+  }
+
+  function render(){
+    var step=STEPS[idx];
+    main.innerHTML="";
+    // warmth grows across the journey
+    var warmth = Math.max(0, Math.min(1, (idx-2)/ (STEPS.length-3)));
+    setWarm(warmth.toFixed(2));
+    renderProgress();
+
+    if(step.kind==="intro"){
+      var v=el("div","veil");
+      v.innerHTML='<h1>Some things the mind has finished with, the <em>body is still holding.</em></h1>'+
+        '<p>This is a slow, private walk through one of them, from the moment it began, to the belief it left, to where it still lives in your body, and how it starts to release.</p>'+
+        '<p class="soft" style="color:rgba(251,246,236,.7)">There are no right answers here. Only noticing.</p>'+
+        '<p class="tiny">Go gently. If something feels like too much, you can stop, breathe, and come back. For deep or frightening wounds, this is a companion to support from a good therapist, not a replacement for it.</p>';
+      main.appendChild(v);
+      navButtons(false, "Begin", true);
+      return;
+    }
+
+    if(step.kind==="signs"){
+      var c=el("div","card");
+      c.innerHTML='<div class="step-eyebrow"><span class="num">first</span> how the body raises its hand</div>'+
+        '<h1 class="q">Before you find the cause, you notice the <em>signs.</em></h1>'+
+        '<p class="lede">The body usually speaks before the mind understands. Do any of these feel familiar?</p>';
+      var signs=[
+        "I feel guilty resting, like I should always be doing something",
+        "My body is tired, but my mind keeps pushing",
+        "Small decisions feel heavy",
+        "I can't fully enjoy good moments, part of me waits for the next problem",
+        "Small things trigger irritation or overwhelm",
+        "Even after sleep, I don't feel restored",
+        "I look calm on the outside, but inside I'm braced"
+      ];
+      var list=el("div","pills");
+      signs.forEach(function(s){ list.appendChild(el("div","signrow",'<span class="dot"></span><span>'+s+'</span>')); });
+      c.appendChild(list);
+      c.appendChild(el("div","note","These aren't flaws or weakness. Together they're one thing with a real name: a <b>nervous system stuck in survival mode</b>, braced for a threat that, most of the time, has already passed. The good news in that: a body that learned to brace can also learn to settle."));
+      main.appendChild(c);
+      navButtons(true, "Continue", true);
+      return;
+    }
+
+    if(step.kind==="moment"){
+      var c2=el("div","card");
+      c2.innerHTML='<div class="step-eyebrow"><span class="num">then</span> the moment it began</div>'+
+        '<h1 class="q">When did your body first learn to <em>brace?</em></h1>'+
+        '<p class="lede">A wound usually starts in a moment, or a theme repeated many times. Tap any that tighten something as you read them. We\'ll gently walk through each one you pick.</p>';
+      var list2=el("div","pills");
+      MOMENTS.forEach(function(moItem,i){
+        var p=el("button","pill"+(selected.indexOf(i)>=0?" sel":""),'<span class="pt" style="font-weight:400">'+moItem.m+'</span>');
+        p.addEventListener("click",function(){
+          var at=selected.indexOf(i);
+          if(at>=0)selected.splice(at,1);else selected.push(i);
+          render();
+        });
+        list2.appendChild(p);
+      });
+      c2.appendChild(list2);
+      if(selected.length>1){
+        c2.appendChild(el("p","lede soft","You picked "+selected.length+". That makes sense, wounds rarely come alone. We'll go through each one, and you can swipe or tap through between them at any point."));
+      }
+      main.appendChild(c2);
+      navButtons(true, selected.length>1?"Begin":"Continue", selected.length>0, function(){
+        wcursor=0; idx++; render();
+      });
+      return;
+    }
+
+    var mo = selected.length ? MOMENTS[selected[wcursor]] : MOMENTS[0];
+    var multi = selected.length>1;
+
+    if(step.kind==="wound"){
+      var c3=el("div","card");
+      c3.innerHTML='<div class="step-eyebrow"><span class="num">the wound</span> what it felt like</div>';
+      if(multi)c3.appendChild(buildCarouselBar());
+      var b3=el("div");
+      b3.innerHTML='<h1 class="q">Underneath the moment was a <em>feeling</em>, too big to hold back then.</h1>'+
+        '<div class="reveal"><div class="rl wound">The wound</div><div class="rv">'+mo.wound+'</div></div>'+
+        '<p class="lede" style="margin-top:16px">A young you felt this fully, with no way to process it yet. So the body did the only thing it could, it stored it, and built something to keep it from happening again.</p>';
+      c3.appendChild(b3);
+      main.appendChild(c3);
+      if(multi)attachSwipe(c3);
+      navButtons(true, "What it built", true);
+      return;
+    }
+
+    if(step.kind==="belief"){
+      var c4=el("div","card");
+      c4.innerHTML='<div class="step-eyebrow"><span class="num">the belief</span> the rule it wrote</div>';
+      if(multi)c4.appendChild(buildCarouselBar());
+      var b4=el("div");
+      b4.innerHTML='<h1 class="q">To stay safe, you formed a quiet <em>belief.</em></h1>'+
+        '<div class="reveal"><div class="rl belief">The belief</div><div class="rv">'+mo.belief+'</div></div>'+
+        '<p class="lede" style="margin-top:16px">You didn\'t choose it on purpose. It was protection, a young mind\'s best attempt to make sure that wound never happened again.</p>'+
+        '<p class="lede">And for a while, it may even have worked. That\'s why it stayed.</p>';
+      c4.appendChild(b4);
+      main.appendChild(c4);
+      if(multi)attachSwipe(c4);
+      navButtons(true, "Where it shows up", true);
+      return;
+    }
+
+    if(step.kind==="pattern"){
+      var c5=el("div","card");
+      c5.innerHTML='<div class="step-eyebrow"><span class="num">the pattern</span> years later</div>';
+      if(multi)c5.appendChild(buildCarouselBar());
+      var b5=el("div");
+      b5.innerHTML='<h1 class="q">That belief never left. It quietly <em>runs things.</em></h1>'+
+        '<p class="lede">Long after the moment, the belief keeps shaping how you act, usually without you noticing it\'s there:</p>'+
+        '<div class="reveal"><div class="rl belief">How it tends to show up</div><div class="rv" style="font-size:17px">'+mo.pattern+'</div></div>'+
+        '<p class="lede" style="margin-top:16px">The belief that once <em>protected</em> you now <span class="soft">runs</span> you. Seeing it is the turning point, a pattern you can see is one you can finally change. A pattern in the dark just repeats.</p>';
+      c5.appendChild(b5);
+      main.appendChild(c5);
+      if(multi)attachSwipe(c5);
+      navButtons(true, "Where it lives", true);
+      return;
+    }
+
+    if(step.kind==="bodymap"){
+      var c6=el("div","card");
+      c6.innerHTML='<div class="step-eyebrow"><span class="num">the body</span> the same wound, in another language</div>';
+      if(multi)c6.appendChild(buildCarouselBar());
+      var b6=el("div");
+      b6.innerHTML='<h1 class="q">The belief is the story the mind tells. The <em>tension is that same story, held in the body.</em></h1>';
+      c6.appendChild(b6);
+      var bm=el("div","bodymap");
+      bm.innerHTML=bodySVG(mo.body)+'<div class="bm-t">Many people carry this one in '+mo.bodyText+'. <br><br>See what\'s true for <b>you</b>, your body is the real map, this is only a prompt.</div>';
+      c6.appendChild(bm);
+      c6.appendChild(el("p","lede",'This is a gift, not just a symptom: you can\'t always catch a belief firing, but you <em>can</em> feel your body tighten. That tightening becomes your early signal that the old pattern just woke up.'));
+      main.appendChild(c6);
+      if(multi)attachSwipe(c6);
+      navButtons(true, "Why it stays", true);
+      return;
+    }
+
+    if(step.kind==="stress"){
+      var c7=el("div","card");
+      c7.innerHTML='<div class="step-eyebrow"><span class="num">why it stays</span> survival mode</div>'+
+        '<h1 class="q">The body kept bracing, so bracing became <em>normal.</em></h1>'+
+        '<p class="lede">Every time something resembled that first moment, your nervous system treated it as the same emergency. Stay braced long enough, and the body forgets how to fully stand down. That constant low alert <em>is</em> chronic stress.</p>'+
+        '<p class="lede">The mind may have moved on. The body, on its older and faster circuit, didn\'t get the message, because it doesn\'t listen to logic. It listens to safety, felt physically, again and again.</p>'+
+        '<div class="note">This is why you can\'t just think your way out. The thinking brain and the survival body are two different systems. To settle the body, you have to speak its language, <b>through the body itself.</b></div>';
+      main.appendChild(c7);
+      navButtons(true, "How it releases", true);
+      return;
+    }
+
+    if(step.kind==="release"){
+      var c8=el("div","card");
+      c8.innerHTML='<div class="step-eyebrow"><span class="num">release</span> speaking the body\'s language</div>'+
+        '<h1 class="q">You don\'t talk it out in public. You <em>let it move.</em></h1>'+
+        '<p class="lede">Releasing isn\'t one dramatic moment. It\'s small, repeatable ways of telling the body the danger has passed:</p>';
+      var ways=el("div","ways");
+      RELEASE.forEach(function(w){
+        ways.appendChild(el("div","way",
+          '<div class="wt"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+w.icon+'</svg></span>'+w.t+'</div>'+
+          '<div class="wd">'+w.d+'</div>'));
+      });
+      c8.appendChild(ways);
+      c8.appendChild(el("div","paper-prompt",'<b>On paper, when you\'re ready:</b> write the moment, the wound, and the belief in your own words. Then one line to the belief itself, thank it for protecting you, and tell it you can take it from here.'));
+      main.appendChild(c8);
+      navButtons(true, "Make it a practice", true);
+      return;
+    }
+
+    if(step.kind==="structure"){
+      var c9=el("div","card");
+      c9.innerHTML='<div class="step-eyebrow"><span class="num">the practice</span> release is a rhythm, not a one-time thing</div>'+
+        '<h1 class="q">An old groove isn\'t erased once. A new one is <em>worn in slowly.</em></h1>'+
+        '<p class="lede">Some days the old belief returns. That\'s not failure, that\'s the real shape of healing. What changes things is a gentle, repeated rhythm:</p>';
+      var st=el("div","structure");
+      STRUCTURE.forEach(function(s){
+        st.appendChild(el("div","srow",'<div class="sk">'+s.k+'</div><div class="sv">'+s.v+'</div>'));
+      });
+      c9.appendChild(st);
+      // breathing moment
+      var bb=el("div","breathbox");
+      bb.innerHTML='<div class="blabel"><span class="in">breathe in</span> &nbsp;·&nbsp; <span class="out">breathe out</span></div><div class="bcircle"></div><div class="bword">slow in, longer out, let the colour turn with your breath</div>';
+      c9.appendChild(bb);
+      main.appendChild(c9);
+      navButtons(true, "Questions you might have", true);
+      return;
+    }
+
+    if(step.kind==="questions"){
+      var cq=el("div","card");
+      cq.innerHTML='<div class="step-eyebrow"><span class="num">before you go</span> questions people often ask</div>'+
+        '<h1 class="q">A few honest answers, for the doubts that <em>tend to come up.</em></h1>';
+      var QA=[
+        {q:"How long does this take to heal?",
+         a:"<p>There's no fixed number, and anyone who gives you one is guessing. But a realistic shape: small shifts, sleeping a little better, catching a reaction, in <b>weeks</b> of gentle practice. The baseline genuinely changing over <b>months</b>. And if it's rooted in deep or early wounds, often <b>a year or more</b>, ideally with support.</p><p>It's slow because you're not learning a fact, you're re-teaching a body. That only happens through repetition, the way a muscle changes, not in one session.</p>"},
+        {q:"Once I heal, do the triggers disappear?",
+         a:"<p>Not quite, and this is the honest part. The old trigger may still flicker, you'll still feel a small spark when something echoes the original wound. What changes is what happens <b>after</b> the spark.</p><p>Before: trigger, instant reaction, hours of spiral. After the work: trigger, a pause, and a choice. The gap widens. The feeling passes faster. It finds less to grip. You're not aiming to feel nothing, you're aiming to no longer be run by it.</p>"},
+        {q:"When someone treats me badly, how should I react?",
+         a:"<p>Their behaviour is theirs, not yours to fix or absorb. Your reaction is the part that's actually yours.</p><p>In the moment: one long exhale to buy the gap, name it silently (\u201cthis is the old pattern, not now\u201d), and remember silence is a complete answer, you don't have to respond immediately. Afterward, the useful question: <b>why did this one land so hard?</b> A reaction far bigger than the moment is usually pointing at an older wound, not the person in front of you.</p>"},
+        {q:"Does the wound have to be from childhood?",
+         a:"<p>No, but the life stage matters. <b>Childhood</b> wounds cut deepest, a young child can't reason \u201cthis isn't about me,\u201d so they store it as a fact about who they are. <b>Teenage</b> wounds shape identity and belonging, \u201cI have to fit in,\u201d \u201cI'm not enough among others.\u201d <b>Adult</b> wounds are more conscious and easier to process, because you can reason with them.</p><p>But here's the key: an adult wound that <b>echoes</b> a childhood one hits far harder than it should, because it lands on the old groove. That's why a reaction \u201ctoo big for the moment\u201d is such a reliable signpost to an earlier origin.</p>"},
+        {q:"Should I meditate? What kind?",
+         a:"<p>Yes, but the kind matters. For a body stuck in survival mode, the evidence favours <b>body-based</b> meditation, body scan, slow breathing, walking, or gentle yoga, where attention rests on physical sensation.</p><p>The honest caveat: classic \u201cempty your mind, sit perfectly still\u201d practice can sometimes <b>backfire</b> here, sitting alone with a braced body can amplify the alarm rather than calm it. And short-and-daily beats long-and-occasional, because you're training a reflex, not chasing a state. A few minutes on waking is the highest-value moment; something slow and kind before bed helps sleep.</p>"},
+        {q:"Why do therapists and doctors ask about marriage, children, new jobs?",
+         a:"<p>Because <b>life transitions press on old wounds.</b> A big change, marriage, a baby, a new job, a loss, a move, removes the structure you'd built around a wound and asks you to be someone slightly new. That's exactly when a dormant belief wakes up.</p><p>Becoming a parent can reopen your own childhood. A new role can trigger \u201cI'm only valuable when performing.\u201d Marriage can stir \u201cpeople leave.\u201d The transition didn't create the wound, it revealed it, by raising the stakes. That's why they ask: transitions are where the old patterns surface, and so they're also where the deepest healing becomes possible.</p>"}
+      ];
+      var acc=el("div","qa");
+      QA.forEach(function(item){
+        var it=el("div","qa-item");
+        var btn=el("button","qa-q",'<span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span><span>'+item.q+'</span>');
+        var ans=el("div","qa-a",'<div class="inner">'+item.a+'</div>');
+        btn.addEventListener("click",function(){
+          var open=btn.classList.toggle("open");
+          ans.style.maxHeight = open ? ans.firstChild.scrollHeight+24+"px" : "0";
+        });
+        it.appendChild(btn);it.appendChild(ans);acc.appendChild(it);
+      });
+      cq.appendChild(acc);
+      cq.appendChild(el("div","note","These are companions to the journey, not a clinical guide. For wounds that feel too heavy to hold alone, a good therapist is the fuller medicine, this walks beside that, it doesn't replace it."));
+      main.appendChild(cq);
+      navButtons(true, "Close gently", true, function(){
+        idx=STEPS.findIndex(function(s){return s.kind==="closing";});render();
+      });
+      return;
+    }
+
+    if(step.kind==="map"){
+      var STRESS=[
+        "Braces whenever attention turns toward them.",
+        "The body never reaches \u201cenough,\u201d so it stays switched on.",
+        "Flinches at the first hint of tension, long before it's real.",
+        "Low, constant scanning for signs someone is pulling away.",
+        "Tightens and shrinks whenever they feel looked at.",
+        "Never puts the load down, so the system never fully rests.",
+        "Holds everything in, so the activation never discharges.",
+        "Treats ordinary life as a series of emergencies, always on guard.",
+        "Can't rest without guilt, so the body stays in 'on' mode.",
+        "Carries everyone, so the nervous system never gets to stand down."
+      ];
+      var mh=el("div","maphead");
+      mh.innerHTML='<h1>The full map, <em>one wound at a time</em></h1>'+
+        '<p>Every path this journey can take, in one place. A reference to return to, not a diagnosis. Your own body is always the truer map.</p>';
+      main.appendChild(mh);
+      var mc=el("div","mapcard");
+      MOMENTS.forEach(function(mo,i){
+        if(mo.m.indexOf("None of these")>=0)return;
+        var bodyClean = mo.bodyText.replace(/<\/?b>/g,"");
+        var row=el("div","mrow",
+          '<div class="moment"><span class="dot"></span><span>'+mo.m.replace(/^I /,"\u201cI ")+'\u201d</span></div>'+
+          '<div class="mgrid">'+
+            '<div class="mcell wound"><span class="lab">Wound</span><span class="val">'+mo.wound+'</span></div>'+
+            '<div class="mcell belief"><span class="lab">Belief</span><span class="val">'+mo.belief+'</span></div>'+
+            '<div class="mcell show"><span class="lab">How it shows up</span><span class="val">'+mo.pattern+'</span></div>'+
+            '<div class="mcell stress"><span class="lab">Onset of chronic stress</span><span class="val">'+(STRESS[i]||"")+'</span></div>'+
+            '<div class="mcell body"><span class="lab">Where it often lives</span><span class="val">'+mo.bodyText.charAt(0).toUpperCase()+mo.bodyText.slice(1)+'</span></div>'+
+          '</div>');
+        mc.appendChild(row);
+      });
+      main.appendChild(mc);
+      var ml=el("div","mapline");
+      ml.innerHTML='The belief is the story the mind tells. The chronic stress is that same story, held in the body. One wound, two languages.';
+      main.appendChild(ml);
+      nav.innerHTML="";
+      var bk=el("button","btn btn-primary","Back to the journey");
+      bk.addEventListener("click",function(){idx=STEPS.findIndex(function(s){return s.kind==="closing";});render();});
+      nav.appendChild(bk);
+      renderProgress();
+      return;
+    }
+
+    if(step.kind==="closing"){
+      setWarm(1);
+      var v2=el("div","veil");
+      v2.innerHTML='<h1>What you carried, you can slowly <em>set down.</em></h1>'+
+        '<p>Not all at once. Not perfectly. Just a little lighter, a little more settled, one honest noticing at a time.</p>'+
+        '<p class="soft" style="color:rgba(251,246,236,.78)">The body that learned to brace is already learning to rest.</p>'+
+        '<p class="tiny">If this opened something heavy, please don\'t carry it alone, a trusted person or a good therapist can hold it with you. You deserve that support.</p>';
+      main.appendChild(v2);
+      nav.innerHTML="";
+      var again=el("button","btn btn-ghost","Walk it again");
+      again.addEventListener("click",function(){idx=0;selected=[];wcursor=0;render();});
+      var mapBtn=el("button","btn btn-ghost","See the full map");
+      mapBtn.addEventListener("click",function(){idx=STEPS.findIndex(function(s){return s.kind==="map";});render();});
+      var done=el("button","btn btn-primary","I'm complete for now");
+      done.addEventListener("click",function(){
+        main.innerHTML='<div class="veil"><h1 style="font-size:26px">Rest here as long as you like.</h1><p class="soft" style="color:rgba(251,246,236,.75)">The scene will keep breathing with you.</p></div>';
+        nav.innerHTML="";
+        renderProgress();
+      });
+      nav.appendChild(again);nav.appendChild(mapBtn);nav.appendChild(done);
+      return;
+    }
+  }
+
+  /* installable icon + manifest */
+  (function pwa(){try{
+    var cv=document.createElement("canvas");cv.width=cv.height=512;var x=cv.getContext("2d");
+    var g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,"#34565A");g.addColorStop(1,"#6E7F6E");
+    x.fillStyle=g;x.fillRect(0,0,512,512);
+    x.beginPath();x.arc(256,300,120,0,Math.PI*2);
+    var g2=x.createLinearGradient(140,180,380,420);g2.addColorStop(0,"#D49A5A");g2.addColorStop(1,"#C58B7E");
+    x.fillStyle=g2;x.fill();
+    var data=cv.toDataURL("image/png");
+    var l=document.createElement("link");l.rel="apple-touch-icon";l.href=data;document.head.appendChild(l);
+    var man={name:"What Your Body Carries",short_name:"Body Carries",start_url:".",display:"standalone",background_color:"#2E4A4E",theme_color:"#2E4A4E",icons:[{src:data,sizes:"512x512",type:"image/png"}]};
+    var mb=new Blob([JSON.stringify(man)],{type:"application/json"});var ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(mb);document.head.appendChild(ml);
+  }catch(e){}})();
+
+  render();
+})();
+</script>
+</body>
+</html>

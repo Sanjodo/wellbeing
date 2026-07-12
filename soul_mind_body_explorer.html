@@ -1,0 +1,1150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soul · Mind · Body</title>
+<meta name="theme-color" content="#FAF5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Soul Mind Body">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2A2438; --paper:#FAF5F0; --paper-2:#F3EBE3; --paper-3:#FFFFFF;
+    --muted:#8A8194; --line:#E8DDD3; --accent:#B06A8E; --accent-ink:#8C4F6E;
+    --accent-soft:rgba(176,106,142,.12);
+    --soul:#4A3F9E; --soul-d:#352C7A; --soul-l:#EEEDFE; --soul-ink:#4A3F9E;
+    --mind:#0F6E56; --mind-d:#0A5040; --mind-l:#E1F5EE; --mind-ink:#0F6E56;
+    --body:#8A3318; --body-d:#6B2611; --body-l:#FAECE7; --body-ink:#993C1D;
+    --amber:#7A4A0A; --amber-d:#5E3907; --amber-l:#FAEEDA; --amber-ink:#854F0B;
+    --gray:#44413E; --gray-d:#33312E; --gray-l:#EFEDE8;
+    --shadow:0 1px 2px rgba(42,36,56,.04), 0 10px 30px rgba(42,36,56,.08);
+    --r:18px;
+    --serif:"Fraunces",Georgia,serif; --sans:"Hanken Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+  #app{max-width:760px;margin:0 auto;min-height:100vh;min-height:100dvh;
+    background:radial-gradient(120% 40% at 50% -5%, rgba(176,106,142,.10), transparent 60%),var(--paper);
+    padding:0 0 60px;position:relative}
+  button{font-family:inherit;color:inherit;cursor:pointer;border:none;background:none}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+
+  .home-bar{padding:max(14px,env(safe-area-inset-top)) 22px 0}
+  .home-bar a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;letter-spacing:.02em}
+  .home-bar a:hover{color:var(--accent-ink)}
+  header.top{padding:14px 22px 8px;text-align:center}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1.title{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1.12;margin:6px 0 4px}
+  .sub{color:var(--muted);font-size:14px;max-width:460px;margin:0 auto;line-height:1.5}
+
+  /* breadcrumb */
+  .crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 20px 2px;font-size:13px}
+  .crumb{color:var(--accent-ink);font-weight:600;background:none;padding:3px 0}
+  .crumb.cur{color:var(--muted);font-weight:500;cursor:default}
+  .crumb-sep{color:var(--muted);opacity:.5}
+
+  main{padding:8px 16px 0}
+  .view{display:none}
+  .view.active{display:block;animation:fade .4s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .page-h{text-align:center;margin:10px 8px 6px}
+  .page-h .ph-t{font-family:var(--serif);font-size:23px;font-weight:500;line-height:1.2}
+  .page-h .ph-s{color:var(--muted);font-size:13.5px;margin-top:4px}
+
+  /* flow node card */
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0;margin:6px 0}
+  .node{width:100%;border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);position:relative;text-align:center;color:#fff}
+  .node.tap{cursor:pointer;transition:transform .15s, box-shadow .15s}
+  .node.tap:active{transform:scale(.985)}
+  .node.tap::after{content:"›";position:absolute;top:50%;right:16px;transform:translateY(-50%);font-size:26px;opacity:.5;line-height:1}
+  .node .n-t{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.2}
+  .node .n-s{font-size:13.5px;opacity:.86;margin-top:5px;line-height:1.45}
+  .node .n-lines{margin-top:9px;display:flex;flex-direction:column;gap:5px}
+  .node .n-li{font-size:13px;opacity:.92;line-height:1.45}
+
+  /* sub-boxes inside a layer node */
+  .subrow{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .subbox{flex:1 1 calc(50% - 5px);min-width:120px;border:1.4px solid rgba(255,255,255,.32);border-radius:12px;padding:11px 8px;text-align:center;cursor:pointer;transition:background .15s, transform .15s;background:rgba(255,255,255,.04)}
+  .subbox:active{transform:scale(.97)}
+  .subbox:hover{background:rgba(255,255,255,.12)}
+  .subbox .sb-t{font-family:var(--serif);font-weight:600;font-size:15px}
+  .subbox .sb-s{font-size:11.5px;opacity:.84;margin-top:2px;line-height:1.35}
+  .subbox .sb-go{font-size:10.5px;opacity:.7;margin-top:6px;font-weight:600;letter-spacing:.03em}
+
+  /* evidence strip */
+  .evid{width:100%;border-radius:13px;padding:13px 15px;margin-top:13px;background:rgba(255,255,255,.1)}
+  .evid .e-lab{font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:5px}
+  .evid .e-li{font-size:12px;opacity:.92;line-height:1.5;margin:3px 0}
+
+  /* connector */
+  .conn{display:flex;flex-direction:column;align-items:center;width:100%;padding:3px 0}
+  .conn .line{width:1.5px;height:16px;background:var(--muted);opacity:.5}
+  .conn .arrowhead{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid var(--muted);opacity:.5;margin-top:-1px}
+  .conn .lab{font-size:12px;color:var(--muted);font-style:italic;margin:5px 0 3px;text-align:center;padding:0 12px}
+
+  /* colour classes */
+  .c-soul{background:var(--soul)} .c-soul-d{background:var(--soul-d)}
+  .c-mind{background:var(--mind)} .c-mind-d{background:var(--mind-d)}
+  .c-body{background:var(--body)} .c-body-d{background:var(--body-d)}
+  .c-amber{background:var(--amber)} .c-amber-d{background:var(--amber-d)}
+  .c-gray{background:var(--gray)} .c-gray-d{background:var(--gray-d)}
+
+  .backbtn{display:inline-flex;align-items:center;gap:7px;margin:4px 4px 0;padding:9px 15px;border-radius:99px;background:var(--paper-3);box-shadow:var(--shadow);font-size:13.5px;font-weight:600;color:var(--accent-ink)}
+  .backbtn svg{width:15px;height:15px}
+
+  /* collapsible examples */
+  .ex-wrap{margin-top:14px;border-radius:13px;overflow:hidden;border:1.4px solid var(--accent-soft)}
+  .ex-toggle{width:100%;text-align:left;padding:11px 14px;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--accent-ink);display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--accent-soft);cursor:pointer}
+  .ex-toggle .chev{transition:transform .25s;flex:0 0 auto;opacity:.7}
+  .ex-toggle.open .chev{transform:rotate(90deg)}
+  .ex-body{max-height:0;overflow:hidden;transition:max-height .35s ease;background:var(--paper-3)}
+  .ex-inner{padding:14px 14px 16px}
+  .ex-row{margin-bottom:13px}
+  .ex-row:last-child{margin-bottom:0}
+  .ex-lab{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--muted);margin-bottom:4px}
+  .ex-items{display:flex;flex-direction:column;gap:5px}
+  .ex-item{font-size:13px;line-height:1.5;color:var(--ink);background:var(--paper-2);border-radius:8px;padding:8px 11px}
+  .ex-item em{font-style:italic;color:var(--accent-ink)}
+  .ex-item .arrow{color:var(--muted);font-size:11px;display:block;margin-top:3px}
+  .ex-note{font-size:12px;color:var(--muted);line-height:1.55;margin-top:10px;font-style:italic;border-top:1px solid var(--line);padding-top:10px}
+
+  .footnote{text-align:center;color:var(--muted);font-size:12px;margin:18px 12px 0;line-height:1.5;font-style:italic}
+
+  .tapcue{text-align:center;color:var(--accent-ink);font-size:12.5px;font-weight:600;margin:12px 8px 2px;opacity:.85}
+
+  @media (prefers-reduced-motion:reduce){.view.active{animation:none}.node.tap,.subbox{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="home-bar"><a href="index.html">&larr; All tools</a></div>
+  <header class="top">
+    <div class="eyebrow">A guide to inner work</div>
+    <h1 class="title">Soul · Mind · Body</h1>
+    <div class="sub">Work on the right things, in the right order. Tap anything to go deeper.</div>
+  </header>
+
+  <div class="crumbs" id="crumbs"></div>
+
+  <main id="main"></main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e;}
+
+  function makeExamples(label, rows, note){
+    // rows: [{lab, items:[{text, aside}]}]
+    var wrap=document.createElement("div");wrap.className="ex-wrap";
+    var tog=document.createElement("button");tog.className="ex-toggle";
+    tog.innerHTML='<span>'+label+'</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    var body=document.createElement("div");body.className="ex-body";
+    var inner=document.createElement("div");inner.className="ex-inner";
+    rows.forEach(function(r){
+      var row=document.createElement("div");row.className="ex-row";
+      var lab=document.createElement("div");lab.className="ex-lab";lab.textContent=r.lab;
+      var items=document.createElement("div");items.className="ex-items";
+      r.items.forEach(function(it){
+        var d=document.createElement("div");d.className="ex-item";
+        d.innerHTML='<em>'+it.text+'</em>'+(it.aside?'<span class="arrow">'+it.aside+'</span>':'');
+        items.appendChild(d);
+      });
+      row.appendChild(lab);row.appendChild(items);inner.appendChild(row);
+    });
+    if(note){var n=document.createElement("div");n.className="ex-note";n.textContent=note;inner.appendChild(n);}
+    body.appendChild(inner);
+    tog.addEventListener("click",function(){
+      var open=tog.classList.toggle("open");
+      body.style.maxHeight=open?inner.scrollHeight+32+"px":"0";
+    });
+    wrap.appendChild(tog);wrap.appendChild(body);
+    return wrap;
+  }
+
+  function makeEvidence(items){
+    // a plain, closed-by-default "Why this works" toggle for evidence/citations
+    var wrap=document.createElement("div");wrap.className="ex-wrap";
+    var tog=document.createElement("button");tog.className="ex-toggle";
+    tog.innerHTML='<span>Why this works</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+    var body=document.createElement("div");body.className="ex-body";
+    var inner=document.createElement("div");inner.className="ex-inner";
+    items.forEach(function(txt){
+      var d=document.createElement("div");d.className="ex-item";d.textContent=txt;
+      inner.appendChild(d);
+    });
+    body.appendChild(inner);
+    tog.addEventListener("click",function(){
+      var open=tog.classList.toggle("open");
+      body.style.maxHeight=open?inner.scrollHeight+32+"px":"0";
+    });
+    wrap.appendChild(tog);wrap.appendChild(body);
+    return wrap;
+  }
+
+  /* ============ CONTENT MODEL ============
+     Each "view" is a flowchart: a vertical sequence of steps.
+     A step: {color, title, sub, lines[], tap (id to open), subboxes[], evidence[]}
+     Connectors with optional labels sit between steps.
+  ============================================ */
+
+  var VIEWS = {
+    overview: {
+      crumb:"Overview",
+      head:null,
+      steps:[
+        {color:"c-soul", title:"Soul", sub:"who you are when nothing external is going well",
+         subboxes:[
+           {t:"Who am I?", s:"beyond output & titles", go:"soul_who"},
+           {t:"What do I value?", s:"not what I should", go:"soul_value"},
+           {t:"What is my purpose?", s:"concrete enough to guide", go:"soul_purpose"}
+         ],
+         evidence:["Self-determination theory · logotherapy (Frankl) · narrative identity (McAdams)",
+                   "Default mode network generates anxiety without a stable self-concept"],
+         tapLayer:"soul_layer"},
+        {connLabel:"gives the mind its anchor"},
+        {color:"c-mind", title:"Mind", sub:"how you think once you know who you are",
+         subboxes:[
+           {t:"Clear", s:"remove anxious loops", go:"mind_clear"},
+           {t:"Build", s:"vocabulary, reading, ideas", go:"mind_build"},
+           {t:"Direct", s:"choose where it goes", go:"mind_direct"},
+           {t:"Inner child", s:"heal old beliefs", go:"mind_innerchild"},
+           {t:"Affirmations", s:"the kind that work", go:"mind_affirmations"}
+         ],
+         evidence:["Cognitive behavioural therapy · mindfulness research · neuroplasticity",
+                   "Prefrontal cortex regulates emotion, strengthened by deliberate practice"],
+         tapLayer:"mind_layer"},
+        {connLabel:"gives the body a reason to be cared for"},
+        {color:"c-body", title:"Body", sub:"expression of the first two, not the foundation",
+         subboxes:[
+           {t:"Move", s:"walk, strength, yoga", go:"body_move"},
+           {t:"Rest", s:"sleep, hormones, repair", go:"body_rest"},
+           {t:"Nourish", s:"food, water, breath", go:"body_nourish"}
+         ],
+         evidence:["Cortisol curve, HPA axis, vagus nerve, gut-brain axis",
+                   "Exercise produces BDNF (Brain-Derived Neurotrophic Factor), literally grows new brain connections"],
+         tapLayer:"body_layer"},
+        {color:"c-amber", title:"What breaks without soul first",
+         lines:["Mind becomes noise.","Body becomes a project driven by anxiety, not care."]},
+        {connLabel:"and there's an outward half too"},
+        {color:"c-gray", title:"When it's not just you",
+         sub:"the space between you and other people",
+         lines:["Bad behaviour · your reactions · overthinking · boundaries"],
+         tap:"between_overview", tapText:"Explore the outward half →"}
+      ],
+      footnote:"This is a loop, not a one-way street; the body feeds back up to the mind and soul."
+    },
+
+    /* ---------- SOUL: WHO AM I ---------- */
+    soul_who:{
+      crumb:"Who am I?",
+      head:{t:"Who am I when nothing is going well?", s:"the first and hardest soul question"},
+      steps:[
+        {color:"c-gray", title:"What most people answer instead",
+         lines:["I am my job title · I am my output · I am how others see me",
+                "I am my productivity · I am my venture · I am my relationships",
+                "These are all external, they can be taken away on any given Tuesday"]},
+        {connLabel:"so when they wobble..."},
+        {color:"c-body", title:"The identity wobbles with them",
+         lines:["A bad launch = I am a failure · Criticism = I am not good enough"]},
+        {connLabel:"the real question asks for something deeper"},
+        {color:"c-soul", title:"What the question is really asking",
+         lines:["What remains true about you when the venture struggles?",
+                "What stays when the approval disappears?",
+                "What do you still choose to be, even on the hardest day?",
+                "That is your Atman, the self that exists independent of circumstances"]},
+        {connLabel:""},
+        {color:"c-mind", title:"How to actually answer it",
+         lines:["Sit with it for 5 minutes, not to find a neat answer, just to notice",
+                "Write the sentence: \u201cEven when everything is hard, I am still someone who...\u201d",
+                "Not a role. Not an achievement. A way of being.",
+                "Keep a private notebook, writing it down is how the answer surfaces"],
+         examples:{
+           label:"See examples",
+           rows:[
+             {lab:"What most people write first (external, not the real answer)",
+              items:[
+                {text:"I am a designer / founder / mother / daughter",
+                 aside:"These are roles. They can be taken away. Not what we're looking for."},
+                {text:"I am productive, ambitious, hardworking",
+                 aside:"These are outputs. They depend on what you're doing, not who you are."}
+              ]},
+             {lab:"The real answer: a way of being",
+              items:[
+                {text:"I am someone who notices what others overlook"},
+                {text:"I am someone who tells the truth even when it's uncomfortable"},
+                {text:"I am someone who keeps going even when I don't know why yet"},
+                {text:"I am someone who cares more about doing it right than doing it fast"}
+              ]},
+             {lab:"The test",
+              items:[
+                {text:"Is this still true when nothing is working, when no one is watching, when you haven't achieved anything this week?",
+                 aside:"If yes, that's the real answer."}
+              ]}
+           ],
+           note:"You'll probably write a curated list first. That's fine. Let it sit a day, then go back and ask which ones are genuinely true on the hardest days."
+         }},
+        {connLabel:"what about the parts you don't like?"},
+        {color:"c-body", title:"The honest layer: patterns, not soul",
+         lines:["You might also notice: overthinker, needs approval, fears judgment, says yes when meaning no",
+                "These are real, but they are not your soul",
+                "They are patterns you learned to protect yourself",
+                "The overthinker was once a child who had to anticipate everyone's mood to stay safe",
+                "Naming them here is useful, but they belong in the pattern work, not in who you are at your core",
+                "Soul is who you are underneath the patterns, not because of them"],
+         externalLink:{text:"If these patterns feel familiar, the Body Carries journey walks through where they came from.", label:"Open the Body Carries journey", href:"body_carries.html"}},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you can answer it",
+         lines:["Criticism stops being a verdict on who you are",
+                "Failure stops being an identity, it becomes an event",
+                "Comparison loses its grip, you're no longer measuring the wrong thing",
+                "The 3am spiral gets quieter, the mind has somewhere stable to return to"],
+         tap:"after_stages", tapText:"See what happens after you answer →"}
+      ]
+    },
+
+    /* ---------- SOUL: WHAT DO I VALUE ---------- */
+    soul_value:{
+      crumb:"What do I value?",
+      head:{t:"What do I actually value?", s:"not what I think I should value"},
+      steps:[
+        {color:"c-gray", title:"The performed vs the real",
+         lines:["There's a gap between values we display and values that run our decisions",
+                "We say we value rest, then feel guilty resting",
+                "We say we value family, then give them our most tired hours"]},
+        {connLabel:"the honest test"},
+        {color:"c-soul", title:"What did you protect this week?",
+         lines:["Look at where you actually spent energy, money, and worry",
+                "Not where you said you would, where you genuinely did",
+                "What you protect when it costs you something is what you truly value"]},
+        {connLabel:""},
+        {color:"c-mind", title:"How to find the gap",
+         lines:["List 5 values you believe you hold",
+                "Then look at your last week honestly, which ones showed up in action?",
+                "The gap isn't failure, it's just information about where to realign",
+                "No judgment. Just noticing."],
+         examples:{
+           label:"See examples",
+           rows:[
+             {lab:"The performed version: what we say we value",
+              items:[
+                {text:"I value rest",
+                 aside:"Reality check: I feel guilty sitting still, so I actually live as if productivity is what I value."},
+                {text:"I value family",
+                 aside:"Reality check: I give them my most tired hours, and my phone gets my attention first."},
+                {text:"I value honesty",
+                 aside:"Reality check: I avoid difficult conversations to keep the peace."}
+              ]},
+             {lab:"Real, internal values: ones you can actually practice",
+              items:[
+                {text:"I value depth over speed, I'd rather do one thing well than five things adequately"},
+                {text:"I value honesty, I practice it even when it costs me something"},
+                {text:"I value solitude, it's where I think most clearly, and I protect it"}
+              ]},
+             {lab:"What about values that are about other people?",
+              items:[
+                {text:"\u201cI value people who know how to set limits\u201d",
+                 aside:"This is a preference about others, not a personal value. But it's pointing inward. What you admire in others is often what you wish you gave yourself permission to do. Ask: what quality do I actually want for myself?"}
+              ]}
+           ],
+           note:"The test for a real value: can I practice this regardless of what anyone else does? If yes, it's yours."
+         },
+         examples2:{
+           label:"Try this: ask the people who know you",
+           rows:[
+             {lab:"Why this works",
+              items:[
+                {text:"We are often blind to what we naturally do and value, because it's effortless for us. What costs us nothing feels like nothing. But other people see it clearly.",
+                 aside:"Ask two or three people who know you well: what comes to mind when you think of me? Not compliments, just what they notice. Their answers are data."},
+                {text:"What you hear repeatedly across different people is almost certainly a real value in action, not a performance.",
+                 aside:"If three people independently say 'you always make complicated things feel simple' or 'you notice what others miss', that's pointing at something. The value isn't the description, it's the underlying thing you care enough about to do naturally."}
+              ]}
+           ],
+           note:"What we admire in others is often what we wish we gave ourselves permission to do. And what others admire in us is often what we don't notice we're doing at all."
+         }},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when values are clear",
+         lines:["Decisions get faster, you have a yardstick to measure against",
+                "Guilt drops, you stop chasing values that were never really yours",
+                "You spend your energy on what actually matters to you"],
+         tap:"after_stages", tapText:"See what happens after you answer →"}
+      ],
+      evidenceFoot:["Acceptance & Commitment Therapy: psychological flexibility comes from acting in line with chosen values, not inherited ones."]
+    },
+
+    /* ---------- SOUL: PURPOSE ---------- */
+    soul_purpose:{
+      crumb:"What is my purpose?",
+      head:{t:"What is my purpose?", s:"concrete enough to guide a real choice"},
+      steps:[
+        {color:"c-gray", title:"The trap of the grand mission",
+         lines:["Purpose doesn't have to be a cosmic, world-changing statement",
+                "That version is so big it becomes useless for daily life",
+                "It paralyses more than it guides"]},
+        {connLabel:"shrink it to something usable"},
+        {color:"c-soul", title:"Ikigai, a reason for being",
+         lines:["The Japanese idea: where what you love, what you're good at,",
+                "what the world needs, and what sustains you overlap",
+                "It can be quiet and small, it just has to be true"]},
+        {connLabel:""},
+        {color:"c-mind", title:"The question that finds it",
+         lines:["What would you keep doing even if no one paid you or noticed?",
+                "What did you lose track of time doing, recently?",
+                "What problem do you return to, again and again?",
+                "Purpose usually hides inside these answers"],
+         examples:{
+           label:"See examples",
+           rows:[
+             {lab:"The grand version: too big to use",
+              items:[
+                {text:"To change how people experience design",
+                 aside:"So big it guides nothing. You can't make a Tuesday decision from this."},
+                {text:"To help humanity",
+                 aside:"Beautiful, but what do you do this afternoon?"}
+              ]},
+             {lab:"The small, usable version",
+              items:[
+                {text:"To make things clearer for people who feel lost"},
+                {text:"To build things that are honest, no pretending, no padding"},
+                {text:"To create work that makes one person feel less alone"}
+              ]},
+             {lab:"What if I have multiple interests?",
+              items:[
+                {text:"Multiple interests isn't a problem, it's information",
+                 aside:"Someone who loves design, psychology, and helping people isn't confused. The thread might be: making the invisible visible, or helping people understand themselves. The interests are different expressions of one deeper pull."},
+                {text:"Ask: what is present across all of them, even when the subject changes?",
+                 aside:"Not what you do, how you move through all of it. That's the thread, and that's your purpose."}
+              ]},
+             {lab:"How a starting idea is not the same as purpose",
+              items:[
+                {text:"I want to build a hospital.",
+                 aside:"This is a solution, not a purpose. It is an answer to a question that has not been asked yet."},
+                {text:"I want a clinic where allopathic, ayurvedic, and naturopathic doctors work together so a patient gets a complete, integrated plan.",
+                 aside:"One level deeper. This is a model with a belief inside it: that fragmented medicine is failing people. But it is still a how, not a why."},
+                {text:"I want to see a healthy community, physically and mentally.",
+                 aside:"Closer to purpose. But there is still one more why underneath."},
+                {text:"I believe people deserve to live fully, not just manage illness. Health is the foundation everything else rests on.",
+                 aside:"This is close to irreducible. This is purpose. From here, the integrated clinic is one possible how. So is urban design for healthy neighbourhoods. So is preventive health. The purpose does not dictate the model, it evaluates models."}
+              ]}
+           ],
+           note:"Purpose doesn't have to be permanent. A purpose that guides you well for the next three years is more valuable than a perfect statement you can never live up to."
+         },
+         examples2:{
+           label:"Try this exercise: the sequence of why",
+           rows:[
+             {lab:"How it works",
+              items:[
+                {text:"Write one thing you care about or keep returning to. Then ask: why does that matter to me? Write the answer. Ask why again. Keep going, five or six rounds, until you can't go further.",
+                 aside:"Each answer goes one layer deeper. The thing you can't reduce any further is usually close to your actual purpose."}
+              ]},
+             {lab:"A worked example: same sentence, two people",
+              items:[
+                {text:"Two people can say the exact same first sentence and mean completely different things by it. Only the whys underneath tell you which.",
+                 aside:""}
+              ]},
+             {lab:"Person A",
+              items:[
+                {text:"I want to build a hospital.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because healthcare is one of the most profitable sectors right now.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because I want to build something big and make serious money.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because I want financial security and the freedom that comes with it.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because I don't want to depend on anyone, and I want to give my family a life I didn't have.",
+                 aside:"This is close to irreducible. The purpose isn't healthcare, it's security and independence. A hospital is one vehicle among many. If margins got thin here, this person would pivot to whatever's next most profitable."}
+              ]},
+             {lab:"Person B",
+              items:[
+                {text:"I want to build a hospital.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because the healthcare around me feels optimised for revenue, not for getting people well.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because that gap costs people their health, sometimes their lives, while everyone insists nothing's wrong.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because public well-being is at stake, and it's treated like someone else's problem.",
+                 aside:"Why does that matter to me?"},
+                {text:"Because I believe people's health shouldn't depend on how well they can navigate a system built against them.",
+                 aside:"This is close to irreducible. The purpose isn't a hospital either, it's correcting a system that fails people when they're most vulnerable. A hospital is one possible how. So is policy work, insurance reform, a low-cost clinic model."}
+              ]},
+             {lab:"Two other prompts worth trying",
+              items:[
+                {text:"Obituary exercise: what do you want to be remembered for? Not achievements, but what kind of person, what effect on others. If any of that is already true of you, even quietly, it's pointing at your purpose.",
+                 aside:""},
+                {text:"Lottery question: if money and practicality weren't a constraint, what would you spend your time on? Strip away the 'but how would I' layer. The answer that remains is what you actually want.",
+                 aside:"Both exercises work because they remove the noise of obligation and survival, and reveal what's underneath when you're no longer performing for necessity."}
+              ]}
+           ],
+           note:"You don't have to land on a perfect sentence. A direction is enough. And you don't have to like the answer you find, either, if the honest chain leads to money and status, that's worth knowing before you spend ten years building around a purpose that was never really there."
+         }},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when purpose is concrete",
+         lines:["It tells you what to say yes to, and what to say no to",
+                "Hard days get a 'why' underneath them, which makes them bearable",
+                "Work stops feeling random and starts feeling directional"]}
+      ],
+      evidenceFoot:["Logotherapy (Frankl): people with a clear 'why' tolerate almost any 'how'. Meaning is the strongest predictor of resilience."]
+    },
+
+    /* ---------- AFTER STAGES (from who am I) ---------- */
+    after_stages:{
+      crumb:"After you answer",
+      head:{t:"What happens after you answer", s:"answering once is the beginning, not the destination"},
+      steps:[
+        {color:"c-gray", title:"Stage 1: first answers (day 1)",
+         lines:["You write something. It feels true but vague.",
+                "\u201cI am someone who cares deeply and keeps going.\u201d"]},
+        {connLabel:"life immediately tests it"},
+        {color:"c-body", title:"Stage 2: the test (weeks 1–4)",
+         lines:["Something hard happens. A criticism, a setback, a comparison.",
+                "The old reaction starts, then something new happens.",
+                "You catch it slightly earlier than before. Not fixed, just one second faster."]},
+        {connLabel:"you return to the questions"},
+        {color:"c-soul", title:"Stage 3: deepening (months 1–3)",
+         lines:["The vague first answer gets more specific.",
+                "\u201cI keep going\u201d becomes \u201cI keep going because I believe in what I'm building.\u201d",
+                "Values clarify, you notice what you actually protect when things get hard.",
+                "Purpose sharpens from vague to concrete enough to guide a real choice."]},
+        {connLabel:"the answers start changing behaviour without effort"},
+        {color:"c-mind", title:"Stage 4: integration (months 3+)",
+         lines:["You stop needing to consciously consult the answers.",
+                "They run quietly underneath decisions, reactions, and how you rest.",
+                "Criticism still arrives, but it finds less to grip.",
+                "The 3am spiral gets shorter. Failure is an event, not a verdict."]},
+        {connLabel:""},
+        {color:"c-amber", title:"What is visibly different by then",
+         lines:["You disagree with someone and don't spiral for three days after.",
+                "You see someone else's success and feel curious, not threatened.",
+                "You have a bad week and don't conclude that you are a bad person."]},
+        {color:"c-gray", title:"The honest part",
+         lines:["The questions never fully close. You'll revisit them at every major life transition.",
+                "That is not failure, that is what a living identity looks like."]}
+      ]
+    },
+
+    /* ---------- MIND: CLEAR ---------- */
+    mind_clear:{
+      crumb:"Clear",
+      head:{t:"Clear, removing what shouldn't be there", s:"the mind runs a lot of noise by default"},
+      steps:[
+        {color:"c-gray", title:"What 'noise' actually is",
+         lines:["Anxious loops · comparison thoughts · replayed conversations",
+                "The 3am spiral · doomscrolling · the 'I'm not doing enough' hum",
+                "Most of it isn't useful, it's just the mind's default idle"]},
+        {connLabel:"you can't out-think it, you down-shift it"},
+        {color:"c-mind", title:"The fastest tools to clear",
+         lines:["Breathe, exhale twice as long as you inhale (activates the vagus nerve)",
+                "Name it, \u201cthis is anxiety, not danger\u201d measurably lowers its intensity",
+                "Write it & close the notebook, the brain stops gripping a filed thought",
+                "Park it, write the worry on paper so the mind can stop holding it"]},
+        {connLabel:""},
+        {color:"c-soul", title:"Why clearing needs soul first",
+         lines:["If the soul isn't grounded, clearing one thought just makes room for the next",
+                "You're bailing water without fixing the leak",
+                "With a stable self underneath, the cleared space stays clear longer"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when the mind is clearer",
+         lines:["More room for actual thinking, not just managing noise",
+                "Decisions get cleaner, fewer thoughts shouting at once",
+                "The body relaxes too, a calm mind sends the nervous system 'safe'"]}
+      ],
+      evidenceFoot:["Polyvagal theory (Porges): a long, slow exhale is the fastest physiological route to calm. Naming emotions ('affect labelling') reduces amygdala activity, UCLA, Lieberman."]
+    },
+
+    /* ---------- MIND: BUILD ---------- */
+    mind_build:{
+      crumb:"Build",
+      head:{t:"Build, adding what should be there", s:"the words you use shape the self you become"},
+      steps:[
+        {color:"c-gray", title:"Why building matters",
+         lines:["A clear mind with nothing in it is just empty, not powerful",
+                "Building is deliberately adding: vocabulary, reading, understanding",
+                "The richer your inner library, the more precisely you can think and feel"]},
+        {connLabel:"language is the lever"},
+        {color:"c-mind", title:"The tools that build",
+         lines:["Word of the day, each new word is a finer tool for thought",
+                "Reading, every book is a different mind to think alongside",
+                "\u201cToday I learned\u201d, one thing daily compounds into real expertise",
+                "Writing freely, building the language to describe your own inner world"]},
+        {connLabel:""},
+        {color:"c-soul", title:"How building feeds the soul",
+         lines:["Better words = a clearer story you can tell about who you are",
+                "Vocabulary isn't just school, it's self-knowledge",
+                "\u201cI notice anxiety\u201d vs \u201cI am anxious\u201d, same feeling, different self"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes as you build",
+         lines:["You can name what you used to only vaguely feel",
+                "Expression gets easier, the gap between thought and words shrinks",
+                "Confidence grows, you trust yourself to find the right word"],
+         tap:"mind_affirmations", tapText:"Do affirmations actually work? →"}
+      ],
+      evidenceFoot:["Neuroplasticity: repeated learning physically rewires the brain. Linguistic relativity: richer vocabulary supports finer-grained thought and emotional granularity."]
+    },
+
+    /* ---------- MIND: DIRECT ---------- */
+    mind_direct:{
+      crumb:"Direct",
+      head:{t:"Direct, choosing where the mind goes", s:"the hardest of the three, and the fruit of the other two"},
+      steps:[
+        {color:"c-gray", title:"Being run vs leading",
+         lines:["By default the mind goes where the loudest pull takes it",
+                "A notification, a worry, a comparison, an algorithm",
+                "Directing is noticing the pull, and choosing differently"]},
+        {connLabel:"it isn't willpower"},
+        {color:"c-mind", title:"Where direction comes from",
+         lines:["Not force, that fails. It comes from having cleared and built enough",
+                "that the mind trusts you to lead, instead of running on autopilot",
+                "Attention is a muscle, whatever you focus on, you get more of"]},
+        {connLabel:""},
+        {color:"c-soul", title:"The soul sets the direction",
+         lines:["A directed mind needs to know what it's aiming at",
+                "That target comes from the soul, your values and purpose",
+                "Without it, you can focus, but on the wrong things, beautifully"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you can direct",
+         lines:["Deep work becomes possible, attention stays where you put it",
+                "Doomscrolling loosens, you notice the pull before it takes you",
+                "Setting one intention each morning is a small act of directing the mind"]}
+      ],
+      evidenceFoot:["Attention research: focused practice strengthens the brain's attention networks. The opposite, constant task-switching, measurably weakens them."]
+    },
+
+    /* ---------- MIND: INNER CHILD / BELIEFS ---------- */
+    mind_innerchild:{
+      crumb:"Inner child & beliefs",
+      head:{t:"Where your oldest beliefs come from", s:"and how to actually change them"},
+      steps:[
+        {color:"c-gray", title:"Why you can't just think your way out",
+         lines:["You can know \u201cI am enough\u201d and still feel unworthy",
+                "That's because the belief doesn't live in the thinking part of the mind",
+                "It was installed early, emotionally, before you could reason with it"]},
+        {connLabel:"so where did it come from?"},
+        {color:"c-soul", title:"It formed before you could question it",
+         lines:["Most core beliefs about yourself form in early childhood",
+                "A young child can't think \u201cmy parent is just stressed, this isn't about me\u201d",
+                "They can only conclude \u201cI am not worth attention\u201d, and store it as fact",
+                "That conclusion then runs quietly for years"]},
+        {connLabel:"the work is to reach it where it lives"},
+        {color:"c-mind", title:"The full tracing sequence (on paper)",
+         lines:["Where in my life do I feel most stuck right now?",
+                "What exactly keeps happening that makes me feel stuck?",
+                "What must I believe for this pattern to keep repeating?",
+                "What am I afraid will happen if I let go of this belief?",
+                "When was the first time I remember feeling this way? Who was there?",
+                "What meaning did younger me attach to it?",
+                "Is this belief truly mine, or did I inherit it?",
+                "How has this belief been protecting me?",
+                "Is it still useful, and am I willing to set it down?"]},
+        {connLabel:"why the last two questions matter most"},
+        {color:"c-soul", title:"Don't fight the belief, thank it",
+         lines:["A belief you only fight will fight back",
+                "Every old belief was once trying to keep you safe from something",
+                "\u201cHow has this protected me?\u201d is the question that finally loosens it",
+                "You can thank it for its job, and then choose to set it down"]},
+        {connLabel:"why writing it by hand matters"},
+        {color:"c-body", title:"Why paper, not a screen",
+         lines:["Handwriting is slower, so the brain processes more deeply",
+                "It engages memory and emotion differently than typing",
+                "A closed notebook gives the brain a real signal: this is filed, it's safe to put down",
+                "This is genuine, studied, not just a nice idea"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you do this work",
+         lines:["The belief stops feeling like a fact and starts feeling like an old story",
+                "You can finally separate \u201cwhat happened to me\u201d from \u201cwho I am\u201d",
+                "The soul question \u201cWho am I?\u201d gets easier, the inherited noise quiets",
+                "You respond to your life now, instead of reacting from age seven"]}
+      ],
+      evidenceFoot:["This maps onto schema therapy and inner-child work in clinical psychology, both evidence-based. Note: deep childhood wounds are best worked through with a trained therapist, not alone. This is a starting point, not a replacement for real support."]
+    },
+
+    /* ---------- BODY: MOVE ---------- */
+    body_move:{
+      crumb:"Move",
+      head:{t:"Move", s:"the closest thing to a miracle drug for the mind"},
+      steps:[
+        {color:"c-gray", title:"Movement isn't just for the body",
+         lines:["We think of exercise as a body thing, aesthetics, fitness",
+                "But its biggest effects might be on the mind and mood",
+                "It clears stress hormones and grows new brain tissue"]},
+        {connLabel:"what actually happens"},
+        {color:"c-body", title:"Inside the body when you move",
+         lines:["Produces BDNF (brain-derived neurotrophic factor), grows new brain connections",
+                "Clears cortisol and adrenaline faster than rest alone",
+                "Releases endorphins and serotonin, natural mood lift",
+                "Even a 20-minute walk is measurable"]},
+        {connLabel:""},
+        {color:"c-mind", title:"The kinds of movement",
+         lines:["Strength, even one hard set, twice a week, shows gains",
+                "Walking, the mind wanders productively; insight often arrives here",
+                "Yoga / pranayama, activates 'rest and digest' (parasympathetic)",
+                "Any of these counts, pick the one you'll actually keep doing"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you move regularly",
+         lines:["Anxiety baseline drops, there's literally less stress hormone around",
+                "Sleep improves, the body is physically tired in the right way",
+                "Mood steadies, fewer sharp lows"]}
+      ],
+      evidenceFoot:["BDNF research (Ratey, 'Spark'): exercise is 'Miracle-Gro for the brain'. Aerobic movement is as effective as medication for mild-to-moderate depression in several trials."]
+    },
+
+    /* ---------- BODY: REST (sleep deep dive) ---------- */
+    body_rest:{
+      crumb:"Rest",
+      head:{t:"What sleep actually does", s:"each stage repairs something different"},
+      steps:[
+        {color:"c-soul", title:"Light sleep", sub:"first 20 min",
+         lines:["Brain slows from beta → alpha → theta",
+                "Emotional charge of the day begins to soften"]},
+        {connLabel:""},
+        {color:"c-mind", title:"Deep sleep", sub:"delta waves",
+         lines:["Memory consolidates, learning from the day gets filed",
+                "Brain clears metabolic waste (glymphatic system)"]},
+        {connLabel:""},
+        {color:"c-body", title:"REM sleep", sub:"dreams, processing",
+         lines:["Emotional memories are replayed without the stress hormone",
+                "This is where painful events lose their sharp edge over time"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What one bad night actually costs",
+         lines:["Amygdala (your threat detector) becomes 60% more reactive without sleep",
+                "Prefrontal cortex (your calm, rational voice) goes quiet, the soul can't hold its ground"]},
+        {color:"c-soul", title:"The soul and mind connection",
+         lines:["Sleep is when the brain literally rebuilds the self, identity, memory, emotion",
+                "Without it, soul work done during the day doesn't stick"]}
+      ],
+      evidenceFoot:["Matthew Walker, 'Why We Sleep': REM strips the emotional charge from memories; deep sleep consolidates them. Sleep deprivation raises amygdala reactivity ~60%."]
+    },
+
+    /* ---------- BODY: NOURISH ---------- */
+    body_nourish:{
+      crumb:"Nourish",
+      head:{t:"Nourish", s:"food, water and breath as direct inputs to mood"},
+      steps:[
+        {color:"c-gray", title:"Nourishment isn't just fuel",
+         lines:["What you eat, drink and breathe directly shapes how you think and feel",
+                "It's not a separate 'health' topic, it's wired into mood and focus",
+                "The gut and brain are in constant conversation"]},
+        {connLabel:"the gut-brain link"},
+        {color:"c-body", title:"What's actually happening",
+         lines:["~90% of serotonin is produced in the gut, not the brain",
+                "Blood-sugar spikes and crashes swing mood and focus directly",
+                "Dehydration drops cognitive performance before you even feel thirsty"]},
+        {connLabel:""},
+        {color:"c-mind", title:"Breath as nourishment",
+         lines:["Breath is the one body system you can consciously control",
+                "Slow breathing shifts the nervous system within minutes",
+                "It's the fastest bridge between body and mind, free, always available"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you nourish well",
+         lines:["Steadier energy across the day, fewer crashes",
+                "Calmer baseline mood, the gut isn't fighting you",
+                "Clearer focus, the brain has what it needs to run"]}
+      ],
+      evidenceFoot:["Gut-brain axis research: the gut microbiome influences mood, anxiety, and cognition via the vagus nerve and serotonin production."]
+    },
+
+    /* ---------- MIND: AFFIRMATIONS ---------- */
+    mind_affirmations:{
+      crumb:"Affirmations",
+      head:{t:"Do affirmations actually work?", s:"yes, but only the believable kind"},
+      steps:[
+        {color:"c-gray", title:"The honest truth first",
+         lines:["Affirmations are real psychology, but they're often taught wrong",
+                "Repeating \u201cI am rich, I am confident\u201d when you don't believe it can backfire",
+                "One study found it made people with low self-esteem feel worse",
+                "Because the gap between the words and reality just gets louder"]},
+        {connLabel:"so what does work?"},
+        {color:"c-mind", title:"Make them believable and value-based",
+         lines:["A reachable stretch beats a flat lie your mind rejects",
+                "Not \u201cI am completely confident\u201d, your mind says \u201cno you're not\u201d",
+                "Instead \u201cI am learning to trust myself\u201d, your mind can accept that",
+                "Anchor them to a real value: \u201cI am someone who cares and keeps going\u201d"]},
+        {connLabel:"why this is the strongest version"},
+        {color:"c-soul", title:"Self-affirmation, the evidence-based kind",
+         lines:["Affirming your genuine values (not fantasy outcomes) lowers stress",
+                "It's one of the most studied, reliable effects in psychology",
+                "It works because it reminds you who you are when you feel threatened",
+                "This is the bridge between affirmations and the soul layer"]},
+        {connLabel:"how to actually use them"},
+        {color:"c-mind", title:"In practice",
+         lines:["Say it slowly, ideally out loud, ideally looking at yourself",
+                "Pair it with an action, \u201cI am open to opportunities\u201d, then send the email",
+                "Repeat over weeks, it gently steers what you notice and believe",
+                "Morning or before bed, when the mind is most open"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes with believable affirmations",
+         lines:["Your self-talk slowly shifts from critic to ally",
+                "You start noticing evidence that supports the kinder story",
+                "The new belief feels less like a stretch and more like a fact over time"]}
+      ],
+      evidenceFoot:["Self-affirmation theory (Claude Steele): affirming core values measurably reduces stress and defensiveness. Wood et al. (2009): unbelievable positive affirmations can backfire for people with low self-esteem. Believability is everything."]
+    },
+
+    /* ========== WHEN IT'S NOT JUST YOU ========== */
+    between_overview:{
+      crumb:"When it's not just you",
+      head:{t:"When it's not just you", s:"the space between what happens and how you respond"},
+      steps:[
+        {color:"c-gray", title:"Two different things, often confused",
+         lines:["The event, what someone said or did. Not in your control.",
+                "Your reaction, what fires inside you. Trainable, over time.",
+                "Between them is a gap. All the work lives in that gap."]},
+        {connLabel:"tap any of these to go deeper"},
+        {color:"c-body", title:"Someone behaved badly toward me",
+         tap:"between_badbehaviour", tapText:"Open this →"},
+        {color:"c-mind", title:"I reacted in a way I regret",
+         tap:"between_reaction", tapText:"Open this →"},
+        {color:"c-soul", title:"I can't stop overthinking what they did",
+         tap:"between_overthinking", tapText:"Open this →"},
+        {color:"c-amber", title:"Where do boundaries come in?",
+         tap:"between_boundaries", tapText:"Open this →"}
+      ],
+      footnote:"This is the outward half of the work. The other four areas are about who you are; this one is about the space between you and others."
+    },
+
+    between_badbehaviour:{
+      crumb:"Bad behaviour",
+      head:{t:"When someone behaves badly toward you", s:"what's yours to carry, and what isn't"},
+      steps:[
+        {color:"c-gray", title:"First, separate the two layers",
+         lines:["Their behaviour is theirs, it comes from their own nature and wounds",
+                "Your hurt is real and valid, that's yours to feel and tend",
+                "But fixing them is not your job, and usually not in your power"]},
+        {connLabel:"the freeing reframe"},
+        {color:"c-soul", title:"It's them, not you",
+         lines:["People act from their own inner state, not from your worth",
+                "An empty pot makes the most noise, their cruelty is their emptiness",
+                "Someone at peace inside rarely needs to make others feel small",
+                "When you truly see this, their behaviour stops defining you"]},
+        {connLabel:"what's actually in your control"},
+        {color:"c-mind", title:"You control your response, not their action",
+         lines:["You can't stop them acting from who they are",
+                "You can choose whether to absorb it or let it pass through",
+                "You can decide what access they get to you going forward",
+                "That's not coldness, it's protecting your own peace"]},
+        {connLabel:"to work through it, on paper"},
+        {color:"c-mind", title:"Questions to sit with",
+         lines:["What exactly did they do, just the facts, not my story about it?",
+                "What am I making it mean about me? Is that actually true?",
+                "What's theirs to own here, and what's mine?",
+                "What do I need right now, space, a conversation, or just to feel it?",
+                "What access will I give them going forward?"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you hold this line",
+         lines:["Their behaviour stops defining how you feel about yourself",
+                "You stop replaying it trying to make it make sense",
+                "You can care about someone and still not carry their behaviour"]}
+      ],
+      evidenceFoot:["This maps onto CBT (separating events from our interpretation of them) and Stoic philosophy (the dichotomy of control, focus only on what's yours)."]
+    },
+
+    between_reaction:{
+      crumb:"My reaction",
+      head:{t:"When you reacted in a way you regret", s:"the gap between trigger and response"},
+      steps:[
+        {color:"c-gray", title:"A reaction isn't a choice, yet",
+         lines:["When triggered, the mind fires before you've decided anything",
+                "Old belief + threat + emotion, all in under a second",
+                "That's not weakness, that's how the nervous system is wired"]},
+        {connLabel:"the goal isn't to never react"},
+        {color:"c-mind", title:"It's to widen the gap",
+         lines:["Between trigger and response there's a tiny gap",
+                "Untrained, it's zero seconds, you fire back instantly",
+                "Trained, it becomes one second, then a real pause",
+                "In that pause you can choose a response instead of a reaction"]},
+        {connLabel:"how the gap widens"},
+        {color:"c-body", title:"The body opens the gap, not willpower",
+         lines:["One slow breath physically buys you the pause",
+                "Naming it, \u201cI'm activated right now\u201d, calms the amygdala",
+                "Stepping away for 90 seconds lets the stress chemicals clear",
+                "Then respond, from the prefrontal cortex, not the threat system"]},
+        {connLabel:"after the fact"},
+        {color:"c-soul", title:"And if you already reacted?",
+         lines:["Self-criticism just adds a second wound, it doesn't undo the first",
+                "Repair is always available: \u201cI reacted badly, I'm sorry\u201d is powerful",
+                "Each time you notice, the gap widens a little for next time",
+                "This is practice, not a pass/fail test"]},
+        {connLabel:"to learn from it, on paper"},
+        {color:"c-mind", title:"Questions to sit with afterwards",
+         lines:["What exactly triggered me, the precise moment it flipped?",
+                "What did I feel in my body just before I reacted?",
+                "Why did this one land so hard? What did it touch?",
+                "What would I do differently with one second more of pause?",
+                "Is there a repair to make, and am I willing to make it?"]}
+      ],
+      evidenceFoot:["Maps onto DBT (distress tolerance, the pause) and the '90-second rule' (Jill Bolte Taylor): the physiological surge of an emotion clears in about 90 seconds if you don't feed it with more thought."]
+    },
+
+    between_overthinking:{
+      crumb:"Overthinking",
+      head:{t:"When you can't stop overthinking it", s:"why the loop won't close, and how to step out"},
+      steps:[
+        {color:"c-gray", title:"Why the loop won't resolve",
+         lines:["Overthinking feels like problem-solving, but it isn't",
+                "The mind keeps chewing because it can't think its way to safety",
+                "Usually the thing it's chewing on isn't a thinking problem at all"]},
+        {connLabel:"in the moment: this is Clear work"},
+        {color:"c-mind", title:"Step out of the loop (don't solve it)",
+         lines:["Name it: \u201cthis is a loop, not new information\u201d",
+                "Breathe, a long exhale signals safety and breaks the spin",
+                "Write the thought down and close the notebook, the brain files it",
+                "Move your body, it interrupts the loop physically"]},
+        {connLabel:"if it's the same theme every time, this is deeper"},
+        {color:"c-soul", title:"When it keeps happening, look underneath",
+         lines:["Chronic overthinking of what others said often hides a belief",
+                "\u201cI must be liked\u201d · \u201cI can't be judged\u201d · \u201cI must be perfect\u201d",
+                "The loop is the surface; the belief is the root",
+                "That's where the inner child & belief work comes in"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes when you stop feeding it",
+         lines:["The loop gets shorter, you catch it earlier each time",
+                "You stop confusing rumination with responsibility",
+                "You free the mental space the loop was quietly eating"]}
+      ],
+      evidenceFoot:["Rumination research (Nolen-Hoeksema): overthinking worsens mood and problem-solving rather than helping. The exit is interruption + action, not more analysis. Note: persistent, distressing rumination can be part of anxiety or depression and is worth talking to a professional about."]
+    },
+
+    between_boundaries:{
+      crumb:"Boundaries",
+      head:{t:"Where boundaries come in", s:"protecting your peace without needing to win"},
+      steps:[
+        {color:"c-gray", title:"What a boundary actually is",
+         lines:["Not a wall to punish someone, and not controlling them",
+                "It's a line about what you will allow access to, your time, energy, peace",
+                "It's about your behaviour, not theirs: \u201cif X, then I will Y\u201d"]},
+        {connLabel:"why they're hard"},
+        {color:"c-soul", title:"Why boundaries feel so difficult",
+         lines:["If you learned young that your needs didn't matter, they feel forbidden",
+                "Guilt when setting one is often an old belief firing, not a sign you're wrong",
+                "\u201cI'll be abandoned if I say no\u201d, trace that, it's usually inherited"]},
+        {connLabel:"how to actually hold one"},
+        {color:"c-mind", title:"Setting one, calmly",
+         lines:["Say it once, simply, over-explaining invites debate",
+                "You don't need them to agree; a boundary isn't a negotiation",
+                "Protect your peace, don't try to win the argument",
+                "Then follow through, a boundary you don't keep isn't one"]},
+        {connLabel:"to find your boundary, on paper"},
+        {color:"c-mind", title:"Questions to sit with",
+         lines:["Where do I feel drained, resentful, or taken for granted?",
+                "What specifically do I need less of, or more of?",
+                "What's the smallest clear line I could draw, \u201cif X, then I will Y\u201d?",
+                "What am I afraid will happen if I say it? Is that fear mine or inherited?",
+                "Can I say it once, simply, without over-explaining?"]},
+        {connLabel:""},
+        {color:"c-amber", title:"What changes with healthy boundaries",
+         lines:["You stop being everyone's emotional dumping ground",
+                "Resentment drops, you're no longer over-giving and quietly seething",
+                "Your relationships get more honest, not less loving"]}
+      ],
+      evidenceFoot:["Maps onto DBT interpersonal effectiveness skills and assertiveness research: clear, calm, repeated boundaries (without over-justifying) are the most effective and least relationship-damaging."]
+    }
+  };
+
+  /* layer "full" views, opened by tapping the layer title (deeper parts list) */
+  VIEWS.soul_layer = {
+    crumb:"Soul, full",
+    head:{t:"The full soul layer", s:"three was the doorway, here is the whole room"},
+    steps:[
+      {color:"c-soul", title:"Values clarification", lines:["Knowing your actual values, not the borrowed ones."]},
+      {connLabel:""},
+      {color:"c-soul", title:"Purpose (ikigai)", lines:["A reason specific enough to guide daily choices."]},
+      {connLabel:""},
+      {color:"c-soul", title:"Narrative identity", lines:["The story you tell about who you are, and choosing to rewrite it consciously."]},
+      {connLabel:""},
+      {color:"c-soul", title:"Acceptance", lines:["Of imperfection, uncertainty, being a work in progress, steadiness, not resignation."]},
+      {connLabel:""},
+      {color:"c-soul", title:"Sthitaprajna (the Gita)", lines:["The steady-minded one, neither elated by praise nor shaken by blame. What the soul layer builds toward."]}
+    ],
+    evidenceFoot:["McAdams (narrative identity): a coherent self-story predicts resilience. Vedanta (Atman): the self beyond ego, independent of circumstance."]
+  };
+  VIEWS.mind_layer = {
+    crumb:"Mind, full",
+    head:{t:"The full mind layer", s:"beyond clear, build, direct"},
+    steps:[
+      {color:"c-mind", title:"Attention", lines:["Where you choose to place focus, the foundation of all mind work."]},
+      {connLabel:""},
+      {color:"c-mind", title:"Emotional regulation", lines:["Naming feelings before they run you. The prefrontal cortex can calm the amygdala, if given the chance."]},
+      {connLabel:""},
+      {color:"c-mind", title:"Beliefs", lines:["The unconscious rules you live by, many inherited. Seeing them is half of changing them."], tap:"mind_innerchild", tapText:"Explore inner child & belief work →"},
+      {connLabel:""},
+      {color:"c-mind", title:"Language", lines:["\u201cI am anxious\u201d vs \u201cI notice anxiety\u201d, same feeling, very different relationship to it."]},
+      {connLabel:""},
+      {color:"c-mind", title:"Sleep (the hidden mind tool)", lines:["REM replays emotion without cortisol, how painful things lose their sting. One bad night: amygdala 60% more reactive."]},
+      {connLabel:""},
+      {color:"c-mind", title:"Affirmations (the believable kind)", lines:["Value-based, reachable affirmations lower stress. Fantasy ones can backfire."], tap:"mind_affirmations", tapText:"Explore affirmations →"}
+    ],
+    evidenceFoot:["CBT: changing thoughts changes feelings. Mindfulness (Kabat-Zinn): 8 weeks measurably thickens the prefrontal cortex."]
+  };
+  VIEWS.body_layer = {
+    crumb:"Body, full",
+    head:{t:"The full body layer", s:"the richest layer of all"},
+    steps:[
+      {color:"c-body", title:"Cortisol curve", lines:["Peaks 30–45 min after waking. Morning light sharpens it; late screens flatten it."]},
+      {connLabel:""},
+      {color:"c-body", title:"Vagus nerve", lines:["The parasympathetic highway. Stimulated by slow exhales, humming, cold water, singing."]},
+      {connLabel:""},
+      {color:"c-body", title:"Hormones", lines:["Cortisol, oestrogen, insulin, melatonin, all interact. Sleep & meal timing are the strongest levers."]},
+      {connLabel:""},
+      {color:"c-body", title:"Gut-brain axis", lines:["The gut makes most of the body's serotonin. Diet is mood medicine."]},
+      {connLabel:""},
+      {color:"c-body", title:"Chronobiology", lines:["Timing matters, morning for deep work, afternoon for strength, evening to wind down."]},
+      {connLabel:""},
+      {color:"c-body", title:"Skin & nervous system", lines:["Skin and nerves form from the same embryonic tissue. Touch and warmth speak directly to the nervous system."]}
+    ],
+    evidenceFoot:["HPA axis, polyvagal theory, gut-brain axis, chronobiology, each a established field of physiological research."]
+  };
+
+  /* ============ RENDER ============ */
+  var stack=["overview"];
+
+  function render(){
+    var id=stack[stack.length-1];
+    var v=VIEWS[id];
+    var main=document.getElementById("main");
+    main.innerHTML="";
+
+    /* breadcrumbs */
+    var cr=document.getElementById("crumbs");cr.innerHTML="";
+    if(stack.length>1){
+      stack.forEach(function(sid,i){
+        var sv=VIEWS[sid];
+        if(i>0){var sep=el("span","crumb-sep","›");cr.appendChild(sep);}
+        var isCur=(i===stack.length-1);
+        var b=el("button","crumb"+(isCur?" cur":""),sv.crumb||"Overview");
+        if(!isCur){b.addEventListener("click",function(){stack=stack.slice(0,i+1);render();});}
+        cr.appendChild(b);
+      });
+    }
+
+    /* back button */
+    if(stack.length>1){
+      var back=el("button","backbtn");
+      back.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg> Back';
+      back.addEventListener("click",function(){stack.pop();render();});
+      main.appendChild(back);
+    }
+
+    /* page head */
+    if(v.head){
+      var ph=el("div","page-h");
+      ph.appendChild(el("div","ph-t",v.head.t));
+      ph.appendChild(el("div","ph-s",v.head.s));
+      main.appendChild(ph);
+    }
+
+    if(id==="overview"){
+      var tc=el("div","tapcue","Tap any box to explore it deeply");
+      main.appendChild(tc);
+    }
+
+    /* steps */
+    var flow=el("div","flow");
+    v.steps.forEach(function(st){
+      if(st.connLabel!==undefined){
+        var c=el("div","conn");
+        if(st.connLabel){c.appendChild(el("div","lab",st.connLabel));}
+        c.appendChild(el("div","line"));
+        c.appendChild(el("div","arrowhead"));
+        flow.appendChild(c);
+        return;
+      }
+      var node=el("div","node "+st.color);
+      var titleClickable=false;
+
+      if(st.tapLayer){
+        node.classList.add("tap");
+        titleClickable=true;
+        node.addEventListener("click",function(e){
+          if(e.target.closest(".subbox"))return;
+          stack.push(st.tapLayer);render();
+        });
+      }
+
+      var tt=el("div","n-t",st.title);node.appendChild(tt);
+      if(st.sub){node.appendChild(el("div","n-s",st.sub));}
+      if(st.lines){
+        var ll=el("div","n-lines");
+        st.lines.forEach(function(l){ll.appendChild(el("div","n-li",l));});
+        node.appendChild(ll);
+      }
+      if(st.subboxes){
+        var sr=el("div","subrow");
+        st.subboxes.forEach(function(sb){
+          var box=el("div","subbox");
+          box.appendChild(el("div","sb-t",sb.t));
+          box.appendChild(el("div","sb-s",sb.s));
+          box.appendChild(el("div","sb-go","explore →"));
+          box.addEventListener("click",function(ev){ev.stopPropagation();stack.push(sb.go);render();});
+          sr.appendChild(box);
+        });
+        node.appendChild(sr);
+      }
+      if(st.tap){
+        var go=el("button","subbox");
+        go.style.cssText="margin-top:14px;width:100%;border-color:rgba(255,255,255,.4)";
+        go.innerHTML='<div class="sb-t" style="font-size:14px">'+st.tapText+'</div>';
+        go.addEventListener("click",function(){stack.push(st.tap);render();});
+        node.appendChild(go);
+      }
+      flow.appendChild(node);
+      // collapsible evidence toggle sits outside the coloured node
+      if(st.evidence){
+        flow.appendChild(makeEvidence(st.evidence));
+      }
+      // collapsible examples block sits outside the coloured node
+      if(st.examples){
+        flow.appendChild(makeExamples(st.examples.label, st.examples.rows, st.examples.note));
+      }
+      if(st.examples2){
+        flow.appendChild(makeExamples(st.examples2.label, st.examples2.rows, st.examples2.note));
+      }
+      // external link doorway
+      if(st.externalLink){
+        var elWrap=document.createElement("div");
+        elWrap.style.cssText="margin-top:10px;border-radius:13px;background:var(--body-l);border:1.4px solid rgba(138,51,24,.15);padding:13px 15px;display:flex;flex-direction:column;gap:9px";
+        var elTxt=document.createElement("div");
+        elTxt.style.cssText="font-size:13px;color:var(--body-ink);line-height:1.55";
+        elTxt.textContent=st.externalLink.text;
+        var elBtn=document.createElement("a");
+        elBtn.href=st.externalLink.href;
+        elBtn.textContent=st.externalLink.label+" →";
+        elBtn.style.cssText="display:inline-block;font-size:13px;font-weight:600;color:var(--body-ink);background:rgba(138,51,24,.12);border-radius:99px;padding:7px 15px;text-decoration:none";
+        elWrap.appendChild(elTxt);elWrap.appendChild(elBtn);
+        flow.appendChild(elWrap);
+      }
+    });
+    main.appendChild(flow);
+
+    /* evidence footer for sub-views, now a closed-by-default toggle */
+    if(v.evidenceFoot){
+      main.appendChild(makeEvidence(v.evidenceFoot));
+    }
+
+    if(v.footnote){main.appendChild(el("div","footnote",v.footnote));}
+
+    window.scrollTo(0,0);
+  }
+
+  /* installable icon + manifest */
+  (function pwa(){try{
+    var cv=document.createElement("canvas");cv.width=cv.height=512;var x=cv.getContext("2d");
+    var g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"#4A3F9E");g.addColorStop(.5,"#0F6E56");g.addColorStop(1,"#993C1D");
+    x.fillStyle="#FAF5F0";x.fillRect(0,0,512,512);
+    x.beginPath();x.arc(256,256,150,0,Math.PI*2);x.fillStyle=g;x.fill();
+    x.beginPath();x.arc(210,210,44,0,Math.PI*2);x.fillStyle="rgba(255,255,255,.5)";x.fill();
+    var data=cv.toDataURL("image/png");
+    var l=document.createElement("link");l.rel="apple-touch-icon";l.href=data;document.head.appendChild(l);
+    var man={name:"Soul Mind Body",short_name:"SoulMindBody",start_url:".",display:"standalone",background_color:"#FAF5F0",theme_color:"#FAF5F0",icons:[{src:data,sizes:"512x512",type:"image/png"}]};
+    var mb=new Blob([JSON.stringify(man)],{type:"application/json"});var ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(mb);document.head.appendChild(ml);
+  }catch(e){}})();
+
+  render();
+})();
+</script>
+</body>
+</html>

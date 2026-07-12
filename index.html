@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Self Discovery</title>
+<meta name="theme-color" content="#FAF5F0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2A2438; --paper:#FAF5F0; --muted:#8A8194; --line:#E8DDD3;
+    --soul:#4A3F9E; --soul-l:#EEEDFE;
+    --slate:#2E4A4E; --slate-2:#3C5E62; --amber:#D49A5A; --amber-deep:#B97F3D; --rose:#C58B7E; --paper2:#FBF6EC;
+    --shadow:0 1px 2px rgba(42,36,56,.05), 0 14px 34px rgba(42,36,56,.09);
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Hanken Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;min-height:100dvh;
+    background:
+      radial-gradient(120% 38% at 50% -8%, rgba(74,63,158,.14), transparent 62%),
+      radial-gradient(130% 45% at 50% 108%, rgba(46,74,78,.16), transparent 62%),
+      linear-gradient(180deg, #FAF5F0 0%, #F6F1EC 55%, #EFEDEA 100%);
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:max(40px,env(safe-area-inset-top)) 22px 48px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+
+  header{text-align:center;margin-bottom:34px}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#3C4476;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%}
+  .eyebrow .dot.d1{background:var(--soul)}
+  .eyebrow .dot.d2{background:var(--slate-2)}
+  h1{
+    font-family:var(--serif);font-weight:500;font-size:29px;line-height:1.25;margin:10px 0 10px;
+    background:linear-gradient(90deg,var(--soul) 0%,#5C5495 35%,var(--slate-2) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  header p{color:var(--ink);opacity:.6;font-size:14.5px;max-width:420px;margin:0 auto;line-height:1.55}
+
+  .cards{display:flex;flex-direction:column;gap:16px}
+  a.card{display:block;text-decoration:none;color:inherit;border-radius:22px;padding:24px 22px;position:relative;transition:transform .15s ease}
+  a.card:active{transform:scale(.985)}
+
+  /* soul mind body: light cream + purple, matches that tool's own palette */
+  .c-soul{background:linear-gradient(155deg,#FFFFFF,var(--soul-l) 130%);border:1px solid rgba(74,63,158,.14);box-shadow:0 1px 2px rgba(74,63,158,.06), 0 16px 34px rgba(74,63,158,.16)}
+  .c-soul .tag{background:rgba(74,63,158,.12);color:var(--soul)}
+  .c-soul .prompt{color:var(--soul)}
+  .c-soul .desc{color:var(--ink);opacity:.75}
+  .c-soul .go{color:var(--soul)}
+
+  /* body carries: dark slate/teal + amber, matches that tool's own palette */
+  .c-body{background:linear-gradient(155deg,var(--slate) 0%,var(--slate-2) 55%,#4A6E6A 130%);border:1px solid rgba(0,0,0,.1);box-shadow:0 1px 2px rgba(46,74,78,.1), 0 16px 34px rgba(46,74,78,.28)}
+  .c-body .tag{background:rgba(255,255,255,.12);color:var(--amber)}
+  .c-body .prompt{color:var(--paper2)}
+  .c-body .desc{color:var(--paper2);opacity:.78}
+  .c-body .go{color:var(--amber)}
+
+  /* life transitions: indigo + honey-gold duotone, matches that tool's own palette */
+  .c-trans{background:linear-gradient(135deg,#3E4A78 0%,#C97D3E 130%);border:1px solid rgba(0,0,0,.08);box-shadow:0 1px 2px rgba(62,74,120,.14), 0 16px 34px rgba(201,125,62,.2)}
+  .c-trans .tag{background:rgba(255,255,255,.2);color:#fff}
+  .c-trans .prompt{color:#fff}
+  .c-trans .desc{color:#fff;opacity:.88}
+  .c-trans .go{color:#fff}
+
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:99px;padding:4px 10px;margin-bottom:12px}
+  .prompt{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;margin:0 0 8px}
+  .desc{font-size:13.5px;line-height:1.55;margin:0 0 16px}
+  .go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+  .go svg{width:13px;height:13px;transition:transform .15s ease}
+  a.card:hover .go svg{transform:translateX(3px)}
+
+  .unsure{margin-top:24px;text-align:center;font-size:12.5px;color:var(--ink);opacity:.62;line-height:1.6}
+  .unsure b.k-soul{color:var(--soul);opacity:1;font-weight:700}
+  .unsure b.k-body{color:var(--slate-2);opacity:1;font-weight:700}
+
+  footer{text-align:center;margin-top:38px;font-size:11.5px;color:var(--muted);opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><span class="dot d1"></span>Self Discovery<span class="dot d2"></span></div>
+    <h1>What's going on for you<br>right now?</h1>
+    <p>Pick whichever feels closest. There's no wrong door, you can always come back and try the other.</p>
+  </header>
+
+  <div class="cards">
+    <a class="card c-soul" href="soul_mind_body_explorer.html">
+      <span class="tag">Soul · Mind · Body</span>
+      <p class="prompt">"I feel lost, and I don't know where to even start."</p>
+      <p class="desc">A map for figuring out who you are, what you actually value, and what you're here to work on, one clear question at a time.</p>
+      <span class="go">Start here
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card c-body" href="body_carries.html">
+      <span class="tag">What Your Body Carries</span>
+      <p class="prompt">"I keep reacting the same way, and I don't know why."</p>
+      <p class="desc">Trace a pattern back to the moment it started, the belief it built, and where it still lives in your body.</p>
+      <span class="go">Start here
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+
+    <a class="card c-trans" href="transitions.html">
+      <span class="tag">Life Transitions</span>
+      <p class="prompt">"Everything is changing, and I don't know how to hold all of it."</p>
+      <p class="desc">Moving countries, a marriage, a loss, a new job. Chosen or not, a way through built on what's actually changing, what you bring to it, who's around you, and the next small step.</p>
+      <span class="go">Start here
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </span>
+    </a>
+  </div>
+
+  <p class="unsure">Still not sure? If it's about <b class="k-soul">direction</b>, purpose, or who you are, start with Soul · Mind · Body. If it's about a <b class="k-body">repeating pattern</b> you've noticed in yourself, start with What Your Body Carries. If something in your life is actively changing right now, start with Life Transitions.</p>
+
+  <footer>Free to use, free to share.</footer>
+</div>
+</body>
+</html>
