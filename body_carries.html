@@ -129,16 +129,16 @@
   .bcircle{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 10px;
     animation:bc 11s ease-in-out infinite;box-shadow:0 8px 30px rgba(92,123,124,.28)}
   .bcircle::before,.bcircle::after{content:"";position:absolute;inset:0;border-radius:50%;
-    background-image:radial-gradient(circle at 35% 30%, #ffffffaa, transparent 45%), var(--g)}
-  .bcircle::before{--g:linear-gradient(140deg,#7CA8AC,#5C7B7C);opacity:1;animation:fadeCool 11s ease-in-out infinite}
-  .bcircle::after{--g:linear-gradient(140deg,var(--amber),var(--rose));opacity:0;animation:fadeWarm 11s ease-in-out infinite}
+    background:radial-gradient(circle at 35% 30%, #ffffffaa, transparent 45%), var(--c)}
+  .bcircle::before{--c:var(--slate-soft);opacity:1;animation:fadeCool 11s ease-in-out infinite}
+  .bcircle::after{--c:var(--amber);opacity:0;animation:fadeWarm 11s ease-in-out infinite}
   @keyframes bc{0%,100%{transform:scale(.8)}46%,54%{transform:scale(1.06)}}
   @keyframes fadeCool{0%,100%{opacity:1}46%,54%{opacity:0}}
   @keyframes fadeWarm{0%,100%{opacity:0}46%,54%{opacity:1}}
   .bword{font-family:var(--serif);font-style:italic;font-size:16px;color:var(--slate)}
   .blabel{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
-  .blabel .in{color:var(--ink-soft);opacity:.5;animation:litWarm 11s ease-in-out infinite}
-  .blabel .out{color:var(--slate-soft);animation:litCool 11s ease-in-out infinite}
+  .blabel .in{color:var(--amber-deep);opacity:1}
+  .blabel .out{color:var(--slate);opacity:1}
   @keyframes litCool{0%,100%{color:var(--slate);opacity:1}46%,54%{color:var(--slate-soft);opacity:.45}}
   @keyframes litWarm{0%,100%{color:var(--ink-soft);opacity:.45}46%,54%{color:var(--amber-deep);opacity:1}}
 
