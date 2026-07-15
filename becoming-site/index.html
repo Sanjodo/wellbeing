@@ -1,0 +1,1273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Becoming</title>
+<meta name="theme-color" content="#FAF5F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Becoming">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2A2438; --paper:#FAF5F0; --paper-2:#F3EBE3; --paper-3:#FFFFFF;
+    --muted:#8A8194; --line:#E8DDD3; --accent:#B06A8E; --accent-ink:#8C4F6E;
+    --accent-soft:rgba(176,106,142,.12); --sage:#6E9079; --sage-soft:rgba(110,144,121,.16);
+    --d1:#6B5B95; --d2:#B06A8E; --d3:#E08D79; --d4:#ECB45C;
+    --shadow:0 1px 2px rgba(42,36,56,.04), 0 8px 24px rgba(42,36,56,.05);
+    --r:18px;
+    --serif:"Fraunces",Georgia,serif; --sans:"Hanken Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;overscroll-behavior-y:none}
+  #app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;
+    background:radial-gradient(140% 60% at 50% -8%, rgba(176,106,142,.10), rgba(176,106,142,0) 60%),radial-gradient(120% 50% at 12% 4%, rgba(236,180,92,.10), rgba(236,180,92,0) 55%),var(--paper);
+    padding:0 0 92px;position:relative}
+  button{font-family:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  a{color:var(--accent-ink)}
+
+  header.top{padding:max(18px,env(safe-area-inset-top)) 22px 6px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .hello{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .date{font-family:var(--serif);font-size:26px;font-weight:500;line-height:1.1;margin-top:3px}
+  .gear{width:42px;height:42px;border:none;background:var(--paper-3);border-radius:50%;box-shadow:var(--shadow);display:grid;place-items:center;flex:0 0 auto;color:var(--ink)}
+  .gear svg{width:20px;height:20px}
+
+  main{padding:6px 16px 0}
+  .view{display:none;animation:fade .35s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .intention{margin:14px 6px 6px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.35;color:var(--accent-ink);cursor:pointer}
+  .intention .q{opacity:.4;font-style:normal}
+  .orbwrap{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px 0 4px}
+  .orb-btn{border:none;background:none;padding:8px}
+  .orb{width:128px;height:128px;border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, #fff8, transparent 42%),conic-gradient(from 200deg, var(--d1), var(--d2), var(--d3), var(--d4), var(--d1));
+    box-shadow:0 10px 40px rgba(176,106,142,.35), 0 0 0 8px rgba(255,255,255,.5);animation:breathe 9s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scale(.86)}44%,56%{transform:scale(1.06)}}
+  .orb-label{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+  .thread{display:flex;align-items:center;gap:9px;justify-content:center;margin:14px auto 2px;padding:12px 14px;background:var(--paper-3);border-radius:99px;box-shadow:var(--shadow);width:fit-content}
+  .dot{width:13px;height:13px;border-radius:50%;border:2px solid var(--line);background:transparent}
+  .dot.on{background:var(--accent);border-color:var(--accent)}
+  .dot.today{box-shadow:0 0 0 3px var(--accent-soft)}
+  .thread-note{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 2px}
+
+  .group{background:var(--paper-3);border-radius:var(--r);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+  .group-head{display:flex;align-items:center;gap:11px;padding:15px 16px;width:100%;border:none;background:none;text-align:left}
+  .group-ic{width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-ink)}
+  .group-ic svg{width:19px;height:19px}
+  .group-title{font-weight:700;font-size:15.5px;flex:1}
+  .group-prog{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .group-body{padding:0 16px 8px}
+  .row{display:flex;align-items:flex-start;gap:13px;padding:11px 2px;border-top:1px solid var(--line)}
+  .row:first-child{border-top:none}
+  .check{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:transparent;flex:0 0 auto;margin-top:1px;display:grid;place-items:center;transition:all .18s;padding:0}
+  .check svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:all .18s;color:#fff}
+  .row.done .check{background:var(--sage);border-color:var(--sage)}
+  .row.done .check svg{opacity:1;transform:none}
+  .rtext{flex:1;min-width:0}
+  .rlabel{font-weight:500;font-size:15px}
+  .row.done .rlabel{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+  .rnote{font-size:12.5px;color:var(--muted);margin-top:1px}
+
+  .sec-title{font-family:var(--serif);font-size:22px;font-weight:500;margin:18px 6px 2px}
+  .sec-sub{color:var(--muted);font-size:13.5px;margin:0 6px 8px}
+
+  .tile{background:var(--paper-3);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:13px 0}
+  .tile h3{margin:0 0 4px;font-size:16px}
+  .tile p{margin:0;color:var(--muted);font-size:13.5px}
+  .chakra{display:flex;align-items:center;gap:14px}
+  .chakra-orb{width:44px;height:44px;border-radius:50%;flex:0 0 auto;box-shadow:0 4px 14px rgba(42,36,56,.18)}
+  .play{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;font-weight:600;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--d2),var(--d3));padding:11px 16px;border-radius:99px;border:none;box-shadow:0 6px 18px rgba(176,106,142,.3)}
+  .play svg{width:16px;height:16px}
+  .pill-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:var(--accent-ink);text-decoration:none;background:var(--accent-soft);padding:7px 13px;border-radius:99px;border:none}
+  .pill-link svg{width:14px;height:14px}
+  .editlink{display:block;margin-top:10px;font-size:12px;color:var(--muted);background:none;border:none;text-decoration:underline;text-underline-offset:2px;padding:0}
+  .movemeta{font-size:13px;color:var(--muted);margin-top:10px}
+  .movemeta b{color:var(--ink);font-weight:600}
+
+  .item{background:var(--paper-3);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;margin:9px 0;display:flex;gap:11px;align-items:flex-start}
+  .item .body{flex:1;min-width:0}
+  .item .t{font-weight:600;font-size:14.5px}
+  .item .s{font-size:13px;color:var(--muted);margin-top:1px;word-wrap:break-word}
+  .item .x{border:none;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 4px;flex:0 0 auto}
+  .word .t{font-family:var(--serif);font-size:17px;font-weight:500}
+
+  .wotd{background:linear-gradient(135deg,rgba(107,91,149,.10),rgba(236,180,92,.12));border-radius:var(--r);padding:18px;margin:8px 0 4px}
+  .wotd .lab{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .wotd .w{font-family:var(--serif);font-size:26px;font-weight:500;margin-top:4px;line-height:1.1}
+  .wotd .m{font-size:14.5px;margin-top:6px;color:var(--ink)}
+  .wotd .pron{font-size:13.5px;color:var(--muted);margin-top:3px;font-style:italic}
+  .wotd .ex{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--accent-ink);margin-top:9px;line-height:1.4}
+  .vlist{display:none;margin-top:10px}
+  .vlist.show{display:block}
+  .vrow{display:flex;align-items:center;gap:11px;width:100%;border:none;background:var(--paper-2);border-radius:12px;padding:11px 13px;margin-top:8px;text-align:left}
+  .vrow-play{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--d2),var(--d3));color:#fff;display:grid;place-items:center;flex:0 0 auto}
+  .vrow-play svg{width:13px;height:13px}
+  .vrow-t{font-size:13.5px;font-weight:500;line-height:1.3}
+  .vrow .cat{color:var(--accent-ink);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+
+  .gcard{background:var(--paper-3);border-radius:14px;box-shadow:var(--shadow);margin:9px 0;overflow:hidden}
+  .ghead{display:flex;align-items:center;gap:10px;padding:13px 14px;width:100%;border:none;background:none;text-align:left}
+  .ghead .gt{font-weight:600;font-size:14.5px;flex:1;line-height:1.3}
+  .ghead .ga{font-size:12px;color:var(--muted);font-weight:500}
+  .ghead .chev{color:var(--muted);transition:transform .2s;display:flex;flex:0 0 auto}
+  .gcard.open .ghead .chev{transform:rotate(180deg)}
+  .gbody{display:none;padding:2px 14px 14px}
+  .gcard.open .gbody{display:block}
+  .gnote{font-size:13px;color:var(--accent-ink);background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:4px 0 10px;line-height:1.5}
+  .ghook{font-family:var(--serif);font-style:italic;font-size:15px;line-height:1.42;margin:2px 0 8px}
+  .gq{font-size:13.5px;margin:8px 0;line-height:1.45}
+  .gq b{color:var(--accent-ink)}
+  .glabel{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:13px 0 6px}
+  .ghunt{font-size:13.5px;line-height:1.5;margin:6px 0;padding-left:16px;position:relative}
+  .ghunt:before{content:"›";position:absolute;left:3px;color:var(--accent);font-weight:700}
+  .gchap{font-size:13px;line-height:1.45;margin:7px 0}
+  .gchap b{font-weight:600}
+  .gloss{font-size:13px;line-height:1.5;margin:6px 0}
+  .gloss b{color:var(--accent-ink)}
+
+  .jwtile{background:var(--paper-3);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin:8px 0}
+  .jwprompt{font-family:var(--serif);font-style:italic;font-size:14.5px;color:var(--accent-ink);margin-bottom:9px;line-height:1.4}
+  .jwtile textarea{width:100%;border:1px solid var(--line);background:var(--paper-2);border-radius:12px;padding:12px 13px;font-family:inherit;font-size:14.5px;color:var(--ink);min-height:110px;resize:vertical;line-height:1.55}
+  .jwrow{display:flex;align-items:center;margin-top:9px}
+  .jwsaved{margin-left:auto;font-size:12px;color:var(--sage);height:14px}
+  .jwentry{background:var(--paper-3);border-radius:14px;box-shadow:var(--shadow);padding:13px 14px;margin:8px 0}
+  .jwentry .d{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+  .jwentry .tx{font-size:14px;line-height:1.55;white-space:pre-wrap}
+  .jwentry .del{border:none;background:none;color:var(--muted);font-size:12px;text-decoration:underline;margin-top:8px;padding:0}
+
+  .gram-item{padding:12px 0;border-top:1px solid var(--line)}
+  .gram-item:first-child{border-top:none}
+  .gram-item .mark{display:inline-block;background:var(--paper-2);color:var(--accent-ink);font-weight:700;border-radius:8px;padding:2px 9px;font-size:13.5px;margin-right:8px;font-family:var(--serif)}
+  .gram-item .rule{font-size:13.5px;line-height:1.5;display:inline}
+  .gram-item .gex{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--accent-ink);margin-top:6px;line-height:1.4}
+  .gram-item .gex2{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--accent-ink);margin-top:3px;line-height:1.4}
+  .wotd .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .wbtn{border:none;border-radius:99px;padding:9px 15px;font-size:13px;font-weight:600}
+  .wbtn.primary{background:var(--accent);color:#fff}
+  .wbtn.ghost{background:#fff;color:var(--accent-ink);box-shadow:var(--shadow)}
+
+  .addbar{display:flex;gap:8px;margin:10px 0}
+  .addbar input,.field input{flex:1;border:1px solid var(--line);background:var(--paper-3);border-radius:12px;padding:11px 13px;font-family:inherit;font-size:14.5px;color:var(--ink);width:100%}
+  input::placeholder{color:#b7afbe}
+  .addbtn{border:none;background:var(--accent);color:#fff;border-radius:12px;padding:0 16px;font-weight:600;font-size:14px;flex:0 0 auto}
+
+  .progressbar{height:7px;background:var(--paper-2);border-radius:99px;overflow:hidden;margin-top:8px}
+  .progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--d2),var(--d3));border-radius:99px}
+  .bookctrl{display:flex;gap:6px;margin-top:9px;align-items:center}
+  .step{border:1px solid var(--line);background:var(--paper-3);border-radius:9px;width:32px;height:30px;font-size:16px;font-weight:600;color:var(--accent-ink)}
+  .pct{font-size:12.5px;color:var(--muted);min-width:64px}
+  .mini{border:none;background:var(--sage-soft);color:var(--sage);font-weight:600;font-size:12px;border-radius:8px;padding:6px 10px;margin-left:auto}
+
+  .future{background:linear-gradient(135deg,rgba(107,91,149,.10),rgba(236,180,92,.12));border-radius:var(--r);padding:18px;margin:12px 0}
+  .future .lab{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .future .stmt{font-family:var(--serif);font-size:20px;line-height:1.35;margin-top:6px;min-height:28px;outline:none}
+  .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:10px 0}
+  .vcard{background:var(--paper-3);border-radius:16px;box-shadow:var(--shadow);padding:14px;position:relative;min-height:96px}
+  .vcard .emoji{font-size:26px}
+  .vcard .vt{font-weight:600;font-size:14px;margin-top:6px}
+  .vcard .vs{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .vcard .x{position:absolute;top:6px;right:8px;border:none;background:none;color:var(--muted);font-size:18px}
+  .vadd{border:1.5px dashed var(--line);background:transparent;border-radius:16px;display:grid;place-items:center;color:var(--muted);font-size:14px;font-weight:600;min-height:96px}
+
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;max-width:480px;margin:0 auto;background:rgba(250,245,240,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;padding:8px 6px max(8px,env(safe-area-inset-bottom))}
+  .tab{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--muted)}
+  .tab svg{width:23px;height:23px}
+  .tab span{font-size:10.5px;font-weight:600}
+  .tab.active{color:var(--accent-ink)}
+
+  .overlay{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#211c2e,#3a2b3f);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+  .overlay.show{display:flex}
+  .ov-close{position:absolute;top:max(18px,env(safe-area-inset-top));right:18px;border:none;background:rgba(255,255,255,.14);color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px;z-index:2}
+  .bigorb{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 34% 30%, #ffffffcc, transparent 45%),conic-gradient(from 200deg,var(--d1),var(--d2),var(--d3),var(--d4),var(--d1));box-shadow:0 0 70px rgba(224,141,121,.5);transition:transform 4s cubic-bezier(.4,0,.4,1);transform:scale(.7);display:grid;place-items:center}
+  .breath-word{font-family:var(--serif);font-size:25px;color:#fff;mix-blend-mode:overlay}
+  .ov-timer{margin-top:16px;font-family:var(--serif);font-size:20px;font-variant-numeric:tabular-nums;color:#fff;opacity:.9;letter-spacing:.02em}
+  .ov-sub{margin-top:14px;font-size:14.5px;opacity:.85;min-height:40px;max-width:300px}
+  .patterns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px;max-width:340px}
+  .pat{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:99px;padding:8px 13px;font-size:12.5px;font-weight:600}
+  .pat.active{background:#fff;color:#2A2438;border-color:#fff}
+  .ov-start{margin-top:22px;border:none;background:#fff;color:#2A2438;font-weight:700;font-size:15px;border-radius:99px;padding:13px 30px}
+
+  .vidoverlay{position:fixed;inset:0;z-index:65;background:rgba(20,16,28,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+  .vidoverlay.show{display:flex}
+  .vidbox{width:100%;max-width:440px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vidbox iframe{width:100%;height:100%;border:0}
+  .vidtitle{color:#fff;font-size:15px;font-weight:600;margin-top:14px;text-align:center;max-width:440px}
+  .vidopen{margin-top:10px;color:#fff;font-size:13px;background:rgba(255,255,255,.14);border-radius:99px;padding:8px 15px;text-decoration:none;font-weight:600}
+
+  .sheet{position:fixed;inset:0;z-index:70;background:rgba(42,36,56,.4);display:none;align-items:flex-end}
+  .sheet.show{display:flex}
+  .sheet-card{background:var(--paper);width:100%;max-width:480px;margin:0 auto;border-radius:22px 22px 0 0;max-height:88vh;overflow:auto;padding:8px 18px max(22px,env(safe-area-inset-bottom))}
+  .grab{width:38px;height:4px;background:var(--line);border-radius:9px;margin:10px auto 6px}
+  .sheet h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:8px 4px 4px}
+  .field{margin:14px 0}
+  .field label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:0 4px 6px}
+  .chiprow{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+  .chip{background:var(--paper-2);border-radius:99px;padding:7px 12px;font-size:13px;display:flex;align-items:center;gap:7px}
+  .chip button{border:none;background:none;color:var(--muted);font-size:15px;line-height:1}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .segbtn{border:1px solid var(--line);background:var(--paper-3);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .segbtn.on{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+  .ghost{border:1px solid var(--line);background:transparent;border-radius:12px;padding:11px;width:100%;font-weight:600;font-size:14px;margin-top:8px;color:var(--ink)}
+  .danger{color:#b0506a}
+  .empty{color:var(--muted);font-size:13.5px;text-align:center;padding:18px 8px}
+  .savedflag{text-align:center;font-size:12px;color:var(--sage);margin-top:4px;height:14px}
+
+  .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:6px 0}
+  .statcard{background:var(--paper-3);border-radius:16px;box-shadow:var(--shadow);padding:15px}
+  .statcard .n{font-family:var(--serif);font-size:30px;font-weight:500;line-height:1;color:var(--accent-ink)}
+  .statcard .l{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.3}
+  .pbar{margin:11px 0}
+  .pbar .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+  .pbar .top .pct{color:var(--muted);font-variant-numeric:tabular-nums}
+  .sugg{background:var(--paper-3);border-radius:14px;box-shadow:var(--shadow);padding:13px 15px;margin:9px 0;border-left:3px solid var(--accent);font-size:14px;line-height:1.45}
+  .sugg.up{border-left-color:var(--sage)}
+  .sugg.note{border-left-color:var(--d4)}
+
+  .rhythm{background:var(--paper-3);border-radius:var(--r);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+  .rhythm-head{display:flex;align-items:center;gap:11px;padding:15px 16px;width:100%;border:none;background:none;text-align:left}
+  .rhythm-head .group-ic{background:linear-gradient(135deg,var(--d1),var(--d3));color:#fff}
+  .rhythm-head .chev{margin-left:auto;color:var(--muted);transition:transform .2s;display:flex}
+  .rhythm.open .rhythm-head .chev{transform:rotate(180deg)}
+  .rhythm-body{display:none;padding:0 16px 14px}
+  .rhythm.open .rhythm-body{display:block}
+  .why{font-size:12.5px;color:var(--muted);background:var(--paper-2);border-radius:12px;padding:12px 13px;margin:4px 0 6px;line-height:1.55}
+  .why b{color:var(--ink)}
+  .phase{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .phase:first-of-type{border-top:none}
+  .phase .time{font-size:11.5px;font-weight:700;color:var(--accent-ink);width:78px;flex:0 0 auto;padding-top:2px;line-height:1.25}
+  .phase .pc{flex:1}
+  .phase .pt{font-weight:600;font-size:14.5px}
+  .phase .pn{font-size:12px;color:var(--muted);margin-top:1px}
+  .phase .pa{font-size:13px;margin-top:4px;line-height:1.45}
+  .winddown-btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:none;border-radius:var(--r);padding:14px;margin:0 0 4px;font-weight:600;font-size:15px;color:#fff;background:linear-gradient(135deg,#4A5B8C,#8C6BA8);box-shadow:0 8px 22px rgba(74,91,140,.28)}
+  .winddown-btn svg{width:18px;height:18px}
+  #breathOverlay{z-index:80}
+  #windOverlay{background:linear-gradient(180deg,#161a2c,#2b2442)}
+  .stepnum{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;color:#fff}
+  .steptitle{font-family:var(--serif);font-size:30px;margin:12px 0 14px;color:#fff;max-width:320px;line-height:1.1}
+  .stepbody{font-size:16px;line-height:1.55;opacity:.9;color:#fff;max-width:320px}
+  .stepnav{display:flex;gap:12px;margin-top:30px}
+  .stepnav .pat{min-width:84px}
+
+  .nowcard{background:linear-gradient(150deg,rgba(176,106,142,.10),rgba(236,180,92,.10));border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:14px 0}
+  .now-lab{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .now-phase{font-family:var(--serif);font-size:25px;font-weight:500;margin-top:5px;line-height:1.1}
+  .now-act{font-size:14.5px;margin-top:7px;line-height:1.45}
+  .now-reassure{font-size:14px;color:var(--accent-ink);margin-top:11px;font-style:italic;font-family:var(--serif);line-height:1.4}
+  .now-tools{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .now-mini{border:none;background:var(--paper-3);box-shadow:var(--shadow);border-radius:99px;padding:9px 15px;font-size:12.5px;font-weight:600;color:var(--accent-ink)}
+  .now-peek,.now-off{display:none;margin-top:12px;font-size:13.5px;line-height:1.55;color:var(--ink);background:var(--paper-3);border-radius:12px;padding:13px 14px}
+  .now-peek.show,.now-off.show{display:block}
+  .now-peek .nx{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:4px}
+  .breathe-mini{margin-top:11px;border:none;background:var(--accent-soft);color:var(--accent-ink);border-radius:99px;padding:8px 15px;font-size:13px;font-weight:600}
+  .park{display:flex;gap:8px;margin-top:15px}
+  .park input{flex:1;border:1px solid var(--line);background:var(--paper-3);border-radius:12px;padding:10px 12px;font-family:inherit;font-size:14px;color:var(--ink)}
+  .park input::placeholder{color:#b7afbe}
+  .park button{border:none;background:var(--accent);color:#fff;border-radius:12px;padding:0 15px;font-weight:600;font-size:13.5px}
+  .parkrow{display:flex;gap:8px;align-items:center;background:var(--paper-3);border-radius:10px;padding:9px 11px;margin-top:7px;font-size:13px;box-shadow:var(--shadow)}
+  .parkrow .x{margin-left:auto;border:none;background:none;color:var(--muted);font-size:17px;line-height:1}
+  .parknote{font-size:12px;color:var(--muted);margin-top:9px;text-align:center}
+
+  @media (prefers-reduced-motion: reduce){
+    .orb,.bigorb{animation:none!important;transition:none!important}
+    .view{animation:none}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div><div class="hello" id="hello">Good morning</div><div class="date" id="date">Today</div></div>
+    <button class="gear" id="openSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="view active" id="v-today">
+      <div class="intention" id="intention"></div>
+      <div class="orbwrap"><button class="orb-btn" id="todayOrb" aria-label="Breathe"><div class="orb"></div></button><div class="orb-label">Tap to breathe</div></div>
+      <div class="thread" id="thread"></div>
+      <div class="thread-note" id="threadNote"></div>
+
+      <div class="nowcard" id="nowCard">
+        <div class="now-lab">Right now</div>
+        <div class="now-phase" id="nowPhase"></div>
+        <div class="now-act" id="nowAct"></div>
+        <div class="now-reassure">This is a suggestion, not a test — you're allowed to be exactly where you are.</div>
+        <div class="now-tools">
+          <button class="now-mini" id="peekBtn">What's next?</button>
+          <button class="now-mini" id="offBtn">I feel off track</button>
+        </div>
+        <div class="now-peek" id="nowPeek"></div>
+        <div class="now-off" id="nowOff">Falling out of step with a plan isn't failing — it's being a person with a real day. The plan serves you, not the other way around. Breathe, then just pick the next small thing.<br><button class="breathe-mini" id="offBreathe">Take three slow breaths</button></div>
+        <div class="park">
+          <input id="parkInput" placeholder="A thought you can put down for now">
+          <button id="parkBtn">Park it</button>
+        </div>
+        <div id="parkList"></div>
+      </div>
+
+      <div class="rhythm" id="rhythmCard">
+        <button class="rhythm-head" id="rhythmToggle"><span class="group-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="group-title">Today's rhythm</span><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="rhythm-body" id="rhythmBody"></div>
+      </div>
+
+      <button class="winddown-btn" id="windBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Wind down for the night</button>
+
+      <div id="ritualGroups"></div>
+    </section>
+
+    <section class="view" id="v-move">
+      <div class="sec-title">Move</div>
+      <div class="sec-sub">Press play and follow along. No planning, no deciding.</div>
+
+      <div class="tile" id="todayMove"></div>
+
+      <div class="tile chakra" id="chakraTile"></div>
+
+      <div class="tile">
+        <h3>Satvic Yoga library</h3>
+        <p>Tap any to play inline — chakras, flexibility, strength, hormones, plus one to calm the mind.</p>
+        <div id="satvicList" style="margin-top:10px"></div>
+      </div>
+
+      <div class="tile">
+        <h3>Walk</h3>
+        <p>20–30 minutes, eyes up. Counts even at 5 minutes on a hard day.</p>
+      </div>
+
+      <div class="tile">
+        <h3>Pranayama</h3>
+        <p>A few rounds of slow breathing to steady the day. The orb can pace you through several techniques.</p>
+        <button class="pill-link" data-breath="nadi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8c2 0 3 2 3 4s-1 4-3 4M19 8c-2 0-3 2-3 4s1 4 3 4"/></svg>Breathe with this</button>
+      </div>
+
+      <div class="tile">
+        <h3>Meditation library</h3>
+        <p>Tap any to play inline — hair growth, calming, healing and a nervous system reset.</p>
+        <div id="meditateList" style="margin-top:10px"></div>
+        <button class="editlink" id="addMeditate">add my own meditation video</button>
+      </div>
+    </section>
+
+    <section class="view" id="v-read">
+      <div class="sec-title">Read &amp; learn</div>
+      <div class="sec-sub">Becoming well-read is just pages and words, repeated.</div>
+
+      <div style="font-weight:700;font-size:14px;margin:6px 6px 2px">A word a day</div>
+      <div id="wotd"></div>
+      <div class="savedflag" id="wotdFlag"></div>
+
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">Just write</div>
+      <div class="sec-sub" style="margin:0 6px 8px">Only for you. It doesn't have to be correct — it only has to be honest.</div>
+      <div class="jwtile">
+        <div class="jwprompt" id="jwPrompt"></div>
+        <textarea id="jwBox" placeholder="Start anywhere..."></textarea>
+        <div class="jwrow"><button class="editlink" id="jwAnother">try a different prompt</button><span class="jwsaved" id="jwSaved"></span></div>
+      </div>
+      <div id="jwEntries"></div>
+
+      <div style="font-weight:700;font-size:14px;margin:20px 6px 2px">Grammar basics</div>
+      <div class="sec-sub" style="margin:0 6px 8px">A reference to come back to, not a test.</div>
+      <div class="rhythm" id="punctCard">
+        <button class="rhythm-head" id="punctToggle"><span class="group-ic" style="font-size:13px;font-weight:700">,.</span><span class="group-title">Punctuation</span><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="rhythm-body" id="punctBody"></div>
+      </div>
+      <div class="rhythm" id="prepCard">
+        <button class="rhythm-head" id="prepToggle"><span class="group-ic" style="font-size:13px;font-weight:700">in</span><span class="group-title">Prepositions</span><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="rhythm-body" id="prepBody"></div>
+      </div>
+      <div class="rhythm" id="tenseCard">
+        <button class="rhythm-head" id="tenseToggle"><span class="group-ic" style="font-size:16px;font-weight:700">→</span><span class="group-title">Tenses &amp; passive voice</span><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+        <div class="rhythm-body" id="tenseBody"></div>
+      </div>
+
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">My words</div>
+      <div class="sec-sub" style="margin:0 6px 6px">Heard something you had to Google? Keep it so next time it's yours.</div>
+      <div class="addbar"><input id="wordW" placeholder="Word or phrase"></div>
+      <div class="addbar" style="margin-top:0"><input id="wordM" placeholder="What it means (in your words)"><button class="addbtn" id="addWord">Save</button></div>
+      <div id="wordList"></div>
+
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">Books</div>
+      <div class="addbar"><input id="bookTitle" placeholder="Book title"><button class="addbtn" id="addBook">Add</button></div>
+      <div id="bookList"></div>
+
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">Reading companion</div>
+      <div class="sec-sub" style="margin:0 6px 8px">Tap a book — what's interesting, and what to read for.</div>
+      <div id="guideList"></div>
+
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">Today I learned</div>
+      <div class="addbar"><input id="learnT" placeholder="One thing you learned today"><button class="addbtn" id="addLearn">Add</button></div>
+      <div id="learnList"></div>
+    </section>
+
+    <section class="view" id="v-build">
+      <div class="sec-title">Build</div>
+      <div class="sec-sub">One needle-mover beats ten open tabs.</div>
+      <div style="font-weight:700;font-size:14px;margin:8px 6px 2px">My venture</div>
+      <div class="addbar"><input id="ventureT" placeholder="Next task for the venture"><button class="addbtn" data-add-task="venture">Add</button></div>
+      <div id="ventureList"></div>
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 2px">Side projects</div>
+      <div class="addbar"><input id="sideT" placeholder="A small step on a side project"><button class="addbtn" data-add-task="side">Add</button></div>
+      <div id="sideList"></div>
+    </section>
+
+    <section class="view" id="v-vision">
+      <div class="sec-title">Who I'm becoming</div>
+      <div class="future"><div class="lab">My future self</div><div class="stmt" id="futureStmt" contenteditable="true" spellcheck="false"></div></div>
+      <div class="sec-sub" style="margin-top:14px">Your vision board. Add what your future life looks and feels like.</div>
+      <div class="vgrid" id="visionGrid"></div>
+    </section>
+
+    <section class="view" id="v-progress">
+      <div class="sec-title">Your path</div>
+      <div class="sec-sub">Not a scoreboard — just a gentle mirror of how it's going.</div>
+      <div class="statgrid" id="progStats"></div>
+      <div style="font-weight:700;font-size:14px;margin:18px 6px 8px">Where your energy went · last 14 days</div>
+      <div id="progPillars"></div>
+      <div style="font-weight:700;font-size:14px;margin:20px 6px 8px">A few gentle nudges</div>
+      <div id="progSuggest"></div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg><span>Today</span></button>
+    <button class="tab" data-tab="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.6"/><path d="M5 21l3-5 3 1 1 4M8 16l-1-5 5-2 3 3 3 1"/></svg><span>Move</span></button>
+    <button class="tab" data-tab="read"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8 4.5 4 4.8v13C8 17.5 10.5 18 12 19.5M12 6.5C13.5 5 16 4.5 20 4.8v13C16 17.5 13.5 18 12 19.5M12 6.5v13"/></svg><span>Read</span></button>
+    <button class="tab" data-tab="build"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.8 5.5L19 8l-4 3.4L16.4 17 12 14l-4.4 3L9 11.4 5 8l5.2-.5z"/></svg><span>Build</span></button>
+    <button class="tab" data-tab="vision"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="2.6"/></svg><span>Vision</span></button>
+    <button class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-1 4-6 7-6s4 4 9-4"/><path d="M3 21h18"/></svg><span>Path</span></button>
+  </nav>
+</div>
+
+<div class="overlay" id="breathOverlay">
+  <button class="ov-close" id="breathClose" aria-label="Close">×</button>
+  <div class="bigorb" id="bigorb"><span class="breath-word" id="breathWord">Breathe</span></div>
+  <div class="ov-timer" id="breathTimer" style="display:none"></div>
+  <div class="ov-sub" id="breathSub">Find a comfortable seat. When you're ready, begin.</div>
+  <div class="patterns" id="patterns"></div>
+  <button class="ov-start" id="breathStart">Begin</button>
+</div>
+
+<div class="overlay" id="windOverlay">
+  <button class="ov-close" id="windClose" aria-label="Close">×</button>
+  <div class="stepnum" id="windStep"></div>
+  <div class="steptitle" id="windTitle"></div>
+  <div class="stepbody" id="windBody"></div>
+  <button class="pat" id="windAct" style="display:none;margin-top:18px">action</button>
+  <div class="stepnav">
+    <button class="pat" id="windBack">Back</button>
+    <button class="ov-start" id="windNext">Next</button>
+  </div>
+</div>
+
+<div class="vidoverlay" id="vidOverlay">
+  <button class="ov-close" id="vidClose" aria-label="Close">×</button>
+  <div class="vidbox"><iframe id="vidFrame" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+  <div class="vidtitle" id="vidTitle"></div>
+  <a class="vidopen" id="vidOpen" target="_blank" rel="noopener">Open in YouTube ↗</a>
+</div>
+
+<div class="sheet" id="settingsSheet">
+  <div class="sheet-card">
+    <div class="grab"></div>
+    <h2>Your space</h2>
+    <div class="field"><label>Your name</label><input id="setName" placeholder="What should the morning call you?"></div>
+    <div class="field"><label>Daily intentions (tap the line on Today to cycle)</label>
+      <div class="addbar"><input id="affInput" placeholder="Add an “I am…” line"><button class="addbtn" id="affAdd">Add</button></div>
+      <div class="chiprow" id="affChips"></div></div>
+    <div class="field"><label>Your daily rituals</label>
+      <div class="seg" id="pillarSeg"></div>
+      <div class="addbar" style="margin-top:8px"><input id="ritInput" placeholder="Add a ritual…"><button class="addbtn" id="ritAdd">Add</button></div>
+      <div id="ritList"></div></div>
+    <button class="ghost" id="exportBtn">Export my data</button>
+    <button class="ghost danger" id="resetBtn">Reset everything</button>
+    <button class="ghost" id="closeSettings">Done</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- hybrid storage: phone(localStorage) + Claude preview(window.storage) + memory ---------- */
+  var KEY="becoming.v1", _mem={};
+  var LS_OK=(function(){try{localStorage.setItem("__t","1");localStorage.removeItem("__t");return true;}catch(e){return false;}})();
+  var CS=(typeof window!=="undefined"&&window.storage)?window.storage:null;
+  function persist(state){
+    if(LS_OK){try{localStorage.setItem(KEY,JSON.stringify(state));return;}catch(e){}}
+    if(CS){try{CS.set(KEY,JSON.stringify(state),false);return;}catch(e){}}
+    _mem[KEY]=state;
+  }
+  function hydrate(cb){
+    if(LS_OK){try{var v=localStorage.getItem(KEY);cb(v?JSON.parse(v):null);return;}catch(e){}}
+    if(CS){CS.get(KEY,false).then(function(r){cb(r&&r.value?JSON.parse(r.value):null);}).catch(function(){cb(_mem[KEY]||null);});return;}
+    cb(_mem[KEY]||null);
+  }
+
+  var PILLARS=[
+    {id:"move",name:"Move",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.6"/><path d="M5 21l3-5 3 1 1 4M8 16l-1-5 5-2 3 3 3 1"/></svg>'},
+    {id:"nourish",name:"Nourish",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 0 7 3 7 8a7 7 0 0 1-14 0c0-3 1.5-5 3-6M12 3v9"/></svg>'},
+    {id:"mind",name:"Mind",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5C10.5 4 8 4 5 4.4v13C8 17 10.5 17 12 18.5M12 5.5C13.5 4 16 4 19 4.4v13C16 17 13.5 17 12 18.5M12 5.5v13"/></svg>'},
+    {id:"build",name:"Build",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l1.7 5.3L19 8l-4 3.3L16.3 17 12 14l-4.3 3L9 11.3 5 8l5.3-.7z"/></svg>'},
+    {id:"connect",name:"Connect",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-9.3A4 4 0 0 1 12 7a4 4 0 0 1 7 3.7C19 15.7 12 20 12 20z"/></svg>'},
+    {id:"still",name:"Still",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12c2-1 3-3 3-5M12 12c-2 1-3 3-3 5"/></svg>'}
+  ];
+
+  var DEFAULT_RITUALS=[
+    {id:"r1",p:"move",label:"Today's movement",note:"Press play on the Move tab"},
+    {id:"r2",p:"move",label:"Yoga / pranayama",note:"A few slow rounds"},
+    {id:"r3",p:"move",label:"Walk",note:"20–30 min, eyes up"},
+    {id:"r4",p:"nourish",label:"Drink water",note:"Start with a glass"},
+    {id:"r5",p:"nourish",label:"Something green",note:"One real plant on the plate"},
+    {id:"r6",p:"nourish",label:"One mindful meal",note:"No screen, just taste"},
+    {id:"r7",p:"mind",label:"Read",note:"Even 10 minutes"},
+    {id:"r8",p:"mind",label:"Learn the word of the day",note:"On the Read tab"},
+    {id:"r9",p:"mind",label:"Learn one thing",note:"Capture it on Read"},
+    {id:"r10",p:"build",label:"Venture: one needle-mover",note:"The single task that matters"},
+    {id:"r11",p:"build",label:"Side project: small step",note:"5 minutes is enough"},
+    {id:"r12",p:"connect",label:"Time with family",note:"Present, phone away"},
+    {id:"r13",p:"still",label:"Breathe",note:"Tap the orb"},
+    {id:"r14",p:"still",label:"Present over scroll",note:"Notice, don't doomscroll"},
+    {id:"r15",p:"still",label:"One gratitude",note:"Write a line in your gratitude book"}
+  ];
+
+  var DEFAULT_AFF=[
+    "I am calm, even with much to carry.",
+    "I read, and my world quietly widens.",
+    "I build patiently; my venture grows with me.",
+    "I move my body with kindness.",
+    "I am here. This moment is enough.",
+    "I learn something new each day.",
+    "What I do today is already shaping who I become."
+  ];
+
+  var CHAKRAS=[
+    {name:"Root",color:"#C0573E",line:"Steady and safe. Feel your feet, slow your breath."},
+    {name:"Sacral",color:"#E07B3E",line:"Create freely. Let ideas flow without judgment."},
+    {name:"Solar plexus",color:"#E7B53C",line:"Quiet confidence. You can do hard things."},
+    {name:"Heart",color:"#6E9079",line:"Lead with warmth — for others and yourself."},
+    {name:"Throat",color:"#4E8BB0",line:"Speak clearly and true."},
+    {name:"Third eye",color:"#4A5B8C",line:"Trust your insight. See the bigger picture."},
+    {name:"Crown",color:"#8C6BA8",line:"Rest in stillness. Nothing to fix right now."}
+  ];
+
+  /* breathing techniques */
+  var BREATH=[
+    {key:"natural",name:"Natural calm",desc:"4-second inhale through the nose, 6-second exhale through the mouth. A 5-minute timed session.",seq:[["Inhale · nose",4],["Exhale · mouth",6]],duration:300},
+    {key:"box",name:"Box 4·4·4·4",desc:"Equal counts — steadying and focusing.",seq:[["Breathe in",4],["Hold",4],["Breathe out",4],["Hold",4]]},
+    {key:"calm",name:"Calming 4·7·8",desc:"A long exhale to downshift the nervous system.",seq:[["Breathe in",4],["Hold",7],["Breathe out",8]]},
+    {key:"coherent",name:"Coherent 5·5",desc:"Balanced breath at about six per minute.",seq:[["Breathe in",5],["Breathe out",5]]},
+    {key:"exhale",name:"Long exhale 4·8",desc:"Exhale twice as long as you inhale to relax.",seq:[["Breathe in",4],["Breathe out",8]]},
+    {key:"nadi",name:"Alternate nostril",desc:"Nadi Shodhana — balancing. Use thumb and ring finger to close one nostril at a time.",seq:[["In · left",4],["Out · right",4],["In · right",4],["Out · left",4]]},
+    {key:"bhramari",name:"Humming 4·8",desc:"Bhramari — make a soft, low humming sound as you breathe out.",seq:[["Breathe in",4],["Hum out",8]]},
+    {key:"ujjayi",name:"Ocean 5·5",desc:"Ujjayi — gently narrow your throat to make a soft sea-like sound.",seq:[["Breathe in",5],["Breathe out",5]]}
+  ];
+
+  /* seeded movement + chakra videos (editable by user) */
+  var DEFAULT_STRENGTH=[
+    {id:"FGFfqCjtmS8",title:"10-min full body, beginner with breaks · Pamela Reif"},
+    {id:"EMU5ERi3gg0",title:"10-min beginner full body · MadFit"},
+    {id:"ghhljN_qdmk",title:"10-min beginners strength · HASfit"},
+    {id:"sPbf-KUISjY",title:"10-min beginner strength training · HASfit"},
+    {id:"9xk9BfUoRIc",title:"10-min full body, no equipment · Calisthenics Family"},
+    {id:"8LX2qgk6pgA",title:"10-min full body, no equipment · Chris Heria"},
+    {id:"OwfPwsgHZ9U",title:"10-min full body with one dumbbell"}
+  ];
+  var DEFAULT_SATVIC=[
+    {id:"24RYHE3HlCQ",cat:"Chakras",title:"Balance the 7 chakras · 30 min"},
+    {id:"uKVAT9sghQ0",cat:"Flexibility",title:"Full-body flexibility · 30 min"},
+    {id:"cxm0zdZDLeE",cat:"Strength",title:"Full-body flow for strength & flexibility"},
+    {id:"zRWUrWPWD2Y",cat:"Hormones",title:"Yoga for hormones, PCOD & cycles"},
+    {id:"pcHARpWeF_4",cat:"Calm",title:"Yoga to calm anxiety & overthinking"}
+  ];
+  var DEFAULT_CHAKRA_VID="24RYHE3HlCQ"; // Satvic: balance the 7 chakras, beginner
+  var DEFAULT_MEDITATE=[
+    {id:"45o2udKSf8E",cat:"Hair growth",title:"Guided meditation for hair regrowth (English)"},
+    {id:"MIr3RsUWrdo",cat:"Calming",title:"Clear the clutter to calm down · 20 min"},
+    {id:"SUl9UlUww1o",cat:"Healing",title:"Soothing healing for body, mind & emotions · 30 min"},
+    {id:"gwf02aGywBY",cat:"Nervous system",title:"5-minute nervous system reset"}
+  ];
+
+  /* word-a-day library (concise, original definitions) */
+  var WORDS=[
+    {w:"Equanimity",pron:"ek-wuh-NIM-uh-tee",m:"Calmness and steadiness, especially under pressure.",ex1:"She faced the launch-day chaos with surprising equanimity.",ex2:"He listened to the harsh feedback with equanimity, neither defensive nor upset."},
+    {w:"Ephemeral",pron:"ih-FEM-er-uhl",m:"Lasting a very short time; fleeting.",ex1:"The hype was ephemeral, gone within a week.",ex2:"Fame on social media can be ephemeral, fading as fast as it arrives."},
+    {w:"Ineffable",pron:"in-EF-uh-buhl",m:"Too great or beautiful to put into words.",ex1:"On the summit she felt an ineffable calm.",ex2:"There was an ineffable sadness in his eyes that words couldn't capture."},
+    {w:"Liminal",pron:"LIM-in-uhl",m:"In an in-between, transitional state.",ex1:"The weeks between jobs were a strange, liminal time.",ex2:"Airports always feel liminal — neither here nor there."},
+    {w:"Sanguine",pron:"SANG-gwin",m:"Cheerfully optimistic, even in hardship.",ex1:"He stayed sanguine about the pitch despite the odds.",ex2:"Despite the setback, she remained sanguine about the company's future."},
+    {w:"Halcyon",pron:"HAL-see-uhn",m:"Calm, peaceful, idyllically happy (often of the past).",ex1:"She missed the halcyon early days of the studio.",ex2:"He often spoke of his halcyon college years with a smile."},
+    {w:"Serendipity",pron:"ser-uhn-DIP-uh-tee",m:"Finding something good without looking for it.",ex1:"Meeting her co-founder was pure serendipity.",ex2:"It was serendipity that led them to the same coffee shop that morning."},
+    {w:"Petrichor",pron:"PET-ri-kor",m:"The earthy smell of rain on dry ground.",ex1:"The first monsoon brought that unmistakable petrichor.",ex2:"She loved waking up to the smell of petrichor after a night of rain."},
+    {w:"Quotidian",pron:"kwoh-TID-ee-uhn",m:"Ordinary; part of everyday life.",ex1:"She found beauty in quotidian things, like morning chai.",ex2:"His quotidian routine rarely changed, yet he never seemed bored."},
+    {w:"Salient",pron:"SAY-lee-uhnt",m:"The most noticeable or important point.",ex1:"Cut the deck down to its three salient points.",ex2:"The most salient feature of the product was its simplicity."},
+    {w:"Nuance",pron:"NOO-ahns",m:"A subtle shade of meaning or feeling.",ex1:"His note caught a nuance everyone else missed.",ex2:"Translating poetry means losing some of its nuance."},
+    {w:"Magnanimous",pron:"mag-NAN-uh-muhs",m:"Generous and forgiving, especially toward a rival.",ex1:"She was magnanimous in victory, praising the runner-up.",ex2:"It was magnanimous of him to forgive the mistake so easily."},
+    {w:"Tenacity",pron:"tuh-NAS-uh-tee",m:"Stubborn, persistent determination.",ex1:"Her tenacity carried the project past three dead ends.",ex2:"It took real tenacity to keep pitching after ten rejections."},
+    {w:"Lucid",pron:"LOO-sid",m:"Clear and easy to understand; thinking clearly.",ex1:"He gave a lucid explanation of a messy problem.",ex2:"Even half-asleep, she gave a remarkably lucid answer."},
+    {w:"Succinct",pron:"suhk-SINGKT",m:"Expressed clearly in few words.",ex1:"Keep the email succinct; she's busy.",ex2:"His succinct reply answered the question in one line."},
+    {w:"Eloquent",pron:"EL-uh-kwuhnt",m:"Fluent and persuasive in expression.",ex1:"Her eloquent pitch won the whole room over.",ex2:"He wasn't naturally eloquent, but he practised until he was."},
+    {w:"Candid",pron:"KAN-did",m:"Honest and straightforward.",ex1:"I'll be candid: the first draft needs work.",ex2:"She gave a candid account of what went wrong."},
+    {w:"Astute",pron:"uh-STOOT",m:"Sharp and shrewd in judgment.",ex1:"An astute designer reads what users won't say.",ex2:"That was an astute observation about the market."},
+    {w:"Pragmatic",pron:"prag-MAT-ik",m:"Practical; dealing with things as they are.",ex1:"Be pragmatic — ship the simple version first.",ex2:"Her pragmatic approach saved the team weeks of debate."},
+    {w:"Resilience",pron:"ri-ZIL-yuhns",m:"The ability to recover quickly from difficulty.",ex1:"Building a company is mostly a test of resilience.",ex2:"He showed real resilience, bouncing back after the failed launch."},
+    {w:"Gravitas",pron:"GRAV-i-tahs",m:"Dignity and weight in how one carries oneself.",ex1:"She spoke with a gravitas that quieted the table.",ex2:"His deep, steady voice gave the announcement unexpected gravitas."},
+    {w:"Zeitgeist",pron:"TSYTE-gyste",m:"The defining spirit or mood of a period.",ex1:"Their brand somehow captured the zeitgeist.",ex2:"The film perfectly captured the zeitgeist of the early 2000s."},
+    {w:"Ubiquitous",pron:"yoo-BIK-wi-tuhs",m:"Seemingly everywhere at once.",ex1:"QR codes became ubiquitous almost overnight.",ex2:"Smartphones are now ubiquitous, even in remote villages."},
+    {w:"Cadence",pron:"KAY-duhns",m:"The rhythm and flow of sound or speech.",ex1:"Good writing has a cadence you can feel.",ex2:"The speaker's slow cadence made the speech easy to follow."},
+    {w:"Sonder",pron:"SON-der",m:"The sense that every stranger's life is as deep as your own.",ex1:"Stuck in traffic, a wave of sonder washed over her.",ex2:"Sonder hit him as he watched strangers hurry past, each living a whole life he'd never know."},
+    {w:"Ikigai",pron:"ee-kee-GUY",m:"A reason for being; what makes life worthwhile.",ex1:"He left banking to chase his ikigai.",ex2:"Finding her ikigai took years of trying different paths."},
+    {w:"Wabi-sabi",pron:"WAH-bee SAH-bee",m:"Finding beauty in imperfection and impermanence.",ex1:"The hand-thrown cups had a wabi-sabi charm.",ex2:"There's a wabi-sabi beauty in old, weathered wood."},
+    {w:"Kaizen",pron:"KY-zen",m:"Continuous improvement through small, steady steps.",ex1:"Their team runs on kaizen, not big overhauls.",ex2:"Kaizen means improving by one percent, every single day."},
+    {w:"Eudaimonia",pron:"yoo-dy-MOH-nee-uh",m:"Deep flourishing; a well-lived, meaningful life.",ex1:"Joy is fleeting; eudaimonia is the longer game.",ex2:"The philosopher argued that eudaimonia comes from living well, not from pleasure alone."},
+    {w:"Compound effect",pron:"",m:"Small consistent actions snowballing into big results.",ex1:"Daily reading is the compound effect for your mind.",ex2:"Small habits, repeated, create a compound effect over years."},
+    {w:"Doomscrolling",pron:"",m:"Endlessly scrolling bad news you can't look away from.",ex1:"I lost an hour to doomscrolling before bed.",ex2:"She caught herself doomscrolling the news again at midnight."},
+    {w:"Silent flaking",pron:"",m:"Quietly drifting out of plans without ever cancelling.",ex1:"He never said no — just silent flaking until it faded.",ex2:"After a few unanswered texts, she realised it was just silent flaking."},
+    {w:"Soft launch",pron:"",m:"Hinting at something subtly before the big reveal.",ex1:"She soft-launched the new studio with one cryptic post.",ex2:"They soft-launched the app to a small group before the big release."},
+    {w:"Touch grass",pron:"",m:"Step away from screens and reconnect with real life.",ex1:"After a 12-hour scroll spiral, he needed to touch grass.",ex2:"Go touch grass — step away from the screen for a bit."},
+    {w:"Quiet quitting",pron:"",m:"Doing only the bare minimum your job requires, no more.",ex1:"Burnt out, she slipped into quiet quitting.",ex2:"He wasn't lazy, just quiet quitting after years of going unrecognised."},
+    {w:"Gaslighting",pron:"GAS-lyte-ing",m:"Making someone doubt their own memory or perception.",ex1:"Being told 'that never happened' felt like gaslighting.",ex2:"He accused her of gaslighting him when she simply disagreed."},
+    {w:"Parasocial",pron:"par-uh-SOH-shuhl",m:"A one-sided bond with someone who doesn't know you.",ex1:"Her parasocial attachment to the creator surprised her.",ex2:"Talking to influencers online can create a parasocial sense of closeness."},
+    {w:"Situationship",pron:"",m:"A relationship with no defined label or commitment.",ex1:"They weren't dating, exactly — more of a situationship.",ex2:"She wasn't sure how to explain the situationship to her friends."},
+    {w:"Leverage",pron:"LEV-er-ij",m:"To use something you already have to gain an advantage.",ex1:"They leveraged their existing customers to launch the new product.",ex2:"She leveraged her design background to land the role."},
+    {w:"Facilitate",pron:"fuh-SIL-i-tayt",m:"To make a process easier.",ex1:"The new tool facilitates faster decision-making.",ex2:"A good moderator facilitates discussion without dominating it."},
+    {w:"Robust",pron:"roh-BUST",m:"Strong and unlikely to fail or break.",ex1:"They built a robust system that could handle sudden growth.",ex2:"Her argument was robust, backed by solid data."},
+    {w:"Holistic",pron:"hoh-LIS-tik",m:"Considering the whole, not just one part.",ex1:"He took a holistic approach to wellness, not just exercise.",ex2:"A holistic review looks at the whole project, not one feature."},
+    {w:"Stakeholder",pron:"",m:"Anyone with an interest or investment in something.",ex1:"Every stakeholder needs to approve the final design.",ex2:"Investors, employees, and customers are all stakeholders in the company."},
+    {w:"Iterate",pron:"IT-uh-rayt",m:"To repeat and improve something step by step.",ex1:"They iterated on the prototype until it finally worked.",ex2:"Good design means you iterate, not get it perfect the first time."},
+    {w:"Scalable",pron:"SKAY-luh-buhl",m:"Able to grow easily without breaking down.",ex1:"The business model needed to be scalable before they took funding.",ex2:"A scalable process can handle ten customers or ten thousand."},
+    {w:"Viable",pron:"VY-uh-buhl",m:"Capable of working successfully.",ex1:"Is this a viable business idea, or just a hobby?",ex2:"They tested three viable options before picking one."},
+    {w:"Feasible",pron:"FEE-zuh-buhl",m:"Possible to do; realistic.",ex1:"Is it feasible to launch by next month?",ex2:"The plan sounded good but wasn't financially feasible."},
+    {w:"Discrepancy",pron:"dis-KREP-uhn-see",m:"A difference between things that should match.",ex1:"There was a discrepancy between the invoice and the order.",ex2:"She noticed a discrepancy in the numbers right away."},
+    {w:"Ambiguous",pron:"am-BIG-yoo-uhs",m:"Unclear; open to more than one meaning.",ex1:"The instructions were ambiguous, so everyone interpreted them differently.",ex2:"His reply was ambiguous — was that a yes or a no?"},
+    {w:"Redundant",pron:"ri-DUHN-duhnt",m:"No longer needed; saying the same thing twice.",ex1:"That sentence is redundant — you've already made the point.",ex2:"The old process became redundant once they automated it."},
+    {w:"Arbitrary",pron:"AHR-bi-trer-ee",m:"Based on random choice, not reason.",ex1:"The deadline felt arbitrary, with no real explanation.",ex2:"Don't pick a number arbitrarily — base it on the data."},
+    {w:"Implicit",pron:"im-PLIS-it",m:"Suggested but not directly stated.",ex1:"There was an implicit understanding that she'd lead the project.",ex2:"His silence felt like implicit agreement."},
+    {w:"Explicit",pron:"ik-SPLIS-it",m:"Clearly stated, leaving no room for doubt.",ex1:"Give explicit instructions so there's no confusion.",ex2:"She was explicit about her expectations from day one."},
+    {w:"Inherent",pron:"in-HEER-uhnt",m:"A natural, built-in part of something.",ex1:"There's an inherent risk in starting any business.",ex2:"Curiosity is inherent in good designers."},
+    {w:"Subtle",pron:"SUH-tuhl",m:"Not obvious; delicate.",ex1:"There was a subtle shift in his tone when he mentioned the deal.",ex2:"She made a subtle change to the layout that improved everything."},
+    {w:"Comprehensive",pron:"kom-pri-HEN-siv",m:"Complete; covering everything.",ex1:"They did a comprehensive review before signing the contract.",ex2:"Her notes were comprehensive enough to replace the whole meeting."},
+    {w:"Meticulous",pron:"muh-TIK-yuh-luhs",m:"Extremely careful about details.",ex1:"He's meticulous about every pixel in his designs.",ex2:"Her meticulous planning meant nothing was left to chance."},
+    {w:"Innate",pron:"ih-NAYT",m:"Something you're born with, not learned.",ex1:"She has an innate sense for colour and balance.",ex2:"Curiosity seems innate in children."},
+    {w:"Intuitive",pron:"in-TOO-i-tiv",m:"Easy to understand without needing to think hard.",ex1:"The app's design felt intuitive from the first tap.",ex2:"Trust your intuitive sense — it's usually right."},
+    {w:"Credible",pron:"KRED-uh-buhl",m:"Believable; trustworthy.",ex1:"She gave a credible explanation for the delay.",ex2:"Without data, the claim isn't very credible."},
+    {w:"Plausible",pron:"PLAW-zuh-buhl",m:"Reasonable to believe; possible.",ex1:"It's a plausible theory, but we need more proof.",ex2:"His excuse sounded plausible, so she let it go."},
+    {w:"Skeptical",pron:"SKEP-ti-kuhl",m:"Doubtful; not easily convinced.",ex1:"I'm skeptical of any plan with no numbers behind it.",ex2:"She stayed skeptical until she saw the results herself."},
+    {w:"Objective",pron:"uhb-JEK-tiv",m:"Based on facts, not personal feelings.",ex1:"Try to stay objective when reviewing your own work.",ex2:"The report gave an objective summary of what happened."},
+    {w:"Subjective",pron:"suhb-JEK-tiv",m:"Based on personal opinion or feeling.",ex1:"Taste in design is often subjective.",ex2:"That's a subjective judgment — someone else might disagree."},
+    {w:"Consensus",pron:"kuhn-SEN-suhs",m:"General agreement among a group.",ex1:"The team reached a consensus after a long discussion.",ex2:"There's no consensus yet on which direction to take."},
+    {w:"Contingent",pron:"kuhn-TIN-juhnt",m:"Dependent on something else happening first.",ex1:"The deal is contingent on final approval.",ex2:"Her plans were contingent on the weather."},
+    {w:"Criteria",pron:"kry-TEER-ee-uh",m:"The standards used to judge or decide something.",ex1:"What are the criteria for choosing a vendor?",ex2:"She didn't meet the criteria for the scholarship."},
+    {w:"Derive",pron:"dih-RYVE",m:"To get or obtain something from a source.",ex1:"She derives a lot of satisfaction from her work.",ex2:"The conclusion was derived from months of research."},
+    {w:"Empirical",pron:"em-PEER-i-kuhl",m:"Based on observation or experiment, not theory alone.",ex1:"They wanted empirical proof, not just a hunch.",ex2:"The study offered strong empirical evidence."},
+    {w:"Exacerbate",pron:"ig-ZAS-er-bayt",m:"To make a problem worse.",ex1:"Ignoring the issue only exacerbated it.",ex2:"Stress can exacerbate existing health problems."},
+    {w:"Hypothesis",pron:"hy-POTH-uh-sis",m:"An educated guess to be tested.",ex1:"Her hypothesis was that users wanted fewer steps, not more features.",ex2:"They tested the hypothesis with a small group first."},
+    {w:"Implication",pron:"im-pli-KAY-shuhn",m:"A possible effect or consequence.",ex1:"Have you thought about the implications of this decision?",ex2:"The implication was clear, even though she didn't say it directly."},
+    {w:"Incentive",pron:"in-SEN-tiv",m:"Something that motivates you to act.",ex1:"A discount is a strong incentive to buy now.",ex2:"There was little incentive to finish early."},
+    {w:"Inevitable",pron:"in-EV-i-tuh-buhl",m:"Certain to happen; unavoidable.",ex1:"Mistakes are inevitable when you're trying something new.",ex2:"It felt inevitable that the two companies would eventually merge."},
+    {w:"Infer",pron:"in-FUR",m:"To work out something from evidence, without being told directly.",ex1:"I inferred from his silence that he disagreed.",ex2:"You can infer her mood just from her tone."},
+    {w:"Integral",pron:"IN-ti-gruhl",m:"Essential; a necessary part of the whole.",ex1:"Trust is integral to any good partnership.",ex2:"Design feedback became an integral part of their weekly routine."},
+    {w:"Legitimate",pron:"luh-JIT-uh-mit",m:"Genuine; allowed by rules or reason.",ex1:"She raised a legitimate concern about the budget.",ex2:"Is this a legitimate offer, or does it sound too good to be true?"},
+    {w:"Mitigate",pron:"MIT-i-gayt",m:"To make something less severe.",ex1:"They added a buffer to mitigate the risk of delays.",ex2:"Regular breaks can mitigate burnout."},
+    {w:"Notion",pron:"NOH-shuhn",m:"An idea or belief.",ex1:"He had a vague notion of what he wanted to build.",ex2:"Let's drop the notion that more hours means more progress."},
+    {w:"Paradox",pron:"PAR-uh-doks",m:"A statement or situation that seems contradictory but may be true.",ex1:"It's a paradox: the more options you give people, the harder it is for them to choose.",ex2:"There's a paradox in wanting rest but feeling guilty taking it."},
+    {w:"Perceive",pron:"per-SEEV",m:"To notice or understand something.",ex1:"Customers perceive a confident brand as more trustworthy.",ex2:"She perceived a slight hesitation in his answer."},
+    {w:"Predominant",pron:"pri-DOM-uh-nuhnt",m:"The most common or strongest.",ex1:"The predominant feedback was that the price felt too high.",ex2:"Blue was the predominant colour in her vision board."},
+    {w:"Presumably",pron:"pri-ZOO-muh-blee",m:"Probably; assumed to be true.",ex1:"Presumably, he'll reply once he's back from the trip.",ex2:"She left early, presumably to catch her flight."},
+    {w:"Rationale",pron:"rash-uh-NAL",m:"The reasoning behind a decision.",ex1:"Walk me through your rationale for choosing this design.",ex2:"The rationale for the change wasn't clearly explained."},
+    {w:"Reluctant",pron:"ri-LUK-tuhnt",m:"Unwilling; hesitant.",ex1:"She was reluctant to ask for help at first.",ex2:"He felt reluctant to share the idea before it was ready."},
+    {w:"Static",pron:"STAT-ik",m:"Not changing; staying the same.",ex1:"Sales stayed static for the whole quarter.",ex2:"A static website rarely updates its content."},
+    {w:"Subsequent",pron:"SUHB-si-kwuhnt",m:"Coming after; following.",ex1:"The first meeting went well; subsequent ones were even better.",ex2:"Subsequent tests confirmed the original results."},
+    {w:"Underlying",pron:"",m:"The real, often hidden, cause beneath the surface.",ex1:"The underlying issue wasn't the price — it was trust.",ex2:"There's an underlying pattern in why customers leave."},
+    {w:"Via",pron:"VY-uh",m:"By way of; through.",ex1:"She sent the file via email.",ex2:"They reached the venue via a side road."},
+    {w:"Trivial",pron:"TRIV-ee-uhl",m:"Of little importance.",ex1:"Don't let trivial details slow down the bigger decision.",ex2:"It seemed trivial at the time, but it mattered later."},
+    {w:"Affect vs. Effect",pron:"",m:"Affect is usually a verb meaning to influence; effect is usually a noun meaning a result.",ex1:"The rain didn't affect her mood.",ex2:"The effect of the rain was a quieter, calmer evening."},
+    {w:"Complement vs. Compliment",pron:"",m:"Complement means to go well together; compliment means to praise.",ex1:"The new logo complements the brand's calm tone.",ex2:"She gave him a genuine compliment on the presentation."},
+    {w:"Discreet vs. Discrete",pron:"",m:"Discreet means careful and private; discrete means separate and distinct.",ex1:"Please be discreet about the new pricing until it's announced.",ex2:"The project had three discrete phases."},
+    {w:"Principal vs. Principle",pron:"",m:"Principal can mean main, or the head of a school; principle is a rule or belief.",ex1:"Honesty is one of her core principles.",ex2:"The principal reason for the delay was funding."},
+    {w:"Stationary vs. Stationery",pron:"",m:"Stationary means not moving; stationery is writing paper and related supplies.",ex1:"The car remained stationary in traffic for an hour.",ex2:"She bought new stationery for her notebook."},
+    {w:"Imposter syndrome",pron:"",m:"The persistent feeling that you don't deserve your success, despite evidence you do.",ex1:"Even after years of success, she still battled imposter syndrome.",ex2:"Imposter syndrome made him doubt every compliment he received."},
+    {w:"Burnout",pron:"",m:"Complete physical or mental exhaustion from prolonged stress.",ex1:"Working seven days a week eventually led to burnout.",ex2:"She took a week off to recover from burnout."},
+    {w:"Red flag",pron:"",m:"A warning sign that something is wrong.",ex1:"Ignoring feedback completely was a red flag for the team.",ex2:"His constant excuses were a red flag from the start."},
+    {w:"Gatekeeping",pron:"",m:"Controlling who gets access to something, sometimes unfairly.",ex1:"He accused the industry of gatekeeping opportunities from newcomers.",ex2:"She refused to engage in gatekeeping and shared everything she'd learned."},
+    {w:"FOMO",pron:"FOH-moh",m:"Fear of missing out — the anxious feeling that others are having a better time without you.",ex1:"FOMO kept her checking the group chat all night.",ex2:"He skipped the trip and tried not to let FOMO get to him."}
+  ];
+
+  var DEFAULT_STATE={
+    name:"",affirmations:DEFAULT_AFF.slice(),rituals:DEFAULT_RITUALS.slice(),
+    books:[],words:[],learn:[],tasks:{venture:[],side:[]},
+    future:"A calm, well-read founder — healthy in body, steady in mind, building something that's truly mine.",
+    vision:[{emoji:"🌅",t:"Calm mornings",s:"Unhurried, present"},{emoji:"📚",t:"A reader's mind",s:"Books, words, ideas"},{emoji:"🌱",t:"A growing venture",s:"Built with patience"}],
+    moveVids:DEFAULT_STRENGTH.slice(),satvicVids:DEFAULT_SATVIC.slice(),meditateVids:DEFAULT_MEDITATE.slice(),chakraVid:DEFAULT_CHAKRA_VID,
+    parked:[],jw:[],
+    days:{}
+  };
+
+  function backfill(s){ for(var k in DEFAULT_STATE){ if(!(k in s)||s[k]==null) s[k]=JSON.parse(JSON.stringify(DEFAULT_STATE[k])); } if(!s.tasks) s.tasks={venture:[],side:[]}; if(!s.moveVids||!s.moveVids.length) s.moveVids=DEFAULT_STRENGTH.slice(); DEFAULT_STRENGTH.forEach(function(v){if(!s.moveVids.some(function(x){return x.id===v.id;}))s.moveVids.push(v);}); if(!s.satvicVids||!s.satvicVids.length) s.satvicVids=DEFAULT_SATVIC.slice(); if(!s.meditateVids||!s.meditateVids.length) s.meditateVids=DEFAULT_MEDITATE.slice(); return s; }
+
+  var S=JSON.parse(JSON.stringify(DEFAULT_STATE));
+  function save(){ persist(S); }
+
+  /* helpers */
+  function $(s,r){return (r||document).querySelector(s);}
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function keyFor(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function todayKey(){return keyFor(new Date());}
+  function day(k){if(!S.days[k])S.days[k]={checks:{}};if(!S.days[k].checks)S.days[k].checks={};return S.days[k];}
+  function uid(){return "x"+Math.random().toString(36).slice(2,9);}
+  function rnd(n){return Math.floor(Math.random()*n);}
+  function dayOfYear(){var d=new Date();var s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000);}
+  function ytId(url){ if(!url) return null; url=url.trim(); if(/^[\w-]{11}$/.test(url)) return url; var m=url.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/); return m?m[1]:null; }
+
+  /* header */
+  function renderHeader(){
+    var h=new Date().getHours(); var greet=h<12?"Good morning":h<17?"Good afternoon":"Good evening";
+    var name=S.name?(", "+S.name.split(" ")[0]):"";
+    $("#hello").textContent=greet+name;
+    $("#date").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+  }
+
+  /* intention */
+  function renderIntention(){
+    var d=day(todayKey());
+    if(typeof d.aff!=="number"||d.aff>=S.affirmations.length){var seed=parseInt(todayKey().replace(/-/g,""),10);d.aff=S.affirmations.length?(seed%S.affirmations.length):0;}
+    var text=S.affirmations[d.aff]||"I am becoming who I choose to be.";
+    $("#intention").innerHTML='<span class="q">“</span>'+esc(text)+'<span class="q">”</span>';
+  }
+  $("#intention").addEventListener("click",function(){if(!S.affirmations.length)return;var d=day(todayKey());d.aff=((d.aff||0)+1)%S.affirmations.length;save();renderIntention();});
+
+  /* thread */
+  function renderThread(){
+    var wrap=$("#thread");wrap.innerHTML="";var done=0;
+    for(var i=6;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);var rec=S.days[keyFor(dt)];
+      var any=rec&&rec.checks&&Object.keys(rec.checks).some(function(id){return rec.checks[id];});
+      if(any)done++;wrap.appendChild(el("div","dot"+(any?" on":"")+(i===0?" today":"")));}
+    $("#threadNote").textContent= done===0?"A fresh week. Begin where you are.":done===7?"Seven for seven. Beautifully consistent.":"You've shown up "+done+" of the last 7 days. The thread holds.";
+  }
+
+  /* rituals */
+  function renderRituals(){
+    var wrap=$("#ritualGroups");wrap.innerHTML="";var d=day(todayKey());
+    PILLARS.forEach(function(p){
+      var items=S.rituals.filter(function(r){return r.p===p.id;});if(!items.length)return;
+      var doneN=items.filter(function(r){return d.checks[r.id];}).length;
+      var g=el("div","group");
+      g.appendChild(el("button","group-head",'<span class="group-ic">'+p.ic+'</span><span class="group-title">'+p.name+'</span><span class="group-prog">'+doneN+'/'+items.length+'</span>'));
+      var body=el("div","group-body");
+      items.forEach(function(r){
+        var done=!!d.checks[r.id];
+        var row=el("div","row"+(done?" done":""));
+        row.innerHTML='<button class="check" aria-label="Mark done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></button><div class="rtext"><div class="rlabel">'+esc(r.label)+'</div>'+(r.note?'<div class="rnote">'+esc(r.note)+'</div>':'')+'</div>';
+        row.querySelector(".check").addEventListener("click",function(){var dd=day(todayKey());if(dd.checks[r.id])delete dd.checks[r.id];else dd.checks[r.id]=true;save();renderRituals();renderThread();});
+        body.appendChild(row);
+      });
+      g.appendChild(body);wrap.appendChild(g);
+    });
+  }
+
+  /* video modal */
+  function openVideo(id,title){
+    if(!id)return;
+    $("#vidFrame").src="https://www.youtube.com/embed/"+id+"?rel=0&autoplay=1";
+    $("#vidTitle").textContent=title||"";
+    $("#vidOpen").href="https://www.youtube.com/watch?v="+id;
+    $("#vidOverlay").classList.add("show");
+  }
+  function closeVideo(){$("#vidFrame").src="";$("#vidOverlay").classList.remove("show");}
+  $("#vidClose").addEventListener("click",closeVideo);
+  $("#vidOverlay").addEventListener("click",function(e){if(e.target===this)closeVideo();});
+
+  /* MOVE */
+  function vrow(v){return '<button class="vrow" data-vid="'+v.id+'" data-title="'+esc(v.title)+'"><span class="vrow-play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="vrow-t">'+(v.cat?'<span class="cat">'+esc(v.cat)+' · </span>':'')+esc(v.title)+'</span></button>';}
+  function renderMove(){
+    var vid=S.moveVids[dayOfYear()%S.moveVids.length];
+    $("#todayMove").innerHTML='<h3>Today\'s movement</h3><p>'+esc(vid.title)+'</p>'+
+      '<button class="play" id="playMove"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Play &amp; follow along</button>'+
+      '<div class="movemeta"><b>Equipment:</b> none — or a 1 kg dumbbell / water bottle if you like. Move slowly, breathe out on effort, stop if anything hurts.</div>'+
+      '<button class="editlink" id="seeStrength">see all '+S.moveVids.length+' strength workouts</button>'+
+      '<div class="vlist" id="strengthList">'+S.moveVids.map(vrow).join("")+'</div>'+
+      '<button class="editlink" id="editMove">add my own video (e.g. a HASfit one)</button>';
+    $("#playMove").addEventListener("click",function(){openVideo(vid.id,vid.title);});
+    $("#seeStrength").addEventListener("click",function(){$("#strengthList").classList.toggle("show");});
+    $("#editMove").addEventListener("click",function(){
+      var u=prompt("Paste a YouTube link to add:");if(!u)return;var id=ytId(u);
+      if(!id){alert("Hmm, that didn't look like a YouTube link.");return;}
+      var t=prompt("Give it a short name:")||"My workout";
+      S.moveVids.unshift({id:id,title:t});save();renderMove();
+    });
+
+    var c=CHAKRAS[dayOfYear()%7];
+    $("#chakraTile").innerHTML='<div class="chakra-orb" style="background:radial-gradient(circle at 32% 30%,#fff8,transparent 50%),'+c.color+'"></div>'+
+      '<div style="flex:1"><div style="font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:600">Today\'s focus · '+c.name+'</div>'+
+      '<div style="font-family:var(--serif);font-size:17px;line-height:1.3;margin-top:3px">'+esc(c.line)+'</div>'+
+      '<button class="play" id="playChakra" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Practice with Satvic Yoga</button></div>';
+    $("#playChakra").addEventListener("click",function(){openVideo(S.chakraVid,"Balance the 7 chakras · Satvic Yoga");});
+
+    $("#satvicList").innerHTML=S.satvicVids.map(vrow).join("")+'<button class="editlink" id="addSatvic">add my own yoga video</button>';
+    $("#addSatvic").addEventListener("click",function(){var u=prompt("Paste a YouTube link for a yoga practice you like:");if(!u)return;var id=ytId(u);if(!id){alert("That didn't look like a YouTube link.");return;}var t=prompt("Short name (e.g. 'Evening stretch'):")||"My yoga";var cat=prompt("Category (Chakras / Flexibility / Strength / Hormones / Calm):")||"";S.satvicVids.push({id:id,title:t,cat:cat});save();renderMove();});
+
+    $("#meditateList").innerHTML=S.meditateVids.map(vrow).join("");
+    $("#addMeditate").addEventListener("click",function(){var u=prompt("Paste a YouTube link for a meditation you like:");if(!u)return;var id=ytId(u);if(!id){alert("That didn't look like a YouTube link.");return;}var t=prompt("Short name (e.g. 'Hormone balance'):")||"My meditation";var cat=prompt("Category (Hair growth / Calming / Healing / Nervous system):")||"";S.meditateVids.push({id:id,title:t,cat:cat});save();renderMove();});
+  }
+  $("#v-move").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".vrow");if(b){openVideo(b.getAttribute("data-vid"),b.getAttribute("data-title"));}});
+
+  /* WORD OF THE DAY */
+  var wotdOffset=0;
+  function renderWotd(){
+    var idx=(dayOfYear()+wotdOffset)%WORDS.length;var wd=WORDS[idx];
+    $("#wotd").innerHTML='<div class="wotd"><div class="lab">Word of the day · '+(idx+1)+' / '+WORDS.length+'</div><div class="w">'+esc(wd.w)+'</div>'+
+      (wd.pron?'<div class="pron">/ '+esc(wd.pron)+' /</div>':'')+
+      '<div class="m">'+esc(wd.m)+'</div>'+
+      (wd.ex1?'<div class="ex">“'+esc(wd.ex1)+'”</div>':'')+
+      (wd.ex2?'<div class="ex">“'+esc(wd.ex2)+'”</div>':'')+
+      '<div class="acts"><button class="wbtn primary" id="saveWotd">Save to my words</button><button class="wbtn ghost" id="anotherWotd">Show another</button></div></div>';
+    $("#saveWotd").addEventListener("click",function(){
+      if(!S.words.some(function(x){return x.w.toLowerCase()===wd.w.toLowerCase();})){
+        var exs=[wd.ex1,wd.ex2].filter(Boolean).map(function(e){return "“"+e+"”";}).join(" · ");
+        S.words.push({w:wd.w,m:wd.m+(exs?" — e.g. "+exs:"")});save();renderWords();
+      }
+      $("#wotdFlag").textContent="Saved to your words ✓";setTimeout(function(){$("#wotdFlag").textContent="";},1800);
+    });
+    $("#anotherWotd").addEventListener("click",function(){wotdOffset++;renderWotd();});
+  }
+
+  function renderWords(){
+    var w=$("#wordList");w.innerHTML="";
+    if(!S.words.length){w.appendChild(el("div","empty","Empty for now. Save the word of the day, or add one you looked up."));}
+    S.words.slice().reverse().forEach(function(wd){var i=S.words.indexOf(wd);
+      var it=el("div","item word");it.innerHTML='<div class="body"><div class="t">'+esc(wd.w)+'</div>'+(wd.m?'<div class="s">'+esc(wd.m)+'</div>':'')+'</div><button class="x" aria-label="Remove">×</button>';
+      it.querySelector(".x").addEventListener("click",function(){S.words.splice(i,1);save();renderWords();});w.appendChild(it);});
+  }
+  function renderBooks(){
+    var w=$("#bookList");w.innerHTML="";var finished=S.books.filter(function(b){return b.done;}).length;
+    if(!S.books.length){w.appendChild(el("div","empty","No books yet. Add the one you're reading now."));}
+    S.books.forEach(function(b,i){var it=el("div","item");
+      if(b.done){it.innerHTML='<div class="body"><div class="t">'+esc(b.title)+'</div><div class="s">Finished ✓</div></div><button class="x" aria-label="Remove">×</button>';}
+      else{it.innerHTML='<div class="body"><div class="t">'+esc(b.title)+'</div><div class="progressbar"><i style="width:'+(b.pct||0)+'%"></i></div><div class="bookctrl"><button class="step" data-d="-1">–</button><button class="step" data-d="1">+</button><span class="pct">'+(b.pct||0)+'% read</span><button class="mini" data-fin="1">Finished</button></div></div><button class="x" aria-label="Remove">×</button>';}
+      it.querySelector(".x").addEventListener("click",function(){S.books.splice(i,1);save();renderBooks();});
+      var fin=it.querySelector("[data-fin]");if(fin)fin.addEventListener("click",function(){b.done=true;b.pct=100;save();renderBooks();});
+      it.querySelectorAll(".step").forEach(function(btn){btn.addEventListener("click",function(){b.pct=Math.max(0,Math.min(100,(b.pct||0)+parseInt(btn.getAttribute("data-d"),10)*10));if(b.pct===100)b.done=true;save();renderBooks();});});
+      w.appendChild(it);});
+    if(finished){var f=el("div","thread-note","Books finished: "+finished+" 🌿");f.style.marginTop="6px";w.appendChild(f);}
+  }
+  function renderLearn(){
+    var w=$("#learnList");w.innerHTML="";
+    if(!S.learn.length){w.appendChild(el("div","empty","What did today teach you?"));}
+    S.learn.slice().reverse().forEach(function(ln){var i=S.learn.indexOf(ln);var it=el("div","item");
+      it.innerHTML='<div class="body"><div class="t" style="font-weight:500">'+esc(ln.t)+'</div><div class="s">'+esc(ln.d)+'</div></div><button class="x" aria-label="Remove">×</button>';
+      it.querySelector(".x").addEventListener("click",function(){S.learn.splice(i,1);save();renderLearn();});w.appendChild(it);});
+  }
+  function renderTasks(which){
+    var w=$("#"+which+"List");w.innerHTML="";var arr=S.tasks[which];
+    if(!arr.length){w.appendChild(el("div","empty","Nothing here yet. One small thing?"));}
+    arr.forEach(function(t,i){var it=el("div","item");
+      it.innerHTML='<button class="check" aria-label="Done" style="margin-top:0">'+(t.done?'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="opacity:1"><path d="M5 12l4 4 10-10"/></svg>':'')+'</button><div class="body"><div class="t" style="font-weight:500'+(t.done?';color:var(--muted);text-decoration:line-through':'')+'">'+esc(t.text)+'</div></div><button class="x" aria-label="Remove">×</button>';
+      var chk=it.querySelector(".check");if(t.done){chk.style.background="var(--sage)";chk.style.borderColor="var(--sage)";}
+      chk.addEventListener("click",function(){t.done=!t.done;save();renderTasks(which);});
+      it.querySelector(".x").addEventListener("click",function(){arr.splice(i,1);save();renderTasks(which);});
+      w.appendChild(it);});
+  }
+  function renderVision(){
+    $("#futureStmt").textContent=S.future||"";var g=$("#visionGrid");g.innerHTML="";
+    S.vision.forEach(function(v,i){var c=el("div","vcard");
+      c.innerHTML='<button class="x" aria-label="Remove">×</button><div class="emoji">'+esc(v.emoji||"✨")+'</div><div class="vt">'+esc(v.t)+'</div>'+(v.s?'<div class="vs">'+esc(v.s)+'</div>':'');
+      c.querySelector(".x").addEventListener("click",function(){S.vision.splice(i,1);save();renderVision();});g.appendChild(c);});
+    var add=el("button","vadd","＋ Add a vision");
+    add.addEventListener("click",function(){var emoji=prompt("Pick an emoji (🌅 📚 💪 🏡 ✨):","✨");if(emoji===null)return;var t=prompt("What's the vision? (a few words)");if(!t)return;var s=prompt("A line about it (optional):")||"";S.vision.push({emoji:emoji||"✨",t:t,s:s});save();renderVision();});
+    g.appendChild(add);
+  }
+  $("#futureStmt").addEventListener("blur",function(){S.future=this.textContent.trim();save();});
+
+  /* adders */
+  $("#addBook").addEventListener("click",function(){var v=$("#bookTitle").value.trim();if(!v)return;S.books.push({title:v,pct:0,done:false});$("#bookTitle").value="";save();renderBooks();});
+  $("#bookTitle").addEventListener("keydown",function(e){if(e.key==="Enter")$("#addBook").click();});
+  $("#addWord").addEventListener("click",function(){var w=$("#wordW").value.trim(),m=$("#wordM").value.trim();if(!w)return;S.words.push({w:w,m:m});$("#wordW").value="";$("#wordM").value="";save();renderWords();});
+  $("#wordM").addEventListener("keydown",function(e){if(e.key==="Enter")$("#addWord").click();});
+  $("#addLearn").addEventListener("click",function(){var v=$("#learnT").value.trim();if(!v)return;S.learn.push({t:v,d:new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"})});$("#learnT").value="";save();renderLearn();});
+  $("#learnT").addEventListener("keydown",function(e){if(e.key==="Enter")$("#addLearn").click();});
+  document.querySelectorAll("[data-add-task]").forEach(function(btn){var which=btn.getAttribute("data-add-task");
+    btn.addEventListener("click",function(){var inp=$("#"+which+"T");var v=inp.value.trim();if(!v)return;S.tasks[which].push({text:v,done:false});inp.value="";save();renderTasks(which);});
+    $("#"+which+"T").addEventListener("keydown",function(e){if(e.key==="Enter")btn.click();});});
+
+  /* tabs */
+  document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){
+    var name=t.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});t.classList.add("active");
+    document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});$("#v-"+name).classList.add("active");
+    window.scrollTo(0,0);
+  });});
+
+  /* breath overlay */
+  var breathTimer=null,curPattern="natural",countdownTimer=null;
+  function patObj(k){for(var i=0;i<BREATH.length;i++)if(BREATH[i].key===k)return BREATH[i];return BREATH[0];}
+  function fmtClock(s){s=Math.max(0,s);var m=Math.floor(s/60),sec=s%60;return m+":"+(sec<10?"0":"")+sec;}
+  function renderPatterns(){var w=$("#patterns");w.innerHTML="";BREATH.forEach(function(p){var b=el("button","pat"+(p.key===curPattern?" active":""),p.name);b.addEventListener("click",function(){curPattern=p.key;renderPatterns();$("#breathSub").textContent=patObj(curPattern).desc;setTimerDisplay();});w.appendChild(b);});}
+  function setTimerDisplay(){var dur=patObj(curPattern).duration,t=$("#breathTimer");if(dur){t.style.display="block";t.textContent=fmtClock(dur);}else{t.style.display="none";}}
+  function openBreath(pattern){curPattern=pattern||"natural";renderPatterns();$("#breathSub").textContent=patObj(curPattern).desc;$("#breathWord").textContent="Breathe";$("#bigorb").style.transform="scale(.7)";$("#breathStart").textContent="Begin";setTimerDisplay();$("#breathOverlay").classList.add("show");}
+  function closeBreath(){if(breathTimer){clearTimeout(breathTimer);breathTimer=null;}if(countdownTimer){clearInterval(countdownTimer);countdownTimer=null;}$("#breathStart").textContent="Begin";$("#breathOverlay").classList.remove("show");}
+  function runBreath(){var pat=patObj(curPattern),seq=pat.seq,i=0,orb=$("#bigorb"),word=$("#breathWord");
+    if(pat.duration){
+      var remaining=pat.duration;$("#breathTimer").style.display="block";$("#breathTimer").textContent=fmtClock(remaining);
+      countdownTimer=setInterval(function(){
+        remaining--;
+        if(remaining<=0){clearInterval(countdownTimer);countdownTimer=null;$("#breathTimer").textContent="Well done";closeBreath();return;}
+        $("#breathTimer").textContent=fmtClock(remaining);
+      },1000);
+    }
+    function step(){var ph=seq[i%seq.length],label=ph[0],secs=ph[1];word.textContent=label;orb.style.transitionDuration=secs+"s";
+      var inhale=/in/i.test(label),hold=/hold/i.test(label);if(!hold)orb.style.transform=inhale?"scale(1.12)":"scale(.65)";
+      i++;breathTimer=setTimeout(step,secs*1000);}
+    step();}
+  $("#breathStart").addEventListener("click",function(){if(breathTimer){closeBreath();openBreath(curPattern);return;}this.textContent="Stop";runBreath();});
+  $("#breathClose").addEventListener("click",closeBreath);
+  $("#todayOrb").addEventListener("click",function(){openBreath("natural");});
+  document.querySelectorAll("[data-breath]").forEach(function(b){b.addEventListener("click",function(){openBreath(b.getAttribute("data-breath"));});});
+
+  /* settings */
+  var pendingPillar="move";
+  function renderSettings(){
+    $("#setName").value=S.name||"";
+    var ac=$("#affChips");ac.innerHTML="";
+    S.affirmations.forEach(function(a,i){var c=el("div","chip","<span>"+esc(a.length>34?a.slice(0,34)+"…":a)+"</span><button aria-label='Remove'>×</button>");c.querySelector("button").addEventListener("click",function(){S.affirmations.splice(i,1);save();renderSettings();renderIntention();});ac.appendChild(c);});
+    var seg=$("#pillarSeg");seg.innerHTML="";PILLARS.forEach(function(p){var b=el("button","segbtn"+(p.id===pendingPillar?" on":""),p.name);b.addEventListener("click",function(){pendingPillar=p.id;renderSettings();});seg.appendChild(b);});
+    var rl=$("#ritList");rl.innerHTML="";
+    S.rituals.filter(function(r){return r.p===pendingPillar;}).forEach(function(r){var it=el("div","item");it.style.padding="10px 12px";
+      it.innerHTML='<div class="body"><div class="t" style="font-weight:500">'+esc(r.label)+'</div>'+(r.note?'<div class="s">'+esc(r.note)+'</div>':'')+'</div><button class="x" aria-label="Remove">×</button>';
+      it.querySelector(".x").addEventListener("click",function(){var idx=S.rituals.indexOf(r);S.rituals.splice(idx,1);save();renderSettings();renderRituals();});rl.appendChild(it);});
+  }
+  $("#setName").addEventListener("input",function(){S.name=this.value;save();renderHeader();});
+  $("#affAdd").addEventListener("click",function(){var v=$("#affInput").value.trim();if(!v)return;S.affirmations.push(v);$("#affInput").value="";save();renderSettings();renderIntention();});
+  $("#affInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("#affAdd").click();});
+  $("#ritAdd").addEventListener("click",function(){var v=$("#ritInput").value.trim();if(!v)return;S.rituals.push({id:uid(),p:pendingPillar,label:v,note:""});$("#ritInput").value="";save();renderSettings();renderRituals();});
+  $("#ritInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("#ritAdd").click();});
+  $("#openSettings").addEventListener("click",function(){renderSettings();$("#settingsSheet").classList.add("show");});
+  $("#closeSettings").addEventListener("click",function(){$("#settingsSheet").classList.remove("show");});
+  $("#settingsSheet").addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+  $("#exportBtn").addEventListener("click",function(){var blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});var url=URL.createObjectURL(blob);var a=document.createElement("a");a.href=url;a.download="becoming-backup.json";a.click();URL.revokeObjectURL(url);});
+  $("#resetBtn").addEventListener("click",function(){if(confirm("This clears everything and starts fresh. Are you sure?")){S=JSON.parse(JSON.stringify(DEFAULT_STATE));save();renderAll();$("#settingsSheet").classList.remove("show");}});
+
+  /* installable icon + manifest */
+  (function pwa(){try{
+    var cv=document.createElement("canvas");cv.width=cv.height=512;var x=cv.getContext("2d");
+    var g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"#6B5B95");g.addColorStop(.4,"#B06A8E");g.addColorStop(.75,"#E08D79");g.addColorStop(1,"#ECB45C");
+    x.fillStyle="#FAF5F0";x.fillRect(0,0,512,512);x.beginPath();x.arc(256,256,150,0,Math.PI*2);x.fillStyle=g;x.fill();
+    x.beginPath();x.arc(210,210,46,0,Math.PI*2);x.fillStyle="rgba(255,255,255,.45)";x.fill();
+    var data=cv.toDataURL("image/png");
+    var l=document.createElement("link");l.rel="apple-touch-icon";l.href=data;document.head.appendChild(l);
+    var man={name:"Becoming",short_name:"Becoming",start_url:".",display:"standalone",background_color:"#FAF5F0",theme_color:"#FAF5F0",icons:[{src:data,sizes:"512x512",type:"image/png"}]};
+    var mb=new Blob([JSON.stringify(man)],{type:"application/json"});var ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(mb);document.head.appendChild(ml);
+  }catch(e){}})();
+
+  /* PROGRESS / PATH */
+  function lastDays(n){var a=[];for(var i=n-1;i>=0;i--){var dt=new Date();dt.setDate(dt.getDate()-i);a.push(S.days[keyFor(dt)]);}return a;}
+  function activeCount(arr){return arr.filter(function(r){return r&&r.checks&&Object.keys(r.checks).some(function(id){return r.checks[id];});}).length;}
+  function pillarRatio(pid,days){
+    var rits=S.rituals.filter(function(r){return r.p===pid;});if(!rits.length)return 0;
+    var arr=lastDays(days),done=0,poss=rits.length*days;
+    arr.forEach(function(rec){if(rec&&rec.checks)rits.forEach(function(r){if(rec.checks[r.id])done++;});});
+    return poss?done/poss:0;
+  }
+  var PILLAR_UP={move:"add a 1 kg dumbbell or stretch the walk a little longer",nourish:"add one more plant-forward meal",mind:"try a slightly harder book or a second word a day",build:"give the venture a focused 25-minute block",connect:"plan one unhurried hour with family this week",still:"add two minutes to your breathing"};
+  var PILLAR_EASE={move:"shrink it to a 5-minute movement so it's a yes even on busy days",nourish:"pick just one tiny food win — a glass of water counts",mind:"make it one page, or one word",build:"make the step absurdly small — open the file, that's it",connect:"a single message or a short call counts",still:"one slow breath is enough to keep the thread"};
+  function renderProgress(){
+    var d30=lastDays(30),d7=lastDays(7),d7prev=[];for(var i=13;i>=7;i--){var dt=new Date();dt.setDate(dt.getDate()-i);d7prev.push(S.days[keyFor(dt)]);}
+    var active30=activeCount(d30),active7=activeCount(d7),activePrev=activeCount(d7prev);
+    var booksDone=S.books.filter(function(b){return b.done;}).length;
+    var stats=[
+      {n:active30,l:"days shown up · last 30"},
+      {n:active7+" / 7",l:"this week"+(active7>activePrev?" · up ↑":active7<activePrev?" · gentler":"")},
+      {n:S.words.length,l:"words in your collection"},
+      {n:booksDone,l:booksDone===1?"book finished":"books finished"},
+      {n:S.learn.length,l:"things learned & noted"},
+      {n:S.vision.length,l:"visions on your board"}
+    ];
+    $("#progStats").innerHTML=stats.map(function(s){return '<div class="statcard"><div class="n">'+esc(String(s.n))+'</div><div class="l">'+esc(s.l)+'</div></div>';}).join("");
+
+    var ratios=PILLARS.map(function(p){return {p:p,r:pillarRatio(p.id,14)};});
+    $("#progPillars").innerHTML=ratios.map(function(o){var pc=Math.round(o.r*100);return '<div class="pbar"><div class="top"><span>'+o.p.name+'</span><span class="pct">'+pc+'%</span></div><div class="progressbar"><i style="width:'+pc+'%"></i></div></div>';}).join("");
+
+    // gentle suggestions
+    var sug=[];
+    var sorted=ratios.slice().sort(function(a,b){return b.r-a.r;});
+    var hi=sorted[0],lo=sorted[sorted.length-1];
+    if(active30===0){sug.push({c:"note",t:"You're at the very beginning — there's nothing to measure yet. Check off one small thing today and come back; your path starts drawing itself."});}
+    else{
+      if(hi&&hi.r>=0.5)sug.push({c:"up",t:"You've been steady with <b>"+hi.p.name+"</b>. If it feels easy now, you could "+PILLAR_UP[hi.p.id]+"."});
+      if(lo&&lo.r<=0.25&&lo.p.id!==hi.p.id)sug.push({c:"",t:"<b>"+lo.p.name+"</b> has been quiet lately. Rather than push harder, "+PILLAR_EASE[lo.p.id]+"."});
+      if(active7>activePrev)sug.push({c:"up",t:"You showed up more this week than last. That upward drift is exactly how becoming works — quietly."});
+      else if(active7<activePrev)sug.push({c:"note",t:"A gentler week than last one. That's allowed. Pick one small thing for tomorrow and let the rest go."});
+      if(S.words.length>=5)sug.push({c:"",t:"You're "+S.words.length+" words richer than when you started. Your future self — the one who never has to Google mid-conversation — is already showing up."});
+    }
+    if(!sug.length)sug.push({c:"note",t:"Keep going for a few more days and clearer patterns will appear here."});
+    $("#progSuggest").innerHTML=sug.map(function(s){return '<div class="sugg '+s.c+'">'+s.t+'</div>';}).join("");
+  }
+
+  /* RHYTHM + WIND-DOWN */
+  var RHYTHM=[
+    {time:"On waking",t:"Light + calm start",n:"Cortisol is rising — your built-in alarm. Anchor it with light, not your phone.",a:"Step into daylight, hydrate, 5–10 min pranayama. A short walk if you can. Skip social media first thing."},
+    {time:"Mid-morning",t:"Deep work",n:"Your sharpest, most focused window.",a:"Your hardest venture work. Phone silent, no social — protect this block."},
+    {time:"Midday",t:"Reset",n:"A natural dip — a good moment to step away.",a:"Mindful lunch off-screen, a walk. If you scroll, do it now in a set 20–30 min window."},
+    {time:"Afternoon",t:"Lighter work + reading",n:"Good for less-demanding focus.",a:"Side projects, admin, or read something you're learning from."},
+    {time:"Late afternoon",t:"Strength",n:"Body is warm and strongest now — and it's far from bedtime.",a:"Your strength set (bodyweight or 1 kg). An easy walk after if you like."},
+    {time:"Evening",t:"Connect",n:"Cortisol should be falling; let the pace soften.",a:"Dinner, unhurried family time, phone mostly away."},
+    {time:"1–2h before bed",t:"Wind down",n:"The hard transition — drifting from busy beta toward calm.",a:"Dim lights, screens off, read a physical book, gentle stretch, gratitude, slow breathing."},
+    {time:"Bedtime",t:"Rest",n:"Deep sleep is when you actually restore.",a:"Same time each night, as best you can. No doomscrolling in bed."}
+  ];
+  function renderRhythm(){
+    var why='<div class="why">Through the day your brain changes gears — alert <b>beta</b> while you work, calm <b>alpha</b> as you relax, drowsy <b>theta</b> as you fade, deep <b>delta</b> in sleep. Cortisol peaks in the morning to wake you and should ebb by night. Bright screens and charged scrolling late keep you in beta when you are trying to power down — which is why this app leans into the evening, where the hard transition lives.</div>';
+    $("#rhythmBody").innerHTML=why+RHYTHM.map(function(p){return '<div class="phase"><div class="time">'+esc(p.time)+'</div><div class="pc"><div class="pt">'+esc(p.t)+'</div><div class="pn">'+esc(p.n)+'</div><div class="pa">'+esc(p.a)+'</div></div></div>';}).join("");
+  }
+  $("#rhythmToggle").addEventListener("click",function(){$("#rhythmCard").classList.toggle("open");});
+
+  /* JUST WRITE — private diary */
+  var JW_PROMPTS=[
+    "Today I felt...",
+    "Something I haven't said out loud...",
+    "If nobody would judge this, I'd say...",
+    "One thing I want for my future that I haven't told anyone...",
+    "Right now, the truest sentence I can write is...",
+    "Something that's been on my mind...",
+    "What I really want to say is..."
+  ];
+  var jwPromptIdx=rnd(JW_PROMPTS.length);
+  var jwSaveTimer=null;
+  function renderJwPrompt(){$("#jwPrompt").textContent=JW_PROMPTS[jwPromptIdx%JW_PROMPTS.length];}
+  $("#jwAnother").addEventListener("click",function(){jwPromptIdx++;renderJwPrompt();});
+  $("#jwBox").addEventListener("input",function(){
+    if(jwSaveTimer)clearTimeout(jwSaveTimer);
+    var val=this.value;
+    jwSaveTimer=setTimeout(function(){
+      if(!val.trim())return;
+      var today=todayKey();
+      var existing=S.jw.find(function(e){return e.date===today;});
+      if(existing)existing.text=val;else S.jw.push({date:today,text:val});
+      save();$("#jwSaved").textContent="Saved ✓";setTimeout(function(){$("#jwSaved").textContent="";},1500);
+      renderJwEntries();
+    },900);
+  });
+  function renderJwEntries(){
+    var w=$("#jwEntries");w.innerHTML="";
+    var today=todayKey();
+    var todays=S.jw.find(function(e){return e.date===today;});
+    $("#jwBox").value=todays?todays.text:"";
+    S.jw.slice().reverse().filter(function(e){return e.date!==today;}).forEach(function(e){
+      var i=S.jw.indexOf(e);
+      var d=document.createElement("div");d.className="jwentry";
+      var dt=new Date(e.date+"T00:00:00");
+      d.innerHTML='<div class="d">'+dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"})+'</div><div class="tx"></div><button class="del">delete this entry</button>';
+      d.querySelector(".tx").textContent=e.text;
+      d.querySelector(".del").addEventListener("click",function(){if(confirm("Delete this entry?")){S.jw.splice(i,1);save();renderJwEntries();}});
+      w.appendChild(d);
+    });
+  }
+
+  /* GRAMMAR BASICS */
+  var PUNCT=[
+    {mark:".",rule:"Ends a complete sentence.",ex:"I finished the report."},
+    {mark:",",rule:"Separates items in a list, joins two complete thoughts before \"and / but / so\", or sets off extra information.",ex:"I bought milk, eggs, and bread.",ex2:"It was late, but I kept working."},
+    {mark:":",rule:"Introduces a list or an explanation, right after a complete sentence — like a small drumroll for what's coming.",ex:"She had one goal: to finish on time."},
+    {mark:";",rule:"Joins two complete, closely related sentences without a joining word. Never required — a period is always correct too.",ex:"The deadline was tight; she finished anyway."},
+    {mark:"'",rule:"Shows possession, or marks a missing letter in a contraction. \"It's\" always means \"it is\"; \"its\" shows possession.",ex:"The client's email arrived late.",ex2:"The company lost its way — it's a common mistake."},
+    {mark:"\u201c \u201d",rule:"Wraps someone's exact words.",ex:"She said, \u201cI'll send it tomorrow.\u201d"},
+    {mark:"-",rule:"A hyphen joins compound words. A longer dash ( — ) sets off an aside, almost like a pause.",ex:"a well-known idea, her mother-in-law",ex2:"She finished the project — barely — before the deadline."},
+    {mark:"!",rule:"Shows strong emotion, surprise, or emphasis. Use it sparingly — overuse weakens it.",ex:"We finally launched!"},
+    {mark:"&",rule:"Means \"and\" — fine in brand names or headers, but write \"and\" in full in real sentences.",ex:"Search &amp; Rescue (a name) — but write \"tea and coffee\" in a sentence."},
+    {mark:"| ` ~",rule:"Honest note: these aren't standard English grammar. The pipe ( | ) separates items in lists, tables or code. The backtick ( ` ) marks code text. The tilde ( ~ ) means \"approximately\" (~10 minutes) or appears in file paths. You'll rarely need any of them in normal writing.",ex:"Tea | Coffee | Juice (a menu)",ex2:"~10 minutes (about ten minutes)"}
+  ];
+  var PREP=[
+    {mark:"at",rule:"A precise point in time, or an exact place.",ex:"at 6pm",ex2:"at the office"},
+    {mark:"on",rule:"A specific day or date, or a surface.",ex:"on Monday",ex2:"on the table"},
+    {mark:"in",rule:"A longer stretch of time, or an enclosed space.",ex:"in March, in 2024",ex2:"in the room, in Bangalore"},
+    {mark:"to",rule:"Movement or direction toward something.",ex:"I'm going to the gym.",ex2:"She handed the file to him."},
+    {mark:"onto",rule:"Movement to a position on top of something.",ex:"The cat jumped onto the table."},
+    {mark:"with",rule:"Accompaniment, or the means/tool used.",ex:"I went with my sister.",ex2:"Cut it with scissors."},
+    {mark:"upon",rule:"A more formal version of \"on\" — common in writing, rare in speech. You can usually just say \"on\".",ex:"Upon arrival, she called home.",ex2:"= \"On arrival\" — equally correct, less formal."},
+    {mark:"among / amongst",rule:"Use for three or more things, all mixed together. (\"Amongst\" is just the older British spelling of \"among\".)",ex:"The best among the three options.",ex2:"She felt at home amongst her old friends."},
+    {mark:"between",rule:"Use for exactly two things.",ex:"Between you and me, the deal is off."},
+    {mark:"by",rule:"Shows who did something, or a deadline.",ex:"The report was written by her.",ex2:"Finish it by Friday."},
+    {mark:"for / from / of",rule:"\"For\" shows purpose or recipient; \"from\" shows origin; \"of\" shows belonging or relation.",ex:"A gift for you, sent from Hyderabad.",ex2:"The cover of the book."},
+    {mark:"under / over",rule:"\"Under\" is below something; \"over\" is above it, or means \"more than\".",ex:"The file is under the folder.",ex2:"Over fifty people joined the call."},
+    {mark:"during / since / until",rule:"\"During\" means within a period; \"since\" means from a point up to now; \"until\" means up to a point, then stopping.",ex:"during the meeting",ex2:"since Monday · until 5pm"}
+  ];
+  var TENSE=[
+    {mark:"Simple past",rule:"A finished action, at a known time. (verb + -ed, or an irregular past form)",ex:"She finished the report yesterday."},
+    {mark:"Past continuous",rule:"An action that was in progress at a moment in the past. (was/were + -ing)",ex:"She was finishing the report when he called."},
+    {mark:"Present perfect",rule:"A past action with a present result, or no exact time given. (has/have + past participle)",ex:"She has finished the report. (it's done now)"},
+    {mark:"Past perfect — \"had been\"",rule:"An action completed before another past action. (had + past participle)",ex:"She had finished the report before he even asked for it."},
+    {mark:"Passive voice",rule:"The focus shifts from who did the action to what was done. Form: a \"to be\" verb + past participle.",ex:"She finished the report. (active)",ex2:"The report was finished by her. (passive)"},
+    {mark:"Passive, past perfect",rule:"Combine passive voice with \"had been\" for an action completed before another past moment, with the focus on the result.",ex:"The report had been finished before the deadline."}
+  ];
+  function renderGramSection(bodyId,list){
+    $("#"+bodyId).innerHTML=list.map(function(it){
+      return '<div class="gram-item"><span class="mark">'+esc(it.mark)+'</span><span class="rule">'+esc(it.rule)+'</span>'+
+        (it.ex?'<div class="gex">'+esc(it.ex)+'</div>':'')+
+        (it.ex2?'<div class="gex2">'+esc(it.ex2)+'</div>':'')+
+        '</div>';
+    }).join("");
+  }
+  $("#punctToggle").addEventListener("click",function(){$("#punctCard").classList.toggle("open");});
+  $("#prepToggle").addEventListener("click",function(){$("#prepCard").classList.toggle("open");});
+  $("#tenseToggle").addEventListener("click",function(){$("#tenseCard").classList.toggle("open");});
+
+  var WIND=[
+    {t:"Dim the lights",b:"Lower the lights and switch your phone to night mode. Bright light tells your brain it is still daytime."},
+    {t:"Put the day down",b:"Glance once at tomorrow's single most important task, then set the phone aside. No more scrolling tonight."},
+    {t:"Breathe it down",b:"Five slow breaths, exhaling about twice as long as you breathe in. This is the signal your body trusts.",act:{label:"Pace me through it",fn:function(){openBreath("exhale");}}},
+    {t:"Read a few pages",b:"A physical book if you can. Reading gently pulls your mind out of busy beta into calm alpha."},
+    {t:"One gratitude",b:"Write a single line in your gratitude book. End the day on something good."},
+    {t:"Rest",b:"Lights out, around the same time as last night. Deep sleep is where you rebuild. Good night."}
+  ];
+  var wi=0;
+  function renderWind(){var s=WIND[wi];$("#windStep").textContent="Step "+(wi+1)+" of "+WIND.length;$("#windTitle").textContent=s.t;$("#windBody").textContent=s.b;
+    var act=$("#windAct");if(s.act){act.style.display="";act.textContent=s.act.label;act.onclick=s.act.fn;}else act.style.display="none";
+    $("#windBack").style.visibility=wi===0?"hidden":"visible";$("#windNext").textContent=wi===WIND.length-1?"Good night":"Next";}
+  function openWind(){wi=0;renderWind();$("#windOverlay").classList.add("show");}
+  function closeWind(){$("#windOverlay").classList.remove("show");}
+  $("#windBtn").addEventListener("click",openWind);
+  $("#windClose").addEventListener("click",closeWind);
+  $("#windNext").addEventListener("click",function(){if(wi<WIND.length-1){wi++;renderWind();}else closeWind();});
+  $("#windBack").addEventListener("click",function(){if(wi>0){wi--;renderWind();}});
+
+  /* RIGHT NOW — present-focused, forgiving */
+  function currentPhaseIndex(){var h=new Date().getHours();var fr=[5,8,12,14,16,18,21,23];var idx=0;for(var i=0;i<fr.length;i++){if(h>=fr[i])idx=i;}if(h<5)idx=fr.length-1;return idx;}
+  function renderNow(){var i=currentPhaseIndex();var p=RHYTHM[i],nx=RHYTHM[(i+1)%RHYTHM.length];$("#nowPhase").textContent=p.t;$("#nowAct").textContent=p.a;$("#nowPeek").innerHTML='<div class="nx">Later · no need to hold it yet</div>'+esc(nx.t)+" — "+esc(nx.a);renderParked();}
+  function renderParked(){var w=$("#parkList");w.innerHTML="";if(!S.parked||!S.parked.length)return;S.parked.slice().reverse().forEach(function(t){var i=S.parked.indexOf(t);var row=document.createElement("div");row.className="parkrow";row.innerHTML='<span>'+esc(t)+'</span><button class="x" aria-label="Clear">×</button>';row.querySelector(".x").addEventListener("click",function(){S.parked.splice(i,1);save();renderParked();});w.appendChild(row);});var n=document.createElement("div");n.className="parknote";n.textContent="Written down — you can let it go now.";w.appendChild(n);}
+  $("#peekBtn").addEventListener("click",function(){$("#nowPeek").classList.toggle("show");$("#nowOff").classList.remove("show");});
+  $("#offBtn").addEventListener("click",function(){$("#nowOff").classList.toggle("show");$("#nowPeek").classList.remove("show");});
+  $("#offBreathe").addEventListener("click",function(){openBreath("exhale");});
+  $("#parkBtn").addEventListener("click",function(){var v=$("#parkInput").value.trim();if(!v)return;if(!S.parked)S.parked=[];S.parked.push(v);$("#parkInput").value="";save();renderParked();});
+  $("#parkInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("#parkBtn").click();});
+
+  /* READING COMPANION */
+  var GUIDE=[
+    {t:"The Psychology of Money",a:"Morgan Housel",
+      hook:"Short, story-driven chapters — each is basically a five-minute read with a twist. Easy to beat a scroll.",
+      bigQ:"Why do smart people do foolish things with money — and how do you avoid it?",
+      chapters:[
+        {t:"No One's Crazy",q:"Whose money history secretly shaped how you spend and save?"},
+        {t:"Luck & Risk",q:"How much of success is luck — and how should that change how you judge people?"},
+        {t:"Never Enough",q:"Why do people who have everything still risk it all? Where is your 'enough'?"},
+        {t:"Confounding Compounding",q:"Why is time, not cleverness, the real engine of wealth?"},
+        {t:"Getting Wealthy vs. Staying Wealthy",q:"Why are making money and keeping it opposite skills?"},
+        {t:"Tails, You Win",q:"Why do a handful of decisions drive almost all your results?"},
+        {t:"Freedom",q:"What is money actually for? (His answer: control over your time.)"},
+        {t:"Wealth Is What You Don't See",q:"Why is real wealth the stuff you never see anyone buy?"},
+        {t:"Save Money",q:"Why does your savings rate matter more than your income or returns?"},
+        {t:"Room for Error",q:"Why should every plan assume the plan won't go to plan?"}
+      ]},
+    {t:"Mindset",a:"Dr. Carol S. Dweck",
+      note:"Read this one as a weapon against the 'I'm a bad designer' thought. Every time that voice shows up, it's the fixed mindset talking — and this book is the tool against it.",
+      hook:"Read one section and you'll start catching your own 'I'm just bad at this' thoughts in real time. It's oddly addictive once it clicks.",
+      bigQ:"Is talent fixed, or can you grow your abilities — and how does believing one or the other quietly run your whole life?",
+      hunt:[
+        "Which voice runs your head when you're a little behind — fixed ('I'm not good enough') or growth ('I'm not good yet')?",
+        "How do the two mindsets handle failure and effort completely differently?",
+        "Does praising talent ('you're so smart') actually backfire?",
+        "Where did your own mindset come from — whose words?",
+        "What's the practical way to shift from fixed to growth, starting this week?"
+      ]},
+    {t:"Zero to One",a:"Peter Thiel",
+      hook:"Short, contrarian, founder-brain candy. Each chapter is a provocation you'll want to argue with.",
+      bigQ:"How do you build something genuinely new (0 to 1) instead of copying what exists (1 to n)?",
+      hunt:[
+        "His core question: what important truth do very few people agree with you on?",
+        "Why is competition often a trap rather than a goal?",
+        "What's a 'secret' — a valuable truth few believe — hiding in your own field?",
+        "Why do the best monopolies come from being radically different, not slightly better?",
+        "For your venture: what could your 'last mover advantage' be?"
+      ]},
+    {t:"The Intelligent Investor",a:"Benjamin Graham",
+      note:"Real talk: this one is dense and old-fashioned, and the hard vocabulary is the book, not you. It's a classic but an advanced read. You're allowed to go slow, lean on the glossary below, or read the easier books first and come back. Don't let this book be the reason you stop reading.",
+      bigQ:"How do you invest sensibly instead of gambling — and protect yourself from your own emotions?",
+      hunt:[
+        "What's the real difference between investing and speculating?",
+        "Who is 'Mr. Market', and why is he the best metaphor in all of finance?",
+        "What is 'margin of safety', and why does Warren Buffett call it the three most important words in investing?"
+      ],
+      glossary:[
+        {t:"Margin of safety",d:"Only buy when the price is well below what the thing is worth, so your mistakes don't ruin you."},
+        {t:"Mr. Market",d:"Picture the market as a moody man quoting you prices daily — you never have to take his mood personally."},
+        {t:"Intrinsic value",d:"What something is actually worth, separate from today's price."},
+        {t:"Defensive investor",d:"Someone who wants steady, low-effort, low-risk investing."},
+        {t:"Enterprising investor",d:"Someone willing to do lots of homework for potentially higher returns."},
+        {t:"Speculation",d:"Betting on price moves, rather than buying based on value and safety."}
+      ]},
+    {t:"The Death and Life of Great American Cities",a:"Jane Jacobs",
+      note:"This is basically the philosophy bible for what you do. She'll change how you see every street, sidewalk and plaza — you won't walk a city the same way again.",
+      bigQ:"What actually makes a neighbourhood feel alive, safe and human — and what quietly kills it?",
+      hunt:[
+        "'Eyes on the street' — why do busy sidewalks make a place safer?",
+        "Why do a mix of uses, short blocks and old buildings create vitality?",
+        "As a spatial designer: which of her ideas could you apply to a live project right now?",
+        "Where does she think top-down planning goes most wrong?"
+      ]},
+    {t:"The Personal MBA",a:"Josh Kaufman",
+      hook:"It's a buffet, not a novel. Open it to the section you need — sales, marketing, finance — and read just that. No front-to-back required.",
+      bigQ:"What are the core ideas an MBA teaches — minus the debt?",
+      hunt:[
+        "What are the different ways a business actually creates value?",
+        "The five parts of every business — can you name them for your own venture?",
+        "Marketing vs. sales: what's the real difference?",
+        "Read the 'working with yourself' section for the psychology bits most useful to you now."
+      ]},
+    {t:"The Hard Thing About Hard Things",a:"Ben Horowitz",
+      hook:"Brutally honest founder war stories. Reads like a thriller when you're in the thick of building.",
+      bigQ:"What do you do when there's no playbook and everything is on fire?",
+      hunt:[
+        "How does he distinguish 'wartime' from 'peacetime' leadership?",
+        "What does he say about making the hard call when every option is bad?",
+        "Find one story that mirrors something happening in your own venture."
+      ]},
+    {t:"Rich Dad Poor Dad",a:"Robert Kiyosaki",
+      hook:"Simple, story-based and fast. Famous for a reason — even if you take parts of it with a pinch of salt.",
+      bigQ:"How do the wealthy think about money differently from everyone else?",
+      hunt:[
+        "His definition of an asset vs. a liability — simpler than you'd expect. Do you agree?",
+        "'Work to learn, not to earn' — what does he mean?",
+        "Notice where his advice is more motivating story than practical strategy."
+      ]},
+    {t:"Go Kiss the World",a:"Subroto Bagchi",
+      note:"You already love this one and read it fast — so mostly just enjoy it. A couple of things to savour:",
+      hunt:[
+        "Notice how his mother's words quietly shape every chapter of his life.",
+        "What did he carry from small-town Odisha into building a company?",
+        "A memoir question: which single line in here would you want to tell your younger self?"
+      ]},
+    {t:"The Way We Were",a:"Prajwal Hegde",
+      note:"I'll be straight — I don't know this one well enough to guide you, and I won't invent it. Tell me a line about what it's about (or say the word and I'll look it up), and I'll build its companion. Since you've never opened it, maybe that's the nudge: read just the first page and see if it pulls you."},
+    {t:"Roald Dahl (the kids' books)",a:"for pure delight",
+      note:"For when you want joy with zero effort — or to read aloud with family. Read one for the sheer fun of it; notice how gleefully awful he lets the villains be. The perfect antidote to a heavy day."}
+  ];
+  function renderGuide(){
+    $("#guideList").innerHTML=GUIDE.map(function(g,i){
+      var b="";
+      if(g.note) b+='<div class="gnote">'+esc(g.note)+'</div>';
+      if(g.hook) b+='<div class="ghook">'+esc(g.hook)+'</div>';
+      if(g.bigQ) b+='<div class="gq"><b>The big question:</b> '+esc(g.bigQ)+'</div>';
+      if(g.hunt&&g.hunt.length){b+='<div class="glabel">Read to find out</div>';g.hunt.forEach(function(h){b+='<div class="ghunt">'+esc(h)+'</div>';});}
+      if(g.chapters&&g.chapters.length){b+='<div class="glabel">Chapter by chapter</div>';g.chapters.forEach(function(c){b+='<div class="gchap"><b>'+esc(c.t)+'</b> — '+esc(c.q)+'</div>';});}
+      if(g.glossary&&g.glossary.length){b+='<div class="glabel">Hard words, in plain English</div>';g.glossary.forEach(function(x){b+='<div class="gloss"><b>'+esc(x.t)+'</b> — '+esc(x.d)+'</div>';});}
+      return '<div class="gcard"><button class="ghead"><span class="gt">'+esc(g.t)+' <span class="ga">· '+esc(g.a)+'</span></span><span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><div class="gbody">'+b+'</div></div>';
+    }).join("");
+  }
+  $("#guideList").addEventListener("click",function(e){var h=e.target.closest&&e.target.closest(".ghead");if(h)h.parentNode.classList.toggle("open");});
+
+  /* init */
+  function renderAll(){renderHeader();renderIntention();renderThread();renderNow();renderRituals();renderRhythm();renderMove();renderWotd();renderJwPrompt();renderJwEntries();renderGramSection("punctBody",PUNCT);renderGramSection("prepBody",PREP);renderGramSection("tenseBody",TENSE);renderWords();renderBooks();renderGuide();renderLearn();renderTasks("venture");renderTasks("side");renderVision();renderProgress();}
+  renderAll();
+  hydrate(function(loaded){ if(loaded){ S=backfill(loaded); renderAll(); } });
+  setInterval(function(){if($(".tab.active").getAttribute("data-tab")==="today"){renderHeader();renderNow();}},60000);
+})();
+</script>
+</body>
+</html>
